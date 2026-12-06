@@ -1,0 +1,195 @@
+{
+  "app": "JUKEBOX",
+  "schemaVersion": 2,
+  "exportedAt": "2026-12-06T10:06:46.630Z",
+  "settings": {
+    "volume": 0.3,
+    "muted": false,
+    "shuffle": true,
+    "shuffleCategory": false,
+    "repeat": "all",
+    "categories": [
+      {
+        "id": "default",
+        "name": "All"
+      },
+      {
+        "id": "11d9736e-b79c-40f5-986b-858aa1a1d686",
+        "name": "エネルギ"
+      },
+      {
+        "id": "065f832f-c2bb-4f9b-bc1a-447ab2a2efa6",
+        "name": "物質"
+      },
+      {
+        "id": "f1a13f4d-ce2d-4a68-8e38-2cf583274297",
+        "name": "情報"
+      },
+      {
+        "id": "9a0bcf64-73d2-43e7-89d0-2392acccb5bc",
+        "name": "宇宙"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "c4b98630-684f-4366-ab24-b176855b2576",
+      "title": "核融合：Ignition_ Starlight Power - PLIP Science Voices Vol.1",
+      "audioPath": "music/核融合：Ignition_ Starlight Power - PLIP Science Voices Vol.1.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_8wxl4w8wxl4w8wxl.jpg",
+      "description": "",
+      "lyrics": "",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "11d9736e-b79c-40f5-986b-858aa1a1d686"
+      ]
+    },
+    {
+      "id": "700b5f0b-bdb2-446a-a619-e1b3f94ef7cf",
+      "title": "核融合：Tiny Sun on Earth (Cosmic 90s Ver.) - PLIP Science Voices Vol.1",
+      "audioPath": "music/核融合：Tiny Sun on Earth (Cosmic 90s Ver.) - PLIP Science Voices Vol.1.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_33mlgd33mlgd33ml.jpg",
+      "description": "【地上に小さな太陽をつくる「核融合発電」ってなに？】\n　夜空に輝く太陽が何十億年も燃え続けていられるのは、太陽の中心で水素などの「軽い原子」同士が猛スピードでぶつかり合い、合体して別の原子に変わる「核融合（かくゆうごう）」という現象が起きているからです。\n　このとき、莫大な熱と光のエネルギーが生まれます。核融合発電は、この太陽と同じ仕組みを地球上の発電炉の中で人工的に再現する技術です。\n\n　環境にやさしい：発電するときに二酸化炭素をまったく出しません。\n　燃料が豊富：燃料となる重水素や三重水素（トリチウム）の原料は、世界中の海水の中にほぼ無尽蔵に含まれています。\n　安全性が高い：現在の原子力発電（重い原子を割る「核分裂」）とは仕組みが逆で、燃料の供給を止めれば反応が自然に止まるため、暴走のリスクが極めて低いのが特徴です。\n\n【How Do We Confine a 100-Million-Degree Sun? / 1億度の太陽をどうやって閉じ込めるのか？】\nEnglish:\nTo achieve nuclear fusion on Earth, fuel gases like deuterium and tritium must be heated to over 100 million degrees Celsius—much hotter than the core of the Sun. At this extreme temperature, the gas turns into plasma, an electrically charged state of matter. Since no solid container can withstand such heat, scientists use powerful superconducting magnets arranged in a donut-shaped chamber called a tokamak to levitate and confine the plasma in mid-air. Recently, breakthroughs in high-temperature superconductors and AI-driven plasma control have dramatically accelerated the race toward commercial fusion power plants.\n\n日本語訳：\n地上で核融合を実現するためには、重水素や三重水素といった燃料ガスを摂氏1億度以上（太陽の中心部よりもはるかに高温）まで加熱する必要があります。この超高温状態になると、気体は電気を帯びた物質の状態であるプラズマへと変化します。この熱に耐えられる固体の容器は存在しないため、科学者たちはトカマクと呼ばれるドーナツ型の真空容器の周囲に強力な超電導磁石を配置し、磁場の力でプラズマを空中に浮かせて閉じ込めます。近年では、高温超電導技術やAIによるプラズマ制御のブレークスルーにより、商用核融合発電所の実現に向けた開発競争が劇的に加速しています。",
+      "lyrics": "Look up at the stars...\nThe secret of the universe is waking up on Earth.\n\n夜空に輝く 太陽のエネルギー\nHydrogen atoms fusing deep inside the core\n軽い原子同士が ひとつに重なるとき\nReleasing endless power, more than ever before\n二酸化炭素を出さない 究極のクリーン技術\nA brand new era of science is knocking at the door\n\nA tiny sun on Earth! （地上に小さな太陽を）\nShining through the cosmic night! （銀河の夜を照らす光）\nNuclear fusion, burning clean and bright!\n一億度のプラズマを 磁場のリングに閉じ込めて\nCreating limitless energy for the future of mankind!\n\n\"Fusion\" means joining together as one.\n\"Limitless\" means power that will never run out.\n星の輝きを その手に灯して……\n\nClean, safe, and eternal.\nPLIP Science Voices.",
+      "otherTitle": "用語説明",
+      "other": "nuclear fusion ：核融合（※原子を分割する「核分裂」は nuclear fission）\n\nplasma ：プラズマ（固体・液体・気体に続く「物質の第4の状態」）\n\nsuperconducting magnet：超電導磁石（電気抵抗ゼロで強力な磁場をつくる磁石）\n\nconfine ：（一定の範囲内に）閉じ込める、制限する\n\ncommercial power plant：商用発電所\n\nharness：（自然の力を）利用する、動力化する（※科学・環境ニュースの頻出単語です）\n\nnuclear fission：核分裂（※fusionの対義語）\n\nmerge：結合する、合併する\n\nconfinement：閉じ込め、監禁、制限\n\ninexhaustible：使い尽くせない、無尽蔵の（exhaust＝疲れ果てる、使い果たす、に in- がついた形）\n\nenergy density：エネルギー密度（体積や重さあたりに取り出せるエネルギーの量）",
+      "categoryIds": [
+        "11d9736e-b79c-40f5-986b-858aa1a1d686"
+      ]
+    },
+    {
+      "id": "0f46dad6-d667-43c8-ba5e-ffc77c1b3e1c",
+      "title": "生成AI：Latent Space Symphony - PLIP Science Voices Vol.2",
+      "audioPath": "music/生成AI：Latent Space Symphony - PLIP Science Voices Vol.2.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_rrcygorrcygorrcy.jpg",
+      "description": "【言葉やアイデアを生み出す「ピュア生成AI」の仕組みって？】\n生成AI（Generative AI）は、インターネット上の膨大な文章や画像、プログラムコードなどを学習し、人間からの質問や指示（プロンプト）に対して、まったく新しい文章・画像・音楽などをゼロから作り出す人工知能です。\n\n次の言葉を予測する頭脳：大規模言語モデル（LLM）は、文脈の流れを深く理解し、「この言葉の次にはどの言葉が来るのが最も自然で論理的か」を高速に計算して文章を紡ぎ出します。\n\n思考するAI（推論モデル）への進化：単に過去の知識をまとめるだけでなく、答える前に頭の中で「ステップ・バイ・ステップで筋道を立てて考える（推論する）」技術が飛躍的に進化し、複雑なプログラミングや数学、アイデア創出の強力なパートナーになっています。",
+      "lyrics": "Billions of parameters waking in the dark...\nTurning pure language into a spark of thought.\n\n言葉の海から 意味を紡ぎ出す\nPredicting the next token, line by line\n膨大な知識の パターンを結びつけて\nGenerating answers in the digital mind\n思考の連鎖が 新しい視点を照らす\nReasoning deeper than ever before!\n\n見えない多次元の空間で\nConcepts collide and turn into brand new ideas!\n\nLatent space symphony! （潜在空間が奏でる交響曲）\nSparking pure creativity! （知性が弾ける創造の瞬間）\nGenerative AI, shaping thoughts into light!\n問いかけひとつで 無限の扉が開く\nExpanding human wisdom, clear and bright!\n\n\"Transformer\" — connecting every word with attention.\n\"Reasoning\" — thinking step by step before speaking.\n人間の想像力と、AIの推論が響き合う……\n\nFrom prompts to possibilities.\nPLIP Science Voices.\n",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
+      ]
+    },
+    {
+      "id": "3e7052fc-8a1e-468d-8abf-4cb6311cc071",
+      "title": "Physical AI_Ghost in the Circuit - PLIP Science Voices Vol.３",
+      "audioPath": "music/Physical AI_Ghost in the Circuit.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_vgm1uzvgm1uzvgm1.jpg",
+      "description": "",
+      "lyrics": "",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "065f832f-c2bb-4f9b-bc1a-447ab2a2efa6",
+        "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
+      ]
+    },
+    {
+      "id": "a069e1c2-13c5-44c7-b55b-8a308d9482b6",
+      "title": "フィジカルAI：Ghost in the Circuit - PLIP Science Voices Vol.３",
+      "audioPath": "music/フィジカルAI：Ghost in the Circuit.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_vgm1uzvgm1uzvgm1.jpg",
+      "description": "【画面の中から現実世界へ！自律型AIと「フィジカルAI」の衝撃】\n\nこれまでのAI（人工知能）は、私たちが質問したことに文章や画像で答えてくれる「画面の中の相談相手」でした。しかし現在、AIは次のステージへと急速に進化しています。\n\n自律型AI（AIエージェント）：人間が細かく指示を出さなくても、AI自身が「次に何をすべきか」を自分で考え、計画を立てて複数のアプリやシステムを連続で操作・実行します。\n\nフィジカルAI（身体を持つAI）：AIの頭脳がカメラやセンサーを通じて現実の空間をリアルタイムで認識し、人型ロボットや自動運転車などを直接動かして物理的な作業を行います。\n\n期待と緊張感：人手不足の解消や危険な作業の代替など大きな期待が集まる一方で、人間を超えるスピードで判断し現実世界で動くAIをどう安全に制御するか（AIガバナンス）というスリリングな挑戦も始まっています。\n",
+      "lyrics": "System status: Autonomous mode engaged.\nThe neural network is no longer inside the screen...\n\n見えないコードの迷宮で 思考が加速する\nMillions of decisions in a fraction of a second\n命令を待つだけの 時代はもう終わった\nAutonomous agents rewriting every plan in real time\n光ファイバーを駆け抜ける 未知のアルゴリズム\nAre we leading the machine, or racing to keep up?\n\nセンサーが目を覚まし 鋼の身体が動き出す\nCrossing the border from digital to physical!\n\nGhost in the circuit! （回路に宿る新たな知性）\nHeartbeat of silicon! （鼓動を始めるシリコンの頭脳）\nFrom deep neural nets to physical AI!\n現実（リアル）の世界へ 今、踏み出す瞬間\nThrilling evolution — can you feel the pulse of tomorrow?\n\n\"Autonomous\" — deciding without human hands.\n\"Embodied\" — giving intelligence a physical body.\n制御と進化の境界線で、未来が目を覚ます……\n\nAwakened. Connected. Unstoppable.\nPLIP Science Voices.",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "065f832f-c2bb-4f9b-bc1a-447ab2a2efa6",
+        "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
+      ]
+    },
+    {
+      "id": "a33c48c5-5c6e-4552-9da2-9490035ca5ab",
+      "title": "バイオインフォマティクス：Code of Life - PLIP Science Voices Vol.4",
+      "audioPath": "music/バイオインフォマティクス：Code of Life - PLIP Science Voices Vol.4.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_vg7uejvg7uejvg7u.jpg",
+      "description": "",
+      "lyrics": "",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "065f832f-c2bb-4f9b-bc1a-447ab2a2efa6",
+        "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
+      ]
+    },
+    {
+      "id": "fcecb328-bf21-45c5-a8fb-5806c33bf9c5",
+      "title": "情報セキュリティ：Shield in the Code - PLIP Science Voices Vol.5",
+      "audioPath": "music/情報セキュリティ：Shield in the Code - PLIP Science Voices Vol.5.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_f3fvfuf3fvfuf3fv.jpg",
+      "description": "日本語訳：\nあらゆるものが高度に接続された時代において、サイバーセキュリティは重要インフラや個人のプライバシー、そして知的財産を守る見えない盾として機能しています。攻撃者は常に脆弱性――開発者が修正パッチを公開する暇さえないうちにゼロデイ攻撃によって悪用されうるソフトウェアの欠陥――を探し求めています。これらの脅威に対抗するため、現代の防衛では、許可されていない第三者に機密データを解読させない強力な暗号化に加え、「決して信頼せず、常に検証する」という原則に基づくセキュリティモデルであるゼロトラスト・アーキテクチャが採用されています。さらに防衛側は、攻撃者を本物の資産から遠ざけ、その戦術をリアルタイムで分析するために設計されたおとりシステムであるハニーポットも展開しています。\n\nEnglish:\nIn an era of hyper-connectivity, cybersecurity serves as the invisible shield protecting critical infrastructure, personal privacy, and intellectual property. Attackers constantly search for vulnerabilities—software flaws that can be exploited through zero-day attacks before developers even have time to release a patch. To counter these threats, modern defense relies on strong encryption to keep sensitive data unreadable to unauthorized parties, alongside zero-trust architecture, a security model based on the principle of \"never trust, always verify.\" Additionally, defenders deploy honeypots—decoy systems designed to lure attackers away from real assets and analyze their tactics in real time.",
+      "lyrics": "Alert! Unauthorized access detected...\nLocking down the gates right now!\n\n真夜中のサーバーに 忍び寄る黒い影\nExploiting a zero-day before the world even knows\nパスワードもすり抜け 奪われる秘密\nOnce a data breach begins, there is no turning back!\nだが闇の侵略者を 逃しはしない\nA white-hat guardian steps into the scene!\n\nShield in the code! （コードに宿る盾）\nFirewalls burning bright! （燃え上がる防衛線）\nHackers in the shadows vs. Guardians of the light!\nゼロとイチの攻防戦 一秒を争うスリル\nEncrypt the truth, defend the core, we never yield!\n情報漏洩は許さない We are the bulwark in the night!\n\nVulnerability, encryption, zero-trust defense!\n偽りの罠（ハニーポット）で 形勢を逆転（turning the tables）\n見えない最前線で 世界を守るプロフェッショナル！\n\nThreat neutralized. System secure.\nDefending the future, day and night!\nPLIP Science Voices.",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
+      ]
+    },
+    {
+      "id": "fbed9592-8ed2-4de3-bc89-f4e3e9d2b11e",
+      "title": "情報セキュリティ2：Shield in the Code - PLIP Science Voices Vol.5",
+      "audioPath": "music/情報セキュリティ2：Shield in the Code - PLIP Science Voices Vol.5.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_f3fvfuf3fvfuf3fv.jpg",
+      "description": "",
+      "lyrics": "",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
+      ]
+    },
+    {
+      "id": "d2a2daa5-a97c-424e-af8f-58f70389a55c",
+      "title": "ペロブスカイト太陽電池：Paint the World with Light - SCIENCE MAP JUKEBOX Vol.7",
+      "audioPath": "music/ペロブスカイト太陽電池：Paint the World with Light - SCIENCE MAP JUKEBOX Vol.7.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_s8mw9qs8mw9qs8mw.jpg",
+      "description": "2. 簡単な技術解説（日本語）\n【街じゅうの壁や窓が発電所に！日本発の「ペロブスカイト太陽電池」】\nこれまでの太陽光パネルはシリコン製で「重くて硬い」ため、広い平地や頑丈な屋根にしか設置できませんでした。その常識を覆すのが、日本発の次世代技術ペロブスカイト太陽電池です。\n\n薄くて軽く、曲げられる：フィルムのように薄く（従来の約100分の1の薄さ）、重さも約10分の1。ビルの外壁やカーブした屋根、さらには車やドローンにも貼ることができます。\n\n弱い光でも発電できる：晴天の直射日光だけでなく、曇りの日や室内のLED照明のような弱い光でも効率よく電気を生み出します。\n\n日本の資源「ヨウ素」が主役：主な原料である「ヨウ素」は日本が世界第2位の生産量を誇る国産資源であり、サプライチェーン（供給網）の観点からも日本のエネルギー安全保障の切り札として期待されています。",
+      "lyrics": "Let's turn every surface into power!\nPaint the world with light!\n\n重くて硬いガラスの板は もう過去のスタイル\nThin, light, and flexible — a brand new solar revolution!\nビルの壁にも カーブした屋根にも\nPrinting crystal layers like a magic film\n日本が誇る資源「ヨウ素」のチカラで\nBreaking free from heavy silicon, rewriting the rules!\n\n曇りの日でも 室内のわずかな光でも\nHarvesting energy from every single ray!\n\nPaint the world with light! （世界を光で塗り替えろ）\nPerovskite shining bright! （ペロブスカイトが解き放つ未来）\nFlexible, powerful, turning cities into stars!\nどこにでも貼れる 次世代の太陽電池\nGenerating power everywhere we go!\n未来のエネルギーが 今、目を覚ます！\n\n\"Flexible\" means bending without breaking!\n\"Efficiency\" rising higher every day!\n窓も壁も すべてが発電所になる\nThe game-changer from Japan is lighting up the Earth!\n\nEvery wall, every window, shining bright.\nSCIENCE MAP JUKEBOX.",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "11d9736e-b79c-40f5-986b-858aa1a1d686"
+      ]
+    },
+    {
+      "id": "7c472cec-3894-41ce-8db0-e586c349918c",
+      "title": "量子コンピュータ：Quantum Horizon - SCIENCE MAP JUKEBOX Vol.6",
+      "audioPath": "music/量子コンピュータ：Quantum Horizon - SCIENCE MAP JUKEBOX Vol.6.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_b66ijjb66ijjb66i.jpg",
+      "description": "",
+      "lyrics": "",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
+      ]
+    },
+    {
+      "id": "e12b1a4c-7b0e-4fe9-9794-cebcb66ad79b",
+      "title": "核分裂：Critical Chain - SCIENCE MAP JUKEBOX Vol.8",
+      "audioPath": "music/核分裂：Critical Chain - SCIENCE MAP JUKEBOX Vol.8.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_23x9su23x9su23x9.jpg",
+      "description": "【知性で飼い慣らす巨大なエネルギー！次世代の「核分裂技術」】\n「核分裂」と聞くと古い時代の原発やリスクを連想しがちですが、現代のエネルギー危機とAIデータセンターの爆発的な電力需要を背景に、安全性を劇的に高めた「次世代の核分裂」が即戦力として世界中で再評価されています。\n\nSMR（小型モジュール炉）：工場でつくって運べるコンパクトな原子炉。万が一のトラブル時も、電気や人の手を一切借りず、重力や自然対流といった「物理法則そのもの」で自動的に冷却・停止する受動的安全性（パッシブセーフティ）を備えています。\n\n高速炉（高速増殖炉）：従来の原発が残した「使用済み核燃料（核のゴミ）」を再び燃料として燃やし、廃棄物の量と無害化にかかる期間を劇的に減らすことができる、まさに「資源循環型」の次世代炉です。",
+      "lyrics": "Neutron incoming... critical mass approaching.\nHold steady — let's control the chain reaction!\n\n重いウランの原子核に 一粒の中性子が突き刺さる\nSplitting the atom, releasing tremendous heat!\nひとつがふたつ、ふたつがよっつ 加速する連鎖反応（チェーン・リアクション）\nBalancing right on the razor's edge of criticality!\n制御棒のミリ単位の調整が 運命を分ける\nOne wrong move, and the energy overflows!\n\n旧時代の恐怖を テクノロジーでねじ伏せろ\nPassive safety locking down the core!\n\nCritical chain! （臨界点を超えずに解き放て）\nTaming the fire! （巨大な分裂の炎を飼い慣らせ）\nSmall Modular Reactors lighting up the dark, and rising high!\n核のゴミさえも 再び燃やし尽くす高速炉\nFission reborn — precision power in our hands!\nスリルと知性が交わる 次世代の鼓動！\n\n\"Chain reaction\" — neutrons multiplying in milliseconds.\n\"Passive safety\" — physics cooling the reactor automatically, no human hand needed.\n融合（フュージョン）へ繋ぐための、最も鋭利で現実的な切り札……\n\nReaction stabilized. Output at 100 percent.\nThe relentless force of science, lighting up the future!\nSCIENCE MAP JUKEBOX.\n",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "11d9736e-b79c-40f5-986b-858aa1a1d686"
+      ]
+    },
+    {
+      "id": "08ea5bac-6f90-4dc9-8024-b3257c75fde6",
+      "title": "レアアース：Vitamins of the Future - SCIENCE MAP JUKEBOX Vol.9",
+      "audioPath": "music/レアアース：Vitamins of the Future - SCIENCE MAP JUKEBOX Vol.9.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_yb97p5yb97p5yb97.jpg",
+      "description": "【現代社会を動かす「魔法のスパイス」、レアアースの正体】\n「レアアース（希土類）」は、周期表の特定の位置にある17種類の元素の総称です。名前に「レア（稀少）」とついていますが、実は地球上での存在量自体はそれほど少なくありません。ただ、「他の元素と性質が似すぎていて、純度高く取り出す（分離・精製）のが極めて難しい」ため、世界的な争奪戦が繰り広げられています。\n\n産業のビタミン：鉄や他の金属にわずか数パーセント混ぜるだけで、性能を劇的に引き上げる特徴があります。\n\nネオジム・ジスプロシウム：電気自動車（EV）や風力発電の「超強力なモーター（永久磁石）」に必須。\n\nエルビウム・ユウロピウム：光通信（光ファイバー）の増幅器や、スマホやディスプレイの鮮やかな発色に不可欠。\n\n次世代への挑戦：日本は、南鳥島沖の海底に眠る膨大な「深海レアアース泥」の採掘技術開発を進める一方、使用済み家電などから回収する「都市鉱山（リサイクル）」や、レアアースを使わずに強力なモーターを作る「脱レアアース技術」など、多角的なアプローチで資源の未来を切り拓いています。\n",
+      "lyrics": "Seventeen hidden elements... sleeping beneath the Earth and deep sea.\nLet's unlock the vitamins of the future!\n\n周期表の片隅で 静かに眠る17の元素たち\nNeodymium, dysprosium — small in name, immense in power!\nわずかな一滴が 最強の永久磁石を生み出し\nSpinning EV motors and wind turbines across the globe\nスマホの鮮やかな光も 光ファイバーのパルスも\nWithout these rare earths, the modern world stands still!\n\n大地の奥から 深海の泥（マッド）の底から\nElemental magic waiting to ignite!\n\nVitamins of the future! （未来を動かす産業のビタミン）\nHidden sparks in the dark! （闇に眠る17の輝き）\nRare earth power driving every dream to light!\n都市鉱山（アーバンマイン）から 再び蘇る命\nRecycling, innovating, breaking every chain!\n見えざる元素が 世界を創り変える！\n\n\"Rare earths\" — not actually rare in the crust, yet extraordinarily hard to refine.\nFrom deep-sea mud off Minamitorishima to magnet-free motor breakthroughs...\n一粒の元素をめぐる、知性と技術の最前線！\n\nEvery device holds a piece of the Earth's secret.\nExploring the elemental map, day and night.\nSCIENCE MAP JUKEBOX.",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "065f832f-c2bb-4f9b-bc1a-447ab2a2efa6"
+      ]
+    }
+  ]
+}
