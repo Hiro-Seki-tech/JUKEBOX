@@ -1,12 +1,12 @@
 {
   "app": "JUKEBOX",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-06T10:06:46.630Z",
+  "exportedAt": "2026-12-10T16:03:23.230Z",
   "settings": {
     "volume": 0.3,
     "muted": false,
     "shuffle": true,
-    "shuffleCategory": false,
+    "shuffleCategory": true,
     "repeat": "all",
     "categories": [
       {
@@ -34,20 +34,20 @@
   "tracks": [
     {
       "id": "c4b98630-684f-4366-ab24-b176855b2576",
-      "title": "核融合：Ignition_ Starlight Power - PLIP Science Voices Vol.1",
+      "title": "核融合：Ignition_ Starlight Power",
       "audioPath": "music/核融合：Ignition_ Starlight Power - PLIP Science Voices Vol.1.mp3",
       "coverPath": "cover/Gemini_Generated_Image_8wxl4w8wxl4w8wxl.jpg",
-      "description": "",
-      "lyrics": "",
-      "otherTitle": "その他",
-      "other": "",
+      "description": "【地上に「小さな太陽」をつくる究極のエネルギー革命：核融合（フュージョン）】\n現在主流の原子力発電が重い原子核を「割る（核分裂）」のに対し、核融合（フュージョン）は、太陽の内部で起きているのと同じように、軽い原子核（重水素や三重水素）同士を「くっつける（融合させる）」ことで莫大なエネルギーを取り出す技術です。\n\n燃料は海水から、実質無尽蔵：燃料となる重水素は海水中に豊富に存在し、もう一つの原料である三重水素（トリチウム）も海水や鉱物に含まれるリチウムから作ることができます。特定の国に資源が偏らず、エネルギーをめぐる争いを根本から終わらせる可能性を秘めています。\n\n原理的に暴走しない高い安全性：1億度以上の超高温「プラズマ」を、強力な「超電導の磁場」やレーザーで宙に浮かせて閉じ込める必要があります。そのため、万が一装置に異常が起きればプラズマが冷えて反応が自然に止まるため、従来の原発のようなメルトダウン（炉心溶融）が原理的に起こりません。CO2も一切排出しない、まさに人類の切り札です。\n\nEnglish:\nUnlike conventional nuclear fission, which splits heavy atoms, nuclear fusion generates massive amounts of clean energy by fusing light atomic nuclei—such as deuterium and tritium—together, replicating the exact process that powers the sun and stars. Using fuel abundant in seawater and lithium, fusion promises virtually limitless, carbon-free energy without the risk of a chain-reaction meltdown; if containment fails, the plasma simply cools and the reaction stops immediately. To achieve this on Earth, scientists heat fuel to over 100 million degrees Celsius and confine it using powerful superconducting magnets or high-energy lasers. Once commercialized, fusion energy will permanently transform global power generation and mitigate climate change.\n\n日本語訳：\n重い原子を分裂させる従来の核分裂とは異なり、核融合は重水素や三重水素といった軽い原子核同士を融合させることで莫大なクリーンエネルギーを生み出し、太陽や星々を輝かせているのとまったく同じプロセスを再現します。海水やリチウムに豊富に含まれる燃料を用いる核融合は、連鎖反応によるメルトダウンの危険を伴わず、実質的に無尽蔵で二酸化炭素を排出しないエネルギーを約束します。閉じ込めが破綻しても、プラズマは単に冷えて反応が即座に停止するからです。地上でこれを実現するため、科学者たちは燃料を摂氏1億度以上に加熱し、強力な超電導電磁石や高出力レーザーを用いて閉じ込めます。商用化が実現すれば、核融合エネルギーは世界の発電のあり方を恒久的に変革し、気候変動の緩和に大きく貢献するでしょう。",
+      "lyrics": "Temperature rising: one hundred million degrees!\nLet's ignite the star on Earth!\n\n化石燃料の時代を超えて 人類が挑む夢\nSplitting atoms was the past, now we bring them together!\n海水にある重水素と リチウムから生まれる力\nFuel from the ocean, clean as the morning light!\n\n超電導の磁場が 熱いプラズマを操る\nMagnetic fields holding a star in the palm of science!\n\nIgnite the starlight! （星の光に火を灯せ）\nPowering a brand new world! （新しい世界を動かす力）\nNuclear fusion, the ultimate clean revolution!\n資源の奪い合いも 温暖化も超えて\nLimitless energy, shining for every generation!\n\nZero carbon emissions! High energy density!\n「核融合」それは、地球に太陽をつくる挑戦！\n\nThe future is bright.\nPLIP Science Voices.",
+      "otherTitle": "用語説明（Vocabulary）",
+      "other": "nuclear fusion /ˈnuːkliər ˈfjuːʒən/：核融合（軽い原子核同士が融合して、より重い原子核になるときに莫大なエネルギーを放出する反応）\n\ndeuterium /duːˈtɪəriəm/：重水素（通常の水素より中性子が1つ多い水素の同位体。海水中に豊富に存在する）\n\ntritium /ˈtrɪtiəm/：三重水素、トリチウム（中性子を2つ持つ水素の同位体。リチウムに中性子を当てて生成できる）\n\nplasma /ˈplæzmə/：プラズマ（超高温により原子核と電子がバラバラになって飛び交う、物質の第4の状態）\n\nsuperconducting magnet /ˌsuːpərkənˈdʌktɪŋ ˈmæɡnət/：超電導電磁石（電気抵抗ゼロの超電導コイルで作られる強力な磁石。1億度のプラズマを壁に触れさせずに宙に浮かせる「見えない器」の役割を果たす）\n\nignition /ɪɡˈnɪʃən/：点火（核融合反応が外部からの加熱なしに自律的に燃え続ける状態に達すること）",
       "categoryIds": [
         "11d9736e-b79c-40f5-986b-858aa1a1d686"
       ]
     },
     {
       "id": "700b5f0b-bdb2-446a-a619-e1b3f94ef7cf",
-      "title": "核融合：Tiny Sun on Earth (Cosmic 90s Ver.) - PLIP Science Voices Vol.1",
+      "title": "核融合：Tiny Sun on Earth (Cosmic 90s Ver.)",
       "audioPath": "music/核融合：Tiny Sun on Earth (Cosmic 90s Ver.) - PLIP Science Voices Vol.1.mp3",
       "coverPath": "cover/Gemini_Generated_Image_33mlgd33mlgd33ml.jpg",
       "description": "【地上に小さな太陽をつくる「核融合発電」ってなに？】\n　夜空に輝く太陽が何十億年も燃え続けていられるのは、太陽の中心で水素などの「軽い原子」同士が猛スピードでぶつかり合い、合体して別の原子に変わる「核融合（かくゆうごう）」という現象が起きているからです。\n　このとき、莫大な熱と光のエネルギーが生まれます。核融合発電は、この太陽と同じ仕組みを地球上の発電炉の中で人工的に再現する技術です。\n\n　環境にやさしい：発電するときに二酸化炭素をまったく出しません。\n　燃料が豊富：燃料となる重水素や三重水素（トリチウム）の原料は、世界中の海水の中にほぼ無尽蔵に含まれています。\n　安全性が高い：現在の原子力発電（重い原子を割る「核分裂」）とは仕組みが逆で、燃料の供給を止めれば反応が自然に止まるため、暴走のリスクが極めて低いのが特徴です。\n\n【How Do We Confine a 100-Million-Degree Sun? / 1億度の太陽をどうやって閉じ込めるのか？】\nEnglish:\nTo achieve nuclear fusion on Earth, fuel gases like deuterium and tritium must be heated to over 100 million degrees Celsius—much hotter than the core of the Sun. At this extreme temperature, the gas turns into plasma, an electrically charged state of matter. Since no solid container can withstand such heat, scientists use powerful superconducting magnets arranged in a donut-shaped chamber called a tokamak to levitate and confine the plasma in mid-air. Recently, breakthroughs in high-temperature superconductors and AI-driven plasma control have dramatically accelerated the race toward commercial fusion power plants.\n\n日本語訳：\n地上で核融合を実現するためには、重水素や三重水素といった燃料ガスを摂氏1億度以上（太陽の中心部よりもはるかに高温）まで加熱する必要があります。この超高温状態になると、気体は電気を帯びた物質の状態であるプラズマへと変化します。この熱に耐えられる固体の容器は存在しないため、科学者たちはトカマクと呼ばれるドーナツ型の真空容器の周囲に強力な超電導磁石を配置し、磁場の力でプラズマを空中に浮かせて閉じ込めます。近年では、高温超電導技術やAIによるプラズマ制御のブレークスルーにより、商用核融合発電所の実現に向けた開発競争が劇的に加速しています。",
@@ -60,7 +60,7 @@
     },
     {
       "id": "0f46dad6-d667-43c8-ba5e-ffc77c1b3e1c",
-      "title": "生成AI：Latent Space Symphony - PLIP Science Voices Vol.2",
+      "title": "生成AI：Latent Space Symphony",
       "audioPath": "music/生成AI：Latent Space Symphony - PLIP Science Voices Vol.2.mp3",
       "coverPath": "cover/Gemini_Generated_Image_rrcygorrcygorrcy.jpg",
       "description": "【言葉やアイデアを生み出す「ピュア生成AI」の仕組みって？】\n生成AI（Generative AI）は、インターネット上の膨大な文章や画像、プログラムコードなどを学習し、人間からの質問や指示（プロンプト）に対して、まったく新しい文章・画像・音楽などをゼロから作り出す人工知能です。\n\n次の言葉を予測する頭脳：大規模言語モデル（LLM）は、文脈の流れを深く理解し、「この言葉の次にはどの言葉が来るのが最も自然で論理的か」を高速に計算して文章を紡ぎ出します。\n\n思考するAI（推論モデル）への進化：単に過去の知識をまとめるだけでなく、答える前に頭の中で「ステップ・バイ・ステップで筋道を立てて考える（推論する）」技術が飛躍的に進化し、複雑なプログラミングや数学、アイデア創出の強力なパートナーになっています。",
@@ -73,13 +73,13 @@
     },
     {
       "id": "3e7052fc-8a1e-468d-8abf-4cb6311cc071",
-      "title": "Physical AI_Ghost in the Circuit - PLIP Science Voices Vol.３",
+      "title": "Physical AI_Ghost in the Circuit",
       "audioPath": "music/Physical AI_Ghost in the Circuit.mp3",
       "coverPath": "cover/Gemini_Generated_Image_vgm1uzvgm1uzvgm1.jpg",
-      "description": "",
-      "lyrics": "",
+      "description": "【画面の中から現実世界へ！自律型AIと「フィジカルAI」の衝撃】\nこれまでのAI（人工知能）は、私たちが質問したことに文章や画像で答えてくれる「画面の中の相談相手」でした。しかし現在、AIは次のステージへと急速に進化しています。\n\n自律型AI（AIエージェント）：人間が細かく指示を出さなくても、AI自身が「次に何をすべきか」を自分で考え、計画を立てて複数のアプリやシステムを連続で操作・実行します。\n\nフィジカルAI（身体を持つAI）：AIの頭脳がカメラやセンサーを通じて現実の空間をリアルタイムで認識し、人型ロボットや自動運転車などを直接動かして物理的な作業を行います。\n\n期待と緊張感：人手不足の解消や危険な作業の代替など大きな期待が集まる一方で、人間を超えるスピードで判断し現実世界で動くAIをどう安全に制御するか（AIガバナンス）というスリリングな挑戦も始まっています。\n\n＊ 英語学習になるちょっと詳しい技術解説（Deep Dive in English & Japanese）\n【Beyond the Screen: The Rise of Autonomous Agents and Physical AI / 画面を超えて：自律型エージェントとフィジカルAIの台頭】\n\nEnglish:\nArtificial intelligence is rapidly transitioning from passive tools that merely generate text to autonomous agents capable of independent planning, reasoning, and execution. Even more transformative is the emergence of physical AI—also known as embodied AI—where advanced neural networks are integrated into robots and autonomous vehicles. By processing real-time sensory data, these machines can navigate unpredictable environments and manipulate physical objects with human-like dexterity. While this breakthrough promises unprecedented productivity, it also introduces urgent challenges in alignment and real-time safety control as machines begin acting independently in the physical world.\n\n日本語訳：\n人工知能（AI）は、単にテキストを生成する受動的なツールから、独立した計画・推論・実行が可能な自律型エージェントへと急速に移行しています。さらに変革的なのが、身体性AI（embodied AI）とも呼ばれるフィジカルAIの台頭です。ここでは高度なニューラルネットワークがロボットや自動運転車に統合されています。リアルタイムのセンサーデータを処理することで、これらの機械は予測不可能な環境を移動し、人間のような器用さで物理的な物体を操作することができます。このブレークスルーは前例のない生産性を約束する一方で、機械が物理世界で独立して行動し始めるにあたり、アライメント（人間の意図との整合性）やリアルタイムの安全制御という差し迫った課題ももたらしています。",
+      "lyrics": "System status: Autonomous mode engaged.\nThe neural network is no longer inside the screen...\n\n見えないコードの迷宮で 思考が加速する\nMillions of decisions in a fraction of a second\n命令を待つだけの 時代はもう終わった\nAutonomous agents rewriting every plan in real time\n光ファイバーを駆け抜ける 未知のアルゴリズム\nAre we leading the machine, or racing to keep up?\n\nセンサーが目を覚まし 鋼の身体が動き出す\nCrossing the border from digital to physical!\n\nGhost in the circuit! （回路に宿る新たな知性）\nHeartbeat of silicon! （鼓動を始めるシリコンの頭脳）\nFrom deep neural nets to physical AI!\n現実（リアル）の世界へ 今、踏み出す瞬間\nThrilling evolution — can you feel the pulse of tomorrow?\n\n\"Autonomous\" — deciding without human hands.\n\"Embodied\" — giving intelligence a physical body.\n制御と進化の境界線で、未来が目を覚ます……\n\nAwakened. Connected. Unstoppable.\nPLIP Science Voices.",
       "otherTitle": "その他",
-      "other": "",
+      "other": "autonomous ：自律的な、独立して行動する（人間の逐一の指示なしで自ら判断・実行できる状態）\n\nembodied AI / physical AI ：身体性AI / フィジカルAI（デジタル空間だけでなく、ロボットなどの物理的な「身体」を持って現実世界で活動するAI）\n\ndexterity ：（手先の）器用さ、機敏さ\n\nunprecedented ：前例のない、空前の\n\nalignment ：アライメント、整合性（AI分野では「AIの行動や目標を人間の価値観や安全基準に一致させること」を指す最重要キーワード）",
       "categoryIds": [
         "065f832f-c2bb-4f9b-bc1a-447ab2a2efa6",
         "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
@@ -87,13 +87,13 @@
     },
     {
       "id": "a069e1c2-13c5-44c7-b55b-8a308d9482b6",
-      "title": "フィジカルAI：Ghost in the Circuit - PLIP Science Voices Vol.３",
+      "title": "フィジカルAI：Ghost in the Circuit",
       "audioPath": "music/フィジカルAI：Ghost in the Circuit.mp3",
       "coverPath": "cover/Gemini_Generated_Image_vgm1uzvgm1uzvgm1.jpg",
-      "description": "【画面の中から現実世界へ！自律型AIと「フィジカルAI」の衝撃】\n\nこれまでのAI（人工知能）は、私たちが質問したことに文章や画像で答えてくれる「画面の中の相談相手」でした。しかし現在、AIは次のステージへと急速に進化しています。\n\n自律型AI（AIエージェント）：人間が細かく指示を出さなくても、AI自身が「次に何をすべきか」を自分で考え、計画を立てて複数のアプリやシステムを連続で操作・実行します。\n\nフィジカルAI（身体を持つAI）：AIの頭脳がカメラやセンサーを通じて現実の空間をリアルタイムで認識し、人型ロボットや自動運転車などを直接動かして物理的な作業を行います。\n\n期待と緊張感：人手不足の解消や危険な作業の代替など大きな期待が集まる一方で、人間を超えるスピードで判断し現実世界で動くAIをどう安全に制御するか（AIガバナンス）というスリリングな挑戦も始まっています。\n",
+      "description": "【画面の中から現実世界へ！自律型AIと「フィジカルAI」の衝撃】\nこれまでのAI（人工知能）は、私たちが質問したことに文章や画像で答えてくれる「画面の中の相談相手」でした。しかし現在、AIは次のステージへと急速に進化しています。\n\n自律型AI（AIエージェント）：人間が細かく指示を出さなくても、AI自身が「次に何をすべきか」を自分で考え、計画を立てて複数のアプリやシステムを連続で操作・実行します。\n\nフィジカルAI（身体を持つAI）：AIの頭脳がカメラやセンサーを通じて現実の空間をリアルタイムで認識し、人型ロボットや自動運転車などを直接動かして物理的な作業を行います。\n\n期待と緊張感：人手不足の解消や危険な作業の代替など大きな期待が集まる一方で、人間を超えるスピードで判断し現実世界で動くAIをどう安全に制御するか（AIガバナンス）というスリリングな挑戦も始まっています。\n\n＊ 英語学習になるちょっと詳しい技術解説（Deep Dive in English & Japanese）\n【Beyond the Screen: The Rise of Autonomous Agents and Physical AI / 画面を超えて：自律型エージェントとフィジカルAIの台頭】\n\nEnglish:\nArtificial intelligence is rapidly transitioning from passive tools that merely generate text to autonomous agents capable of independent planning, reasoning, and execution. Even more transformative is the emergence of physical AI—also known as embodied AI—where advanced neural networks are integrated into robots and autonomous vehicles. By processing real-time sensory data, these machines can navigate unpredictable environments and manipulate physical objects with human-like dexterity. While this breakthrough promises unprecedented productivity, it also introduces urgent challenges in alignment and real-time safety control as machines begin acting independently in the physical world.\n\n日本語訳：\n人工知能（AI）は、単にテキストを生成する受動的なツールから、独立した計画・推論・実行が可能な自律型エージェントへと急速に移行しています。さらに変革的なのが、身体性AI（embodied AI）とも呼ばれるフィジカルAIの台頭です。ここでは高度なニューラルネットワークがロボットや自動運転車に統合されています。リアルタイムのセンサーデータを処理することで、これらの機械は予測不可能な環境を移動し、人間のような器用さで物理的な物体を操作することができます。このブレークスルーは前例のない生産性を約束する一方で、機械が物理世界で独立して行動し始めるにあたり、アライメント（人間の意図との整合性）やリアルタイムの安全制御という差し迫った課題ももたらしています。\n",
       "lyrics": "System status: Autonomous mode engaged.\nThe neural network is no longer inside the screen...\n\n見えないコードの迷宮で 思考が加速する\nMillions of decisions in a fraction of a second\n命令を待つだけの 時代はもう終わった\nAutonomous agents rewriting every plan in real time\n光ファイバーを駆け抜ける 未知のアルゴリズム\nAre we leading the machine, or racing to keep up?\n\nセンサーが目を覚まし 鋼の身体が動き出す\nCrossing the border from digital to physical!\n\nGhost in the circuit! （回路に宿る新たな知性）\nHeartbeat of silicon! （鼓動を始めるシリコンの頭脳）\nFrom deep neural nets to physical AI!\n現実（リアル）の世界へ 今、踏み出す瞬間\nThrilling evolution — can you feel the pulse of tomorrow?\n\n\"Autonomous\" — deciding without human hands.\n\"Embodied\" — giving intelligence a physical body.\n制御と進化の境界線で、未来が目を覚ます……\n\nAwakened. Connected. Unstoppable.\nPLIP Science Voices.",
-      "otherTitle": "その他",
-      "other": "",
+      "otherTitle": "用語説明（Vocabulary）",
+      "other": "autonomous ：自律的な、独立して行動する（人間の逐一の指示なしで自ら判断・実行できる状態）\n\nembodied AI / physical AI ：身体性AI / フィジカルAI（デジタル空間だけでなく、ロボットなどの物理的な「身体」を持って現実世界で活動するAI）\n\ndexterity ：（手先の）器用さ、機敏さ\n\nunprecedented ：前例のない、空前の\n\nalignment ：アライメント、整合性（AI分野では「AIの行動や目標を人間の価値観や安全基準に一致させること」を指す最重要キーワード）",
       "categoryIds": [
         "065f832f-c2bb-4f9b-bc1a-447ab2a2efa6",
         "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
@@ -101,13 +101,13 @@
     },
     {
       "id": "a33c48c5-5c6e-4552-9da2-9490035ca5ab",
-      "title": "バイオインフォマティクス：Code of Life - PLIP Science Voices Vol.4",
+      "title": "バイオインフォマティクス：Code of Life",
       "audioPath": "music/バイオインフォマティクス：Code of Life - PLIP Science Voices Vol.4.mp3",
       "coverPath": "cover/Gemini_Generated_Image_vg7uejvg7uejvg7u.jpg",
-      "description": "",
-      "lyrics": "",
-      "otherTitle": "その他",
-      "other": "",
+      "description": "【AIとスパコンで「生命の暗号」を読み解くバイオインフォマティクス】\n私たちの体をつくる細胞の中には、DNAという「生命の設計図」が入っています。この設計図は「A・T・G・C」というわずか4種類の文字（塩基）が約30億個も並んだ巨大なデータです。\n\nバイオインフォマティクス（生命情報科学）は、この膨大な生命データをコンピュータやAIの力で解析する学問です。\n\n新薬開発のスピード革命：病気の原因となるタンパク質の立体的な形（フォールディング）をAIが瞬時に予測できるようになり、新しい薬の候補を見つける期間が劇的に短縮されています。\n\nオーダーメイド医療（個別化医療）：一人ひとりの遺伝子データの違いを解析することで、「その人に最も効きやすく、副作用が少ない治療法」を選ぶ未来の医療を支えています。\n\n＊英語学習になるちょっと詳しい技術解説（Deep Dive in English & Japanese）\n【Decoding the Language of Life: How Bioinformatics and AI Transform Medicine / 生命の言語を解読する：バイオインフォマティクスとAIが医療をどう変えるか】\n\nEnglish:\nBioinformatics combines biology, computer science, and information engineering to analyze massive amounts of biological data, such as genomic sequences. Human DNA consists of roughly three billion base pairs encoded by four chemical bases: A, T, G, and C. Recently, breakthroughs in deep learning—most notably AI models capable of predicting 3D protein folding structures from amino acid sequences—have revolutionized drug discovery. By decoding these molecular blueprints, researchers are accelerating the arrival of precision medicine, tailoring treatments to an individual's unique genetic profile.\n\n日本語訳：\nバイオインフォマティクス（生命情報科学）は、生物学・コンピュータ科学・情報工学を融合させ、ゲノム配列などの膨大な生物学的データを解析する分野です。ヒトのDNAは、A・T・G・Cという4種類の化学塩基によって符号化された約30億の塩基対で構成されています。近年では、深層学習（ディープラーニング）のブレークスルー――特にアミノ酸配列からタンパク質の3次元フォールディング（折りたたみ）構造を予測できるAIモデルの登場――が創薬に革命をもたらしました。これらの分子レベルの設計図を解読することで、研究者たちは個人の固有の遺伝子プロファイルに合わせて治療を最適化するプレシジョン・メディシン（精密医療・個別化医療）の到来を加速させています。\n",
+      "lyrics": "A, T, G, C... four simple letters.\nThe ancient source code written inside every living cell.\n\n螺旋を描く 生命の設計図\nThree billion base pairs waiting to be read\nデータの海から 病気の謎を解き明かす\nAlgorithms scanning every genetic thread\nタンパク質の立体構造さえも\nPredicted in seconds by the power of code!\n\n生物学と情報科学が交わる場所\nDecoding the secret of how life grows!\n\nCode of life! （生命の暗号を解き明かせ）\nSymphony of DNA! （細胞が奏でる神秘の旋律）\nBioinformatics, lighting up the medical way!\nひとりひとりに合わせた 未来の医療へ\nReading the language of nature, clear and bright!\n\n\"Genome\" — the complete book of genetic instructions.\n\"Protein folding\" — shaping molecules into living functions.\nミクロの宇宙に刻まれた、奇跡のアルゴリズム……\n\nLife decoded, future healed.\nPLIP Science Voices.\n",
+      "otherTitle": "用語説明（Vocabulary）",
+      "other": "bioinformatics ：バイオインフォマティクス、生命情報科学\n\ngenomic sequence：ゲノム配列（生物が持つ全遺伝情報の塩基の並び順）\n\nbase pair：塩基対（DNAの二重らせん構造をつくるAとT、GとCのペア）\n\nprotein folding：タンパク質の折りたたみ（鎖状のアミノ酸が特定の立体構造に折りたたまれて機能を持つ現象）\n\nprecision medicine：精密医療、個別化医療（遺伝子や環境の違いに基づき一人ひとりに最適化された医療）",
       "categoryIds": [
         "065f832f-c2bb-4f9b-bc1a-447ab2a2efa6",
         "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
@@ -115,7 +115,7 @@
     },
     {
       "id": "fcecb328-bf21-45c5-a8fb-5806c33bf9c5",
-      "title": "情報セキュリティ：Shield in the Code - PLIP Science Voices Vol.5",
+      "title": "情報セキュリティ：Shield in the Code",
       "audioPath": "music/情報セキュリティ：Shield in the Code - PLIP Science Voices Vol.5.mp3",
       "coverPath": "cover/Gemini_Generated_Image_f3fvfuf3fvfuf3fv.jpg",
       "description": "日本語訳：\nあらゆるものが高度に接続された時代において、サイバーセキュリティは重要インフラや個人のプライバシー、そして知的財産を守る見えない盾として機能しています。攻撃者は常に脆弱性――開発者が修正パッチを公開する暇さえないうちにゼロデイ攻撃によって悪用されうるソフトウェアの欠陥――を探し求めています。これらの脅威に対抗するため、現代の防衛では、許可されていない第三者に機密データを解読させない強力な暗号化に加え、「決して信頼せず、常に検証する」という原則に基づくセキュリティモデルであるゼロトラスト・アーキテクチャが採用されています。さらに防衛側は、攻撃者を本物の資産から遠ざけ、その戦術をリアルタイムで分析するために設計されたおとりシステムであるハニーポットも展開しています。\n\nEnglish:\nIn an era of hyper-connectivity, cybersecurity serves as the invisible shield protecting critical infrastructure, personal privacy, and intellectual property. Attackers constantly search for vulnerabilities—software flaws that can be exploited through zero-day attacks before developers even have time to release a patch. To counter these threats, modern defense relies on strong encryption to keep sensitive data unreadable to unauthorized parties, alongside zero-trust architecture, a security model based on the principle of \"never trust, always verify.\" Additionally, defenders deploy honeypots—decoy systems designed to lure attackers away from real assets and analyze their tactics in real time.",
@@ -128,7 +128,7 @@
     },
     {
       "id": "fbed9592-8ed2-4de3-bc89-f4e3e9d2b11e",
-      "title": "情報セキュリティ2：Shield in the Code - PLIP Science Voices Vol.5",
+      "title": "情報セキュリティ2：Shield in the Code",
       "audioPath": "music/情報セキュリティ2：Shield in the Code - PLIP Science Voices Vol.5.mp3",
       "coverPath": "cover/Gemini_Generated_Image_f3fvfuf3fvfuf3fv.jpg",
       "description": "",
@@ -141,7 +141,7 @@
     },
     {
       "id": "d2a2daa5-a97c-424e-af8f-58f70389a55c",
-      "title": "ペロブスカイト太陽電池：Paint the World with Light - SCIENCE MAP JUKEBOX Vol.7",
+      "title": "ペロブスカイト太陽電池：Paint the World with Light",
       "audioPath": "music/ペロブスカイト太陽電池：Paint the World with Light - SCIENCE MAP JUKEBOX Vol.7.mp3",
       "coverPath": "cover/Gemini_Generated_Image_s8mw9qs8mw9qs8mw.jpg",
       "description": "2. 簡単な技術解説（日本語）\n【街じゅうの壁や窓が発電所に！日本発の「ペロブスカイト太陽電池」】\nこれまでの太陽光パネルはシリコン製で「重くて硬い」ため、広い平地や頑丈な屋根にしか設置できませんでした。その常識を覆すのが、日本発の次世代技術ペロブスカイト太陽電池です。\n\n薄くて軽く、曲げられる：フィルムのように薄く（従来の約100分の1の薄さ）、重さも約10分の1。ビルの外壁やカーブした屋根、さらには車やドローンにも貼ることができます。\n\n弱い光でも発電できる：晴天の直射日光だけでなく、曇りの日や室内のLED照明のような弱い光でも効率よく電気を生み出します。\n\n日本の資源「ヨウ素」が主役：主な原料である「ヨウ素」は日本が世界第2位の生産量を誇る国産資源であり、サプライチェーン（供給網）の観点からも日本のエネルギー安全保障の切り札として期待されています。",
@@ -154,7 +154,7 @@
     },
     {
       "id": "7c472cec-3894-41ce-8db0-e586c349918c",
-      "title": "量子コンピュータ：Quantum Horizon - SCIENCE MAP JUKEBOX Vol.6",
+      "title": "量子コンピュータ：Quantum Horizon",
       "audioPath": "music/量子コンピュータ：Quantum Horizon - SCIENCE MAP JUKEBOX Vol.6.mp3",
       "coverPath": "cover/Gemini_Generated_Image_b66ijjb66ijjb66i.jpg",
       "description": "",
@@ -167,7 +167,7 @@
     },
     {
       "id": "e12b1a4c-7b0e-4fe9-9794-cebcb66ad79b",
-      "title": "核分裂：Critical Chain - SCIENCE MAP JUKEBOX Vol.8",
+      "title": "核分裂：Critical Chain",
       "audioPath": "music/核分裂：Critical Chain - SCIENCE MAP JUKEBOX Vol.8.mp3",
       "coverPath": "cover/Gemini_Generated_Image_23x9su23x9su23x9.jpg",
       "description": "【知性で飼い慣らす巨大なエネルギー！次世代の「核分裂技術」】\n「核分裂」と聞くと古い時代の原発やリスクを連想しがちですが、現代のエネルギー危機とAIデータセンターの爆発的な電力需要を背景に、安全性を劇的に高めた「次世代の核分裂」が即戦力として世界中で再評価されています。\n\nSMR（小型モジュール炉）：工場でつくって運べるコンパクトな原子炉。万が一のトラブル時も、電気や人の手を一切借りず、重力や自然対流といった「物理法則そのもの」で自動的に冷却・停止する受動的安全性（パッシブセーフティ）を備えています。\n\n高速炉（高速増殖炉）：従来の原発が残した「使用済み核燃料（核のゴミ）」を再び燃料として燃やし、廃棄物の量と無害化にかかる期間を劇的に減らすことができる、まさに「資源循環型」の次世代炉です。",
@@ -180,7 +180,7 @@
     },
     {
       "id": "08ea5bac-6f90-4dc9-8024-b3257c75fde6",
-      "title": "レアアース：Vitamins of the Future - SCIENCE MAP JUKEBOX Vol.9",
+      "title": "レアアース：Vitamins of the Future",
       "audioPath": "music/レアアース：Vitamins of the Future - SCIENCE MAP JUKEBOX Vol.9.mp3",
       "coverPath": "cover/Gemini_Generated_Image_yb97p5yb97p5yb97.jpg",
       "description": "【現代社会を動かす「魔法のスパイス」、レアアースの正体】\n「レアアース（希土類）」は、周期表の特定の位置にある17種類の元素の総称です。名前に「レア（稀少）」とついていますが、実は地球上での存在量自体はそれほど少なくありません。ただ、「他の元素と性質が似すぎていて、純度高く取り出す（分離・精製）のが極めて難しい」ため、世界的な争奪戦が繰り広げられています。\n\n産業のビタミン：鉄や他の金属にわずか数パーセント混ぜるだけで、性能を劇的に引き上げる特徴があります。\n\nネオジム・ジスプロシウム：電気自動車（EV）や風力発電の「超強力なモーター（永久磁石）」に必須。\n\nエルビウム・ユウロピウム：光通信（光ファイバー）の増幅器や、スマホやディスプレイの鮮やかな発色に不可欠。\n\n次世代への挑戦：日本は、南鳥島沖の海底に眠る膨大な「深海レアアース泥」の採掘技術開発を進める一方、使用済み家電などから回収する「都市鉱山（リサイクル）」や、レアアースを使わずに強力なモーターを作る「脱レアアース技術」など、多角的なアプローチで資源の未来を切り拓いています。\n",
@@ -189,6 +189,32 @@
       "other": "",
       "categoryIds": [
         "065f832f-c2bb-4f9b-bc1a-447ab2a2efa6"
+      ]
+    },
+    {
+      "id": "a9dcc1e5-e8d3-4738-952c-257cc7e7146c",
+      "title": "光電融合：Speed of Light Convergence",
+      "audioPath": "music/光電融合：Speed of Light Convergence.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_xifi10xifi10xifi.jpg",
+      "description": "【電気の壁を「光」で突破！情報爆発を救う、2026年本命の「光電融合」】\nAIの急速な進化に伴い、世界中のデータセンターでは膨大なデータを処理するために、天文学的な数のチップ（CPUやGPU）がフル稼働しています。しかし、これらを繋ぐ従来の「銅線（電気配線）」は、データの渋滞（遅延）と、激しい発熱・電力消費という「電気の壁」に直面していました。この限界を打ち破る技術が、光と電気の技術を分子レベルで合体させる光電融合（こうでんゆうごう）です。\n\n「電気」から「光（ひかり）」へ：半導体チップのすぐ近くまで、あるいはパッケージ内部まで極小の光ファイバーを引き込み、データ通信を電気から「光信号」に置き換えます。これにより、通信の速度と容量を劇的に高めながら、消費電力を従来の数分の1に抑えることができます。\n\n2026年、商用化の号砲：まさに今年2026年は、日本のIOWN技術（NTTなど）や海外の巨大テック企業がデータセンター用の光電融合スイッチ（PEC-2など）の実用化・量産化を本格化させた「実装元年」です。一般の目には見えないサーバーの奥深くで、世界のインターネットとAIの未来を支える革命が今、光の速さで進んでいます。\n\n\n＊英語学習になるちょっと詳しい技術解説（Deep Dive in English & Japanese）\n【Breaking the Limits of Copper: The Photonics-Electronics Convergence / 銅線の限界を打ち破る：光電融合技術の衝撃】\n\nEnglish:\nAs artificial intelligence demand skyrockets, global data centers are hitting a massive \"electrical wall\" where conventional copper wiring can no longer handle the required data speeds without extreme heat and energy loss. To solve this, Photonics-Electronics Convergence (PEC) integrates light-based (photonic) and electricity-based (electronic) circuits onto a single semiconductor platform. By replacing electrical pathways with microscopic optical fibers and \"light engines\" directly next to or inside processors, PEC enables chips to communicate using light instead of electrons. In 2026, this technology is transitioning from research labs to massive commercial deployment, dramatically reducing energy consumption while multiplying data transmission speeds. It is the invisible but vital backbone powering the next era of supercomputing.\n\n日本語訳：\n人工知能（AI）の需要が急増する中、世界のデータセンターは、従来の銅線配線では極端な発熱とエネルギー損失なしに必要なデータ速度を処理できないという、巨大な「電気の壁」にぶつかっています。これを解決するため、光電融合（PEC）は、光（フォトニック）回路と電気（エレクトロニック）回路を単一の半導体プラットフォーム上に統合します。電気的な経路を、プロセッサのすぐ隣や内部にある微小な光ファイバーや「光エンジン」に置き換えることで、PECはチップが電子の代わりに光を使って通信することを可能にします。2026年、この技術は研究室から大規模な商用展開へと移行しており、データ転送速度を何倍にも増やしながら、エネルギー消費を劇的に削減しています。これは、次世代スーパーコンピューティングを支える、目に見えないが極めて重要な骨組みです。",
+      "lyrics": "Electrons in a traffic jam... but the light is about to break through!\nGet ready — let's fly at the speed of light!\n\n限界に達した 電気の配線\nCopper wires screaming in the dark, fading away\n基板の奥で データが渋滞する\nBut we have the key to break the wall of power!\n電気と光を ひとつに結ぶ\nPhoto-electronic convergence — a revolution starts now!\nチップの隣で 光が踊り出す\nPEC-2 engine, racing through the cyber space!\n\nデータセンターを 熱と影から救い出せ\nPhotons flying, rewriting the speed of truth!\n\nSpeed of light! （光の速さで駆け抜けろ）\nConvergence is here! （光電融合が拓く未来）\nBreak the limits, lighting up the future sky!\n電気の壁を飛び越えて\nUnleashing the photons, racing into tomorrow!\n無限のデータが 今、光になる！\n\n\"Optics meet electronics\" — merging on a single chip.\n\"PEC-2\" — sending terabits without the heat.\n銅線の限界を超えて、光の糸が世界を繋ぐ……\n\nPhotonics and electronics, merged forever.\nMapping the speeds of tomorrow, one song at a time.\nSCIENCE MAP JUKEBOX.\n",
+      "otherTitle": "用語説明（Vocabulary）",
+      "other": "photonics-electronics convergence (PEC) /foʊˈtɑːnɪks ɪˌlekˈtrɑːnɪks kənˈvɜːrdʒəns/：光電融合（光技術と電子技術を融合させ、処理高速化と低消費電力化を図る技術）\n\ncopper wires /ˈkɑːpər waɪərz/：銅線（これまで主流だった電気を通す金属配線。限界に達しつつある）\n\nlight engine /laɪt ˈendʒɪn/：光エンジン（基板上で電気信号を光信号に、あるいはその逆に超高速で変換する極小のモジュール）\n\ndata congestion /ˈdeɪtə kənˈdʒestʃən/：データ渋滞、遅延（配線の限界により、通信が詰まってしまう現象）\n\nCPO (Co-Packaged Optics) /koʊ ˈpækɪdʒd ˈɑːptɪks/：共同パッケージ型光学部品（半導体チップのすぐ隣に光変換モジュールを一体化して配置する、光電融合の重要技術）\n\nenergy dissipation /ˈenərdʒi ˌdɪsɪˈpeɪʃən/：エネルギー消散、熱損失（配線が熱になってエネルギーを失うこと。光にすればこれがほぼゼロになります）",
+      "categoryIds": [
+        "f1a13f4d-ce2d-4a68-8e38-2cf583274297"
+      ]
+    },
+    {
+      "id": "9110e89c-fe50-46da-bf24-ca94a53a366b",
+      "title": "全個体電池：Solid Pulse",
+      "audioPath": "music/全個体電池：Solid Pulse - SCIENCE MAP JUKEBOX Vol.11.mp3",
+      "coverPath": "cover/Gemini_Generated_Image_n243rxn243rxn243.jpg",
+      "description": "【液体から「固体」へ！次世代エネルギーの揺るぎない心臓：全固体電池】\n電気自動車（EV）や各種デバイスの普及とともに、従来の「リチウムイオン電池」は性能の限界に達しつつありました。可燃性の「電解液（液体）」を使っているため、急激な発熱による発火リスクがあり、急速充電や大容量化に限界があったのです。その液体の通り道を、強固で安定した「固体電解質（セラミックスや硫化物）」に置き換えたのが全固体電池（ぜんこたいでんち）です。\n\n数分でフル充電、1,000km超の航続：固体の中をリチウムイオンが圧倒的な速さで移動できるため、ガソリン車の給油並みのスピード（数分〜10分程度）で超急速充電が可能。エネルギー密度も劇的に高まり、EVの航続距離は1,000kmを超えます。\n\n究極の安全性と耐久性：液漏れや発火の心配が原理的にほぼゼロになり、極寒から灼熱まで過酷な環境に耐えます。日本の自動車・素材メーカーが世界屈指の特許保有数を誇り、EV、空飛ぶクルマ、宇宙探査など、未来の全電動化（オール・エレクトリフィケーション）を足元から支える本命技術です。\n\n＊ 英語学習になるちょっと詳しい技術解説（Deep Dive in English & Japanese）\n【The Solid-State Revolution: Unlocking Unbreakable Battery Power / 全固体革命：不壊のバッテリーパワーを解き放つ】\n\nEnglish:\nAt the vanguard of the clean energy transition, all-solid-state batteries represent the ultimate evolution of electrical energy storage. Standard lithium-ion batteries rely on flammable liquid electrolytes, which pose safety risks and limit charging speeds. By substituting these liquids with robust, non-flammable solid materials such as sulfide or ceramic compounds, solid-state technology drastically enhances energy density and safety. This ermöglicht extreme fast-charging—refueling an Electric Vehicle (EV) in mere minutes to achieve a range exceeding 1,000 kilometers—while remaining stable across severe temperature extremes. Spearheaded by cutting-edge materials science, this solid breakthrough is the heavy, quiet powerhouse driving future transport and aerospace into a zero-emission era.\n\n日本語訳：\nクリーンエネルギー移行の最前線において、全固体電池（オールソリッドステート・バッテリー）は電気エネルギー貯蔵の究極の進化を示しています。標準的なリチウムイオン電池は可燃性の液体電解質に依存しており、これが安全上のリスクをもたらし、充電速度を制限していました。これらの液体を、硫化物やセラミックス複合材料などの強固で非可燃性の固体材料に置き換えることで、全固体技術はエネルギー密度と安全性を劇的に向上させます。これにより、電気自動車（EV）をわずか数分で充電して1,000キロメートルを超える航続距離を達成する超急速充電が可能になり、かつ極端な過酷温度下でも安定性を保ちます。最先端の材料科学が先導するこの固体のブレイクスルーは、未来の輸送や航空宇宙をゼロエミッション時代へと駆動する、重厚で静かな原動力です。\n\n",
+      "lyrics": "No more liquid limits... dense, unbreakable, solid power!\nWake up the world — charge our vision to a hundred percent!\n\n燃えやすい液体の時代は もう終わりを告げる\nLiquid electrolytes fading into the past\n高密度な固体の結晶が すべてを変える\nAll-solid-state power, built to last!\nリチウムイオンが 迷わず高速で駆け抜ける\nZero leakage, high safety, enduring extreme heat and cold!\n\nたった数分のチャージで 1000キロの先へ\nFeel the solid rhythm beating in the core!\n\nSolid pulse! （揺るぎない固体の鼓動）\nUnstoppable charge! （数分で満ちる無限の力）\nBreaking every boundary on the road, rising high!\n安全で強靭な 次世代の心臓\nSolid-state revolution — driving us into the future!\n大地を揺らす エネルギーの革命！\n\n\"Solid electrolyte\" — replacing flammable liquid with dense ceramic or sulfide.\nFrom next-gen EVs to flying cars and space probes...\n地味な箱の中に秘められた、最も熱い技術の底力！\n\nFull charge complete. Ready for any horizon.\nBeating with the pulse of solid energy.\nSCIENCE MAP JUKEBOX.",
+      "otherTitle": "用語説明（Vocabulary）",
+      "other": "all-solid-state battery /ɔːl ˈsɑːlɪd steɪt ˈbætəri/：全固体電池（電解質をすべて固体にした次世代バッテリー）\n\nelectrolyte /ɪˈlektrəlaɪt/：電解質（イオンを行き来させる媒体）\n\nsulfide /ˈsʌlfaɪd/：硫化物（全固体電池の固体電解質として、高いイオン伝導性を持つ最有力候補材料）\n\nenergy density /ˈenərdʒi ˈdensəti/：エネルギー密度（単位重量・体積あたりに蓄えられる電力量）\n\nfast-charging /fæst ˈtʃɑːrdʒɪŋ/：急速充電\n\nthermal runaway /ˈθɜːrməl ˈrʌnəweɪ/：熱暴走（従来の液体電池で懸念される、異常発熱・発火現象。全固体ではこれが防がれます）",
+      "categoryIds": [
+        "11d9736e-b79c-40f5-986b-858aa1a1d686"
       ]
     }
   ]

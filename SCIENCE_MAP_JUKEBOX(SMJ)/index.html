@@ -739,7 +739,6 @@
     }
 
     .player-cover:disabled { cursor: default; }
-    .player-lyrics-btn { align-self: flex-start; min-height: 28px; padding: 3px 10px; }
     .player-now .mode-status-strip { flex-wrap: wrap; }
     .cover-view-body { display: flex; justify-content: center; align-items: center; min-height: 0; }
     .cover-view-body .cover-media { width: auto; height: auto; max-width: 100%; max-height: 70vh; object-fit: contain; }
@@ -1381,55 +1380,509 @@
         height: 58px;
       }
     }
+  
+    #viewModal .view-panel { width:min(1100px,96vw); max-height:94vh; overflow:auto; background:#151922; color:#e1e6ef; border-radius:16px; padding:20px; }
+    .view-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:start; }
+    #viewCover { aspect-ratio:1; width:100%; position:relative; overflow:hidden; border-radius:12px; background:#252d3b; }
+    #viewCover .cover-media { width:100%; height:100%; object-fit:contain; }
+    .view-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin:12px 0; }
+    #viewText { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.7; background:#252d3b; padding:16px; border-radius:10px; max-height:55vh; overflow:auto; }
+    #viewTabs button[aria-pressed=true] { background:var(--accent); color:#111; }
+    #viewSeek { width:100%; } #viewTitle { text-align:center; overflow-wrap:anywhere; margin:12px 0; }
+    #viewModal:fullscreen .view-panel { width:100%; max-height:100%; height:100%; }
+    @media(max-width:700px) { .view-grid {grid-template-columns:1fr; gap:12px;} #viewCover {max-width:380px;margin:auto;} #viewModal .view-panel {padding:12px;} #viewText {max-height:45vh;} }
+  </style>
+  <style>
+    :root {
+      --plip-bg: #020617;
+      --plip-header: #0f172a;
+      --plip-panel: #0f172a;
+      --plip-panel-2: #111827;
+      --plip-border: #334155;
+      --plip-border-soft: #1e293b;
+      --plip-text: #f8fafc;
+      --plip-muted: #94a3b8;
+      --plip-muted-2: #64748b;
+      --plip-accent: #818cf8;
+      --plip-accent-strong: #6366f1;
+      --plip-danger: #fda4af;
+      --plip-radius: 16px;
+    }
+
+    .plip-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(51, 65, 85, .85);
+      background: rgba(15, 23, 42, .96);
+      box-shadow: 0 12px 28px rgba(0,0,0,.28);
+      backdrop-filter: blur(12px);
+    }
+
+    .plip-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .plip-symbol-area {
+      position: relative;
+      flex: 0 0 auto;
+      width: clamp(68px, 8vw, 88px);
+      height: clamp(92px, 11vw, 118px);
+      overflow: visible;
+    }
+
+    .plip-symbol-frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 0;
+      background: transparent;
+      border-radius: 18px;
+    }
+
+    /* ボタンHTMLには触れず、母型側だけで出すPLIP吹き出し */
+    .plip-template-bubble {
+      position: absolute;
+      left: 0;
+      top: calc(clamp(68px, 8vw, 88px) - 5px);
+      width: 100%;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .plip-template-bubble svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    @keyframes plipNobleFloatTemplate {
+      0%, 100% { transform: translate3d(0,0,0) rotate(.001deg); }
+      50% { transform: translate3d(0,2px,0) rotate(.001deg); }
+    }
+
+    @keyframes plipRainbowBulbTemplate {
+      0% { fill: #ff0055; filter: drop-shadow(0 0 3px rgba(255,0,85,.5)); }
+      14% { fill: #ff5500; }
+      28% { fill: #ffcc00; }
+      42% { fill: #00ff66; }
+      56% { fill: #00ccff; }
+      70% { fill: #3333ff; }
+      84% { fill: #9900ff; }
+      100% { fill: #ff0055; filter: drop-shadow(0 0 3px rgba(255,0,85,.5)); }
+    }
+
+    @keyframes plipBoltFlashTemplate {
+      0%, 100% { opacity: .85; filter: drop-shadow(0 0 1px #fde047); }
+      50% { opacity: 1; filter: drop-shadow(0 0 5px #fde047); }
+    }
+
+    .plip-template-bubble-float {
+      animation: plipNobleFloatTemplate 3s infinite ease-in-out;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .plip-template-bulb {
+      animation: plipRainbowBulbTemplate 7s linear infinite;
+    }
+
+    .plip-template-bolt {
+      animation: plipBoltFlashTemplate 1.5s infinite ease-in-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .plip-template-bubble-float,
+      .plip-template-bulb,
+      .plip-template-bolt {
+        animation: none;
+      }
+    }
+
+    .plip-title-wrap {
+      min-width: 0;
+    }
+
+    .plip-title {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(18px, 2.1vw, 28px);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: .01em;
+      overflow-wrap: anywhere;
+    }
+
+    .plip-subtitle {
+      margin: 3px 0 0;
+      color: var(--plip-muted);
+      font-size: 12px;
+    }
+
+    .plip-header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .plip-action,
+    .language-current,
+    .language-link,
+    .language-disabled {
+      min-height: 40px;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .plip-action {
+      border: 1px solid var(--plip-border);
+      color: #e2e8f0;
+      background: #111827;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .plip-action:hover { background: #1e293b; color: #fff; }
+
+    .plip-link-icon {
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .language-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-width: 126px;
+      border: 1px solid var(--plip-border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b1220;
+    }
+
+    .language-switcher > * {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 0;
+      min-height: 40px;
+    }
+
+    .language-current {
+      color: #fff;
+      background: #334155;
+    }
+
+    .language-link {
+      color: #cbd5e1;
+      background: #111827;
+    }
+
+    .language-link:hover { color: #fff; background: #1e293b; }
+
+    .language-disabled {
+      color: #64748b;
+      background: #0f172a;
+      cursor: not-allowed;
+    }
+
+    .plip-common-footer {
+      width: 100%;
+      padding: 8px 12px 10px;
+      border-top: 1px solid rgba(71, 85, 105, .65);
+      background: rgba(2, 6, 23, .86);
+      color: #94a3b8;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .plip-footer-line {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .plip-now-playing {
+      color: #cbd5e1;
+      font-weight: 800;
+    }
+
+    .trajectory-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px 9px;
+      margin-top: 2px;
+    }
+
+    .trajectory-open-button {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #cbd5e1;
+      font: inherit;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .trajectory-open-button:hover { color: #fff; }
+
+    /* =========================================================
+       PLIP共通モーダル
+       ========================================================= */
+    .plip-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(2, 6, 23, .78);
+      backdrop-filter: blur(8px);
+    }
+
+    .plip-modal-box {
+      width: min(620px, 100%);
+      max-height: min(84vh, 760px);
+      overflow-y: auto;
+      border: 1px solid #475569;
+      border-radius: 18px;
+      padding: 22px;
+      background: #0f172a;
+      box-shadow: 0 24px 70px rgba(0,0,0,.55);
+    }
+
+    .plip-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .plip-modal-title {
+      margin: 0;
+      color: #fff;
+      font-size: 20px;
+    }
+
+    .plip-modal-close {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      color: #e2e8f0;
+      background: #111827;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .plip-modal-close:hover { background: #1e293b; }
+
+    .modal-copy {
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .trajectory-history-content {
+      color: #dbeafe;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+      line-height: 1.8;
+      text-align: left;
+    }
+    #plip-history-modal article + article { margin-top: 18px; }
+    #plip-history-modal h3 { margin: 0 0 4px; font-size: 15px; }
+    #plip-history-modal ul { margin: 0; padding-left: 1.5em; }
+
+
+    .plip-header { z-index: 35; }
+    .plip-jukebox-title-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .plip-brand { flex: 1 1 auto; }
+    .plip-title-wrap .header-actions { margin-top: 8px; }
+    @media (max-width: 480px) {
+      .plip-brand { width: 100%; }
+      .plip-title-wrap { flex: 1; }
+      .plip-title-wrap .header-actions .btn { flex: 0 1 auto; }
+    }
+    .app-main { padding-bottom: 24px; }
+    .plip-common-footer { margin-bottom: calc(var(--player-height) + 12px); }
+    .plip-header button, .plip-modal button, .plip-common-footer button { font-family: inherit; }
+    @media (max-width: 900px) {
+      .plip-header { position: relative; align-items: flex-start; flex-direction: column; }
+      .plip-header-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+    }
+    @media (max-width: 640px) {
+      .plip-header { padding: 10px 12px 12px; }
+      .plip-brand { align-items: flex-start; }
+      .plip-symbol-area { width: 70px; height: 95px; }
+      .plip-template-bubble { top: 65px; }
+      .plip-title { font-size: 18px; }
+      .plip-subtitle { font-size: 11px; }
+      .plip-action, .language-current, .language-link, .language-disabled { min-height: 44px; font-size: 12px; }
+      .language-switcher { min-width: 118px; }
+      .plip-common-footer { font-size: 10px; padding: 7px 8px 9px; }
+      .plip-modal { padding: 12px; }
+      .plip-modal-box { padding: 18px 15px; max-height: 88vh; }
+    }
+    .plip-modal[hidden], .plip-header [hidden] { display: none !important; }
   </style>
 </head>
 <body>
+  <script>
+    window.PLIP_CONFIG = {
+      workTitle: "NEON JUKEBOX",
+      subtitle: "PLIP音楽作品 共通母型",
+      symbolButtonFile: "./SMJ_button_link.html",
+      plipLinksUrl: "https://hiro-seki-tech.github.io/Produce-your-Life-with-IP/links",
+
+      // 言語切替は作品に不要なら false。
+      languageSwitchVisible: true,
+      currentLanguage: "ja",
+      otherLanguagePublished: false,
+      otherLanguageFile: "./index_en.html",
+
+      footerCredit: "© 2026 PLIP & Hiro-Seki-Tech",
+      footerNotice: "無断転載及びハルシネーションはお断り申し上げます。",
+      version: "1.23 試作",
+      updated: "2026.12.11",
+
+      usageTitle: "使い方",
+      usageText: "楽曲を追加し、一覧から再生します。music/ に音源、cover/ にカバーを配置してください。JSON保存で楽曲情報とplaylist.jsonを保存できます。playlist.jsonはmusic/に配置してください。\nカテゴリー・検索・お気に入りで楽曲を探せます。鑑賞モードでは歌詞や説明を表示できます。月のボタンでスリープタイマーを設定できます。",
+
+      trajectoryTitle: "NEON JUKEBOXの軌跡"
+      // 軌跡は下部 #plip-history-modal 内の article だけを編集する（表示とLINK HP取得で共用）。
+    };
+  </script>
+  <header class="plip-header">
+    <div class="plip-brand">
+      <div class="plip-symbol-area" aria-label="PLIPシンボル">
+        <!--
+        【固定仕様】
+        既存のリンク参照式ボタンHTMLを、そのまま iframe で参照する。
+        iframe 内部のCSS/JSは変更しない。
+        -->
+        <iframe
+          id="plip-symbol-frame"
+          class="plip-symbol-frame"
+          title="PLIPシンボルボタン"
+          sandbox="allow-scripts allow-same-origin"
+        ></iframe>
+
+        <!--
+        LINK HPでは出さず、PLIP作品本体だけで表示する吹き出し。
+        デザインは既存リンク参照式ボタンのPLIP吹き出しを母型側へ移植。
+        -->
+        <div class="plip-template-bubble" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 35">
+            <g class="plip-template-bubble-float" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+              <path d="M 6 8 H 42 L 48 3 L 54 8 H 90 A 4 4 0 0 1 94 12 V 29 A 4 4 0 0 1 90 33 H 6 A 4 4 0 0 1 2 29 V 12 A 4 4 0 0 1 6 8 Z"
+                    fill="#151d30" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.85"
+                    filter="drop-shadow(0 3px 6px rgba(0,0,0,0.4))"></path>
+              <g transform="translate(6, 11) scale(0.85)">
+                <g stroke="#fbbf24" stroke-linecap="round" stroke-width="1.2" opacity="0.55">
+                  <line x1="8" y1="1" x2="8" y2="3"></line>
+                  <line x1="3" y1="3" x2="4.5" y2="4.5"></line>
+                  <line x1="1" y1="8" x2="3" y2="8"></line>
+                  <line x1="3" y1="13" x2="4.5" y2="11.5"></line>
+                  <line x1="13" y1="11.5" x2="11.5" y2="10"></line>
+                  <line x1="15" y1="8" x2="13" y2="8"></line>
+                  <line x1="13" y1="3" x2="11.5" y2="4.5"></line>
+                </g>
+                <path class="plip-template-bulb"
+                      d="M8,2 C4.7,2 2,4.7 2,8 C2,10.1 3.1,11.2 4,12.1 C4.6,12.7 4.7,13.2 4.7,13.8 L11.3,13.8 C11.3,13.2 11.4,12.7 12,12.1 C12.9,11.2 14,10.1 14,8 C14,4.7 11.3,2 8,2 Z"
+                      fill="#94a3b8"></path>
+                <path d="M5.5,9.5 L7,6.5 L9,6.5 L10.5,9.5"
+                      fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+                      opacity="0.95" style="filter:drop-shadow(0 0 1px #fff)"></path>
+                <path d="M4.7,13.8 H11.3 V15.5 C11.3,16 10.9,16.5 10.3,16.5 H5.7 C5.1,16.5 4.7,16 4.7,15.5 Z"
+                      fill="#94a3b8" stroke="#334155" stroke-width="0.5"></path>
+                <path d="M5.5,16.5 H10.5 V17.5 C10.5,18 10,18.5 9.5,18.5 H6.5 C6,18.5 5.5,18 5.5,17.5 Z"
+                      fill="#475569"></path>
+                <line x1="5" y1="14.8" x2="11" y2="14.8" stroke="#334155" stroke-width="0.8"></line>
+                <line x1="5.3" y1="15.8" x2="10.7" y2="15.8" stroke="#334155" stroke-width="0.8"></line>
+                <polygon class="plip-template-bolt" points="16,0.5 8,8.5 12,8.5 10,15.5 18,6.5 14,6.5" fill="#fde047"></polygon>
+              </g>
+              <text x="58" y="24" fill="#fbbf24"
+                    font-family="Arial,'Yu Gothic UI',Meiryo,sans-serif"
+                    font-size="11" font-weight="900" letter-spacing="0.03em"
+                    text-anchor="middle">PLIP !!</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="plip-title-wrap">
+        <div class="plip-jukebox-title-row">
+          <h1 id="plip-work-title" class="plip-title">PLIP TEMPLATE</h1>
+          <span id="trackCountBadge" class="track-count-badge">0曲</span>
+        </div>
+        <p id="plip-subtitle" class="plip-subtitle">PLIP作品 共通母型</p>
+      <div class="header-actions">
+          <button id="addTrackBtn" type="button" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            楽曲を追加
+          </button>
+          <button id="exportJsonBtn" type="button" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            JSON保存
+          </button>
+          <button id="importJsonBtn" type="button" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            JSON読込
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="plip-header-actions">
+      <a id="plip-links-anchor" class="plip-action" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="plip-link-icon" aria-hidden="true">💡⚡</span>リンク
+      </a>
+
+      <div id="language-switcher" class="language-switcher" aria-label="言語切り替え"></div>
+
+      <button id="open-usage" class="plip-action" type="button">使い方？</button>
+    </div>
+  </header>
   <!-- Hidden File Inputs -->
   <input id="audioFileInput" type="file" accept=".mp3,.mp4,audio/mpeg,audio/mp4,video/mp4" multiple hidden>
   <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
 
-  <!-- App Header -->
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <h1 class="brand-title">JUKEBOX</h1>
-          <span id="trackCountBadge" class="track-count-badge">0曲</span>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <button id="addTrackBtn" type="button" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-          楽曲を追加
-        </button>
-        <button id="exportJsonBtn" type="button" class="btn btn-secondary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          JSON保存
-        </button>
-        <button id="importJsonBtn" type="button" class="btn btn-secondary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline>
-            <line x1="12" y1="3" x2="12" y2="15"></line>
-          </svg>
-          JSON読込
-        </button>
-      </div>
-    </div>
-  </header>
 
   <!-- Main Content -->
   <main class="app-main">
@@ -1490,6 +1943,18 @@
     <!-- Track List -->
     <ul id="trackList" class="track-list" aria-label="楽曲一覧"></ul>
   </main>
+  <footer class="plip-common-footer">
+    <div id="footer-credit" class="plip-footer-line"></div>
+    <div id="footer-now-playing" class="plip-footer-line plip-now-playing">Now Playing：—</div>
+    <div id="footer-notice" class="plip-footer-line"></div>
+    <div class="trajectory-footer-row">
+      <span id="footer-version"></span>
+      <span aria-hidden="true">／</span>
+      <span id="footer-updated"></span>
+      <span aria-hidden="true">／</span>
+      <button id="open-trajectory" class="trajectory-open-button" type="button">📜 作品の軌跡</button>
+    </div>
+  </footer>
 
   <!-- Fixed Bottom Common Player -->
   <section id="commonPlayer" class="common-player" aria-label="共通ミュージックプレーヤー">
@@ -1500,7 +1965,8 @@
         <div class="player-track-meta">
           <div id="playerTitle" class="player-track-title">楽曲が選択されていません</div>
           <div id="playerSub" class="player-track-sub">一覧から楽曲を選んで再生</div>
-          <button id="playerLyricsBtn" type="button" class="action-btn action-btn--lyrics player-lyrics-btn" disabled>歌詞</button>
+          <div style="display:flex;gap:4px"><button id="viewOpen" type="button" class="action-btn" style="flex:1" disabled>鑑賞</button><button id="sleepOpen" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button></div>
+          <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input id="viewAuto" type="checkbox" checked> 自動鑑賞</label>
           <div class="mode-status-strip">
             <span id="shuffleStatusPill" class="mode-pill">シャッフル: OFF</span>
             <span id="repeatStatusPill" class="mode-pill">リピート: OFF</span>
@@ -1674,6 +2140,23 @@
   </div>
 
   <!-- Lyrics View Modal -->
+  <div id="viewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+    <div class="view-panel">
+      <div class="view-controls" style="justify-content:space-between;margin-top:0"><button class="btn" data-close-modal="viewModal">← 一覧に戻る</button><button id="viewFull" class="btn">全画面</button></div>
+      <div class="view-grid"><div><div id="viewCover"></div><h2 id="viewTitle"></h2>
+      <input id="viewSeek" type="range" min="0" max="0" step="0.1" aria-label="再生位置"><div id="viewTime" style="text-align:center"></div>
+      <div class="view-controls"><button id="viewShuffle" class="action-btn"></button><button id="viewPrev" class="action-btn" aria-label="前の曲">⏮</button><button id="viewPlay" class="btn btn-primary"></button><button id="viewNext" class="action-btn" aria-label="次の曲">⏭</button><button id="viewRepeat" class="action-btn"></button></div>
+      <div class="view-controls"><button id="viewMute" class="action-btn"></button><input id="viewVolume" type="range" min="0" max="1" step="0.01" aria-label="音量"><button id="viewFav" class="action-btn"></button><button id="sleepView" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button></div></div>
+      <div><div id="viewTabs" class="view-controls"><button class="action-btn" data-view-tab="lyrics">歌詞</button><button class="action-btn" data-view-tab="description">楽曲の説明</button><button class="action-btn" data-view-tab="other">その他</button></div><div id="viewText"></div></div></div>
+    </div>
+  </div>
+  <dialog id="sleepDialog" aria-labelledby="sleepTitle" style="background:#191e28;color:#fff;border:1px solid #555;border-radius:12px;padding:20px;width:min(340px,90vw);max-height:85vh;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="sleepTitle">☾ スリープタイマー</h2><button id="sleepClose" class="action-btn" aria-label="閉じる">×</button></div>
+    <p>指定した時間が経過すると再生を停止します。</p>
+    <label for="sleepChoice">停止するタイミング</label>
+    <select id="sleepChoice" class="form-input" style="width:100%;margin:8px 0"><option value="15">15分後</option><option value="30" selected>30分後</option><option value="60">60分後</option><option value="90">90分後</option><option value="120">120分後</option><option value="end">現在の曲が終わったら</option></select>
+    <p id="sleepStatus" role="status"></p><button id="sleepStart" class="btn btn-primary">タイマーを開始</button> <button id="sleepCancel" class="btn btn-secondary">タイマーを解除</button>
+  </dialog>
   <div id="lyricsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lyricsModalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -2348,8 +2831,61 @@
 
         let currentTrackId = null;
         let playbackCategoryId = "default";
-        function playbackTracks() {
+        const resumeKey = CONFIG.STORAGE_KEY + "_resume";
+        let pendingResume = null;
+        let lastResumeWrite = 0;
+        let resumeReady = false;
+        function validCategory(id) {
+          return id === FAVORITES_ID || TrackStore.getSettings().categories.some(c => c.id === id) ? id : "default";
+        }
+        function readResume() {
+          try { return JSON.parse(localStorage.getItem(resumeKey)) || {}; } catch (_) { return {}; }
+        }
+        function saveResume(force = false) {
+          if (!resumeReady) return;
+          const now = Date.now();
+          if (!force && now - lastResumeWrite < 2000) return;
+          lastResumeWrite = now;
+          try {
+            const track = TrackStore.getTrackById(currentTrackId);
+            localStorage.setItem(resumeKey, JSON.stringify({trackId: currentTrackId, audioPath: track?.audioPath,
+              position: pendingResume ?? (Number.isFinite(audio.currentTime) ? audio.currentTime : 0),
+              playbackCategoryId: validCategory(playbackCategoryId), viewCategoryId: readResume().viewCategoryId || "default"}));
+          } catch (_) {}
+        }
+        function saveViewCategory(id) {
+          try { localStorage.setItem(resumeKey, JSON.stringify({...readResume(), viewCategoryId: validCategory(id)})); } catch (_) {}
+        }
+        function restoreResume() {
+          const saved = readResume();
+          resumeReady = true;
+          const track = TrackStore.getTrackById(saved.trackId);
+          if (track && track.audioPath === saved.audioPath) {
+            currentTrackId = track.id;
+            playbackCategoryId = validCategory(saved.playbackCategoryId);
+            pendingResume = Number.isFinite(saved.position) ? Math.max(0, saved.position) : 0;
+            audio.src = Utils.encodeMediaSrc(track.audioPath);
+            applyAudioSettings();
+            if (TrackStore.getSettings().shuffle) rebuildShuffleQueue(track.id);
+            audio.load();
+            emit("stateChange");
+          }
+          return validCategory(saved.viewCategoryId);
+        }
+        function applyPendingResume() {
+          if (pendingResume === null || !Number.isFinite(audio.duration)) return;
+          const position = pendingResume;
+          try { audio.currentTime = position >= audio.duration ? 0 : position; pendingResume = null; } catch (_) {}
+        }
+        window.addEventListener("pagehide", () => saveResume(true));
+        document.addEventListener("visibilitychange", () => { if (document.hidden) saveResume(true); });
+        let hostRandom = false;
+        function playbackSettings() {
           const s = TrackStore.getSettings();
+          return hostRandom ? { ...s, shuffle: true, shuffleCategory: false, repeat: "all" } : s;
+        }
+        function playbackTracks() {
+          const s = playbackSettings();
           const tracks = TrackStore.getTracks();
           if (!(s.repeat === "cat" || (s.shuffle && s.shuffleCategory)) || playbackCategoryId === "default") return tracks;
           if (playbackCategoryId === FAVORITES_ID) return tracks.filter(t => FavoriteStore.has(t.id));
@@ -2359,7 +2895,7 @@
         function setPlaybackCategory(id) {
           if (id === playbackCategoryId) return;
           playbackCategoryId = id;
-          if (TrackStore.getSettings().shuffle) rebuildShuffleQueue(currentTrackId);
+          if (playbackSettings().shuffle) rebuildShuffleQueue(currentTrackId);
         }
         let isPlaying = false;
         let errorTrackIds = new Set();
@@ -2370,7 +2906,42 @@
 
         const listeners = new Set();
 
+        // Optional OS media controls. Unsupported actions never affect playback.
+        let mediaSession = null;
+        try { mediaSession = navigator.mediaSession || null; } catch (_) {}
+        let mediaMetadataKey = null;
+
+        function syncMediaSession(eventName) {
+          if (!mediaSession) return;
+          const track = currentTrackId ? TrackStore.getTrackById(currentTrackId) : null;
+          if (eventName === "stateChange") {
+            const key = track ? JSON.stringify([track.id, track.title, track.coverPath]) : "";
+            if (key !== mediaMetadataKey) {
+              try {
+                if (!track) mediaSession.metadata = null;
+                else if (typeof MediaMetadata !== "undefined") {
+                  const artwork = track.coverPath && !Utils.isVideoCoverPath(track.coverPath)
+                    ? [{ src: new URL(Utils.encodeMediaSrc(track.coverPath), document.baseURI).href }] : [];
+                  mediaSession.metadata = new MediaMetadata({ title: track.title, album: "JUKEBOX", artwork });
+                }
+                mediaMetadataKey = key;
+              } catch (_) {}
+            }
+            try { mediaSession.playbackState = !track ? "none" : audio.paused || audio.ended ? "paused" : "playing"; } catch (_) {}
+          }
+          try {
+            if (typeof mediaSession.setPositionState === "function") {
+              if (track && Number.isFinite(audio.duration) && audio.duration > 0 && Number.isFinite(audio.currentTime)) {
+                mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate,
+                  position: Utils.clamp(audio.currentTime, 0, audio.duration) });
+              } else mediaSession.setPositionState();
+            }
+          } catch (_) {}
+        }
+
         function emit(eventName, detail = {}) {
+          syncMediaSession(eventName);
+          saveResume(eventName === "stateChange");
           listeners.forEach((fn) => fn(eventName, detail));
         }
 
@@ -2379,9 +2950,38 @@
           return () => listeners.delete(fn);
         }
 
+        let sleepDeadline = 0, sleepTrack = null, sleepFactor = 1, sleepInterval = null;
+        function sleepActive() { return !!(sleepDeadline || sleepTrack); }
+        function renderSleep() {
+          const active = sleepActive();
+          const seconds = Math.max(0, Math.ceil((sleepDeadline-Date.now())/1000));
+          const label = sleepTrack ? "現在の曲の終了まで" : sleepDeadline ? Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0") : "未設定";
+          for (const id of ["sleepOpen","sleepView"]) {
+            const b=document.getElementById(id); b.style.color=active?"#ff7138":""; b.setAttribute("aria-pressed",String(active)); b.title="スリープタイマー: "+label;
+          }
+          document.getElementById("sleepStatus").textContent=active?"停止まで："+label:label;
+          document.getElementById("sleepCancel").disabled=!active;
+        }
+        function cancelSleep() {
+          clearInterval(sleepInterval); sleepInterval=null; sleepDeadline=0; sleepTrack=null; sleepFactor=1; applyAudioSettings(); renderSleep();
+        }
+        function finishSleep() { pause(); saveResume(true); cancelSleep(); }
+        function tickSleep() {
+          if (!sleepActive()) return;
+          if (sleepTrack && currentTrackId!==sleepTrack) { cancelSleep(); return; }
+          const remaining = sleepDeadline ? (sleepDeadline-Date.now())/1000 : Number.isFinite(audio.duration) ? audio.duration-audio.currentTime : Infinity;
+          if (sleepDeadline && remaining<=0) { finishSleep(); return; }
+          sleepFactor=Math.max(0,Math.min(1,remaining/5)); applyAudioSettings(); renderSleep();
+        }
+        function startSleep(value) {
+          if(value==="end" && !currentTrackId){ToastUI.show("先に楽曲を選択してください。","warning");return;}
+          cancelSleep();
+          if(value==="end") sleepTrack=currentTrackId; else sleepDeadline=Date.now()+Number(value)*60000;
+          sleepInterval=setInterval(tickSleep,200); tickSleep();
+        }
         function applyAudioSettings() {
           const s = TrackStore.getSettings();
-          audio.volume = s.volume;
+          audio.volume = s.volume * sleepFactor;
           audio.muted = s.muted;
         }
 
@@ -2436,6 +3036,10 @@
         }
 
         function stopAndReset() {
+          ++playIntent;
+          exitHostRandom();
+          if (sleepActive()) cancelSleep();
+          pendingResume = null;
           audio.pause();
           audio.removeAttribute("src");
           audio.load();
@@ -2448,21 +3052,93 @@
           emit("timeUpdate");
         }
 
+        // JUKEBOX専用：シンボル側との再生権の切替。
+        let symbolActive = false, playIntent = 0, stopRequest = 0, pendingStop = null;
+        const symbolWindow = () => document.getElementById("plip-symbol-frame").contentWindow;
+        function notifyHostRandom(on) {
+          symbolWindow()?.postMessage({type:"PLIP_JUKEBOX_HOST_STATE", on}, "*");
+        }
+        function exitHostRandom() {
+          if (!hostRandom) return;
+          hostRandom = false;
+          notifyHostRandom(false);
+          if (TrackStore.getSettings().shuffle) rebuildShuffleQueue(currentTrackId);
+          else { shuffleQueue = []; shuffleCursor = -1; }
+        }
+        function requestHostRandom(source, data) {
+          if (source !== symbolWindow() || data?.type !== "PLIP_JUKEBOX_HOST_REQUEST") return false;
+          if (data.on === true) {
+            if (!TrackStore.getTracks().length) {
+              notifyHostRandom(false);
+              ToastUI.show("先に楽曲を登録してください。", "warning");
+              return true;
+            }
+            hostRandom = true;
+            playbackCategoryId = "default";
+            rebuildShuffleQueue(null, currentTrackId);
+            playTrackById(shuffleQueue[0], {forceReload:true});
+          } else if (data.on === false) {
+            if (hostRandom) pause();
+            else notifyHostRandom(false);
+          }
+          return true;
+        }
+        window.PLIP_JUKEBOX_HOST_REQUEST = requestHostRandom;
+        window.addEventListener("message", event => {
+          if (event.source !== symbolWindow() || !event.data) return;
+          const d = event.data;
+          if (requestHostRandom(event.source, d)) return;
+          if ((d.type === "PLIP_BUTTON_CLICK" && d.buttonMode === "jukebox" && d.stateValue === 1) || d.type === "PLIP_JUKEBOX_RANDOM_ON") {
+            symbolActive = true;
+            pause();
+          } else if (d.type === "PLIP_BUTTON_STATE" && d.stateValue === 2 || d.type === "PLIP_BUTTON_CLICK" && d.stateValue === 2) {
+            symbolActive = false;
+          } else if (d.type === "PLIP_TRACK_PLAYING" || d.type === "PLIP_NOW_PLAYING") {
+            if (!audio.paused && !symbolActive) return;
+            symbolActive = true;
+            pause();
+          } else if (d.type === "PLIP_JUKEBOX_RANDOM_STOPPED" && pendingStop && d.requestId === pendingStop.id) {
+            symbolActive = false;
+            pendingStop.finish(true);
+          }
+        });
+        function stopSymbol() {
+          const frame = symbolWindow();
+          if (!frame) return Promise.resolve(!symbolActive);
+          if (pendingStop) pendingStop.finish(false);
+          if (!symbolActive) {
+            frame.postMessage({type:"PLIP_STOP_AUDIO"}, "*");
+            return Promise.resolve(true);
+          }
+          return new Promise(resolve => {
+            const id = ++stopRequest;
+            const timer = setTimeout(() => finish(false), 1500);
+            function finish(ok) { clearTimeout(timer); if (pendingStop && pendingStop.id === id) pendingStop = null; resolve(ok); }
+            pendingStop = {id, finish};
+            frame.postMessage({type:"PLIP_JUKEBOX_STOP_RANDOM", requestId:id}, "*");
+          });
+        }
         async function playTrackById(trackId, { forceReload = false } = {}) {
+          if (sleepTrack && sleepTrack !== trackId) cancelSleep();
           const track = TrackStore.getTrackById(trackId);
           if (!track) return;
 
+          const intent = ++playIntent;
+          const stopped = hostRandom ? true : await stopSymbol();
+          if (intent !== playIntent) return;
+          if (!stopped) { exitHostRandom(); ToastUI.show("シンボルボタンの停止を確認できませんでした。OFFにしてから再生してください。", "error"); return; }
           const encodedSrc = Utils.encodeMediaSrc(track.audioPath);
           const isSameTrack = currentTrackId === track.id;
 
           if (!isSameTrack || forceReload || !audio.getAttribute("src")) {
+            pendingResume = null;
             audio.pause();
             currentTrackId = track.id;
             errorTrackIds.delete(track.id);
             audio.src = encodedSrc;
             audio.load();
 
-            if (TrackStore.getSettings().shuffle) {
+            if (playbackSettings().shuffle) {
               if (!shuffleQueue.includes(track.id)) {
                 rebuildShuffleQueue(track.id);
               } else {
@@ -2475,10 +3151,15 @@
 
           try {
             await audio.play();
+            if (intent !== playIntent) return;
             isPlaying = true;
+            if (hostRandom) notifyHostRandom(true);
             errorTrackIds.delete(track.id);
             emit("stateChange");
+            return true;
           } catch (err) {
+            if (intent !== playIntent) return;
+            exitHostRandom();
             isPlaying = false;
             if (err && err.name === "AbortError") {
               emit("stateChange");
@@ -2495,21 +3176,24 @@
         }
 
         function pause() {
+          ++playIntent;
+          exitHostRandom();
           audio.pause();
           isPlaying = false;
           emit("stateChange");
         }
 
         function toggleTrack(trackId, categoryId = "default") {
+          exitHostRandom();
           setPlaybackCategory(categoryId);
           if (currentTrackId === trackId) {
             if (isPlaying) {
               pause();
             } else {
-              playTrackById(trackId);
+              return playTrackById(trackId);
             }
           } else {
-            playTrackById(trackId);
+            return playTrackById(trackId);
           }
         }
 
@@ -2542,7 +3226,7 @@
           const tracks = playbackTracks();
           if (tracks.length === 0) { pause(); return; }
 
-          const { shuffle, repeat } = TrackStore.getSettings();
+          const { shuffle, repeat } = playbackSettings();
 
           // 曲終了時のリピートONE
           if (fromEnded && repeat === "one" && currentTrackId) {
@@ -2603,7 +3287,7 @@
           const tracks = playbackTracks();
           if (tracks.length === 0) { pause(); return; }
 
-          const { shuffle, repeat } = TrackStore.getSettings();
+          const { shuffle, repeat } = playbackSettings();
 
           if (!currentTrackId) {
             playTrackById(tracks[0].id);
@@ -2640,7 +3324,9 @@
 
         function seekTo(seconds) {
           if (!currentTrackId || !Number.isFinite(audio.duration)) return;
+          pendingResume = null;
           audio.currentTime = Utils.clamp(seconds, 0, audio.duration);
+          saveResume(true);
           emit("timeUpdate");
         }
 
@@ -2661,7 +3347,8 @@
         }
 
         function toggleShuffle() {
-          const s = TrackStore.getSettings();
+          const s = playbackSettings();
+          exitHostRandom();
           const nextShuffle = !s.shuffle || s.shuffleCategory;
           const shuffleCategory = !s.shuffle;
           TrackStore.updateSettings({ shuffle: nextShuffle, shuffleCategory });
@@ -2675,7 +3362,8 @@
         }
 
         function cycleRepeat() {
-          const s = TrackStore.getSettings();
+          const s = playbackSettings();
+          exitHostRandom();
           const idx = CONFIG.REPEAT_MODES.indexOf(s.repeat);
           const nextRepeat = CONFIG.REPEAT_MODES[(idx + 1) % CONFIG.REPEAT_MODES.length];
           TrackStore.updateSettings({ repeat: nextRepeat });
@@ -2692,13 +3380,31 @@
             currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
             duration: Number.isFinite(audio.duration) ? audio.duration : 0,
             errorTrackIds: new Set(errorTrackIds),
-            settings: TrackStore.getSettings()
+            hostRandom,
+            settings: playbackSettings()
           };
         }
 
+        // Route OS / headset commands through the existing playback engine.
+        if (mediaSession) {
+          const actions = {
+            play: () => { if (currentTrackId && audio.paused) playTrackById(currentTrackId); },
+            pause: () => pause(),
+            stop: () => pause(),
+            previoustrack: () => { if (currentTrackId) playPrev(); },
+            nexttrack: () => { if (currentTrackId) playNext({ fromEnded: false }); },
+            seekbackward: (details) => seekTo(audio.currentTime - (details.seekOffset ?? 10)),
+            seekforward: (details) => seekTo(audio.currentTime + (details.seekOffset ?? 10)),
+            seekto: (details) => { if (Number.isFinite(details.seekTime)) seekTo(details.seekTime); }
+          };
+          for (const [action, handler] of Object.entries(actions)) {
+            try { mediaSession.setActionHandler(action, handler); } catch (_) {}
+          }
+        }
+
         // Audio Native Events
-        audio.addEventListener("timeupdate", () => emit("timeUpdate"));
-        audio.addEventListener("loadedmetadata", () => emit("timeUpdate"));
+        audio.addEventListener("timeupdate", () => { tickSleep(); emit("timeUpdate"); });
+        audio.addEventListener("loadedmetadata", () => { applyPendingResume(); emit("timeUpdate"); });
         audio.addEventListener("durationchange", () => emit("timeUpdate"));
         audio.addEventListener("play", () => {
           isPlaying = true;
@@ -2709,10 +3415,12 @@
           emit("stateChange");
         });
         audio.addEventListener("ended", () => {
+          if (sleepTrack === currentTrackId && sleepTrack || sleepDeadline && Date.now() >= sleepDeadline) { finishSleep(); return; }
           playNext({ fromEnded: true });
         });
         audio.addEventListener("error", () => {
           if (!currentTrackId) return;
+          exitHostRandom();
           isPlaying = false;
           errorTrackIds.add(currentTrackId);
           const track = TrackStore.getTrackById(currentTrackId);
@@ -2737,14 +3445,14 @@
             applyAudioSettings();
             emit("stateChange");
           } else if (changeType === "tracksAdded") {
-            if (TrackStore.getSettings().shuffle) {
+            if (playbackSettings().shuffle) {
               syncShuffleQueueWithTracks();
             }
           } else if (changeType === "trackDeleted") {
             errorTrackIds.delete(meta.id);
             if (currentTrackId === meta.id) {
               stopAndReset();
-            } else if (TrackStore.getSettings().shuffle) {
+            } else if (playbackSettings().shuffle) {
               syncShuffleQueueWithTracks();
             }
           } else if (changeType === "trackUpdated") {
@@ -2755,6 +3463,7 @@
                 if (wasPlaying) {
                   playTrackById(meta.id, { forceReload: true });
                 } else {
+                  pendingResume = null;
                   audio.src = Utils.encodeMediaSrc(meta.updated.audioPath);
                   audio.load();
                   emit("stateChange");
@@ -2768,6 +3477,7 @@
         });
 
         return {
+          startSleep, cancelSleep, renderSleep, tickSleep,
           subscribe,
           getState,
           playTrackById,
@@ -2782,7 +3492,9 @@
           toggleShuffle,
           cycleRepeat,
           stopAndReset,
-          syncFavorites: () => { if (TrackStore.getSettings().shuffle && playbackCategoryId === FAVORITES_ID) syncShuffleQueueWithTracks(); }
+          restoreResume,
+          saveViewCategory,
+          syncFavorites: () => { if (playbackSettings().shuffle && playbackCategoryId === FAVORITES_ID) syncShuffleQueueWithTracks(); }
         };
       })();
 
@@ -2876,6 +3588,12 @@
             const video = coverViewBody.querySelector("video");
             if (video) { video.dataset.shouldPlay = "false"; video.pause(); video.removeAttribute("src"); video.load(); }
             coverViewBody.replaceChildren();
+          }
+          if (openModalId === "viewModal") {
+            const v = document.querySelector("#viewCover video");
+            if (v) { v.dataset.shouldPlay = "false"; v.pause(); }
+            document.getElementById("viewCover").replaceChildren();
+            if (document.fullscreenElement === modalEl) document.exitFullscreen().catch(()=>{});
           }
           // 編集プレビュー動画が動いていれば確実に停止
           const previewVideo = editCoverPreview.querySelector("video");
@@ -3080,7 +3798,7 @@
           });
 
           // Backdrop click
-          [editModal, lyricsModal, coverViewModal, confirmModal].forEach((backdrop) => {
+          [editModal, lyricsModal, coverViewModal, confirmModal, document.getElementById("viewModal")].forEach((backdrop) => {
             backdrop.addEventListener("click", (e) => {
               if (e.target === backdrop) {
                 closeCurrentModal();
@@ -3211,6 +3929,7 @@
           openEditModal,
           openLyricsModal,
           openCoverView,
+          openView: () => openModal(document.getElementById("viewModal")),
           openConfirmModal,
           closeCurrentModal
         };
@@ -3228,7 +3947,6 @@
 
         const commonPlayerEl = document.getElementById("commonPlayer");
         const playerCoverEl = document.getElementById("playerCover");
-        const playerLyricsBtn = document.getElementById("playerLyricsBtn");
         const playerTitleEl = document.getElementById("playerTitle");
         const playerSubEl = document.getElementById("playerSub");
         const shuffleStatusPill = document.getElementById("shuffleStatusPill");
@@ -3377,6 +4095,71 @@
           return frag;
         }
 
+        const viewEl = id => document.getElementById(id);
+        const viewKey = CONFIG.STORAGE_KEY + "_auto_view";
+        let viewTab = "lyrics", viewTrackKey = "", viewTextKey = "", viewSeeking = false;
+        function openView() {
+          if (!PlayerEngine.getState().currentTrack) return;
+          viewTab = "lyrics"; viewTrackKey = ""; viewTextKey = ""; viewSeeking = false;
+          ModalUI.openView(); syncView(); syncViewTime();
+        }
+        async function selectTrackForView(id) {
+          const before = PlayerEngine.getState().currentTrackId;
+          const started = await PlayerEngine.toggleTrack(id, activeCategoryId);
+          const state = PlayerEngine.getState();
+          if (started && before !== id && viewEl("viewAuto").checked && state.currentTrackId === id && state.isPlaying) openView();
+        }
+        function syncView() {
+          const st = PlayerEngine.getState(), t = st.currentTrack;
+          viewEl("viewOpen").disabled = !t;
+          if (!viewEl("viewModal").classList.contains("is-open")) return;
+          if (!t) { ModalUI.closeCurrentModal(); return; }
+          const key = JSON.stringify([t.id,t.coverPath,t.title]);
+          if (key !== viewTrackKey) {
+            const old = viewEl("viewCover").querySelector("video"); if(old){old.dataset.shouldPlay="false";old.pause();}
+            viewEl("viewCover").replaceChildren(buildCoverContent(t.coverPath,t.title,{showVideoBadge:false}));
+            viewTrackKey = key;
+          }
+          const v = viewEl("viewCover").querySelector("video");
+          if(v){v.dataset.shouldPlay=String(st.isPlaying); if(st.isPlaying){if(v.paused)v.play().catch(()=>{});}else v.pause();}
+          viewEl("viewTitle").textContent=t.title;
+          viewEl("viewPlay").textContent=st.isPlaying?"⏸ 一時停止":"▶ 再生";
+          viewEl("viewShuffle").textContent=shuffleStatusPill.textContent;
+          viewEl("viewRepeat").textContent=repeatStatusPill.textContent;
+          viewEl("viewMute").textContent=st.settings.muted?"消音解除":"消音";
+          viewEl("viewVolume").value=st.settings.volume;
+          const fav=FavoriteStore.has(t.id); viewEl("viewFav").textContent=fav?"♥ お気に入り":"♡ お気に入り"; viewEl("viewFav").setAttribute("aria-pressed",String(fav));
+          viewEl("viewTabs").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.viewTab===viewTab));if(b.dataset.viewTab==="other")b.textContent=t.otherTitle||"その他";});
+          const content=t[viewTab]||"登録されていません。", textKey=JSON.stringify([t.id,viewTab,content]);
+          if(textKey!==viewTextKey){viewEl("viewText").textContent=content;viewEl("viewText").scrollTop=0;viewTextKey=textKey;}
+        }
+        function syncViewTime(){
+          if(!viewEl("viewModal").classList.contains("is-open"))return;
+          const st=PlayerEngine.getState(), el=viewEl("viewSeek");el.disabled=!(st.duration>0);
+          if(!viewSeeking){el.max=st.duration||0;el.value=st.currentTime;}
+          viewEl("viewTime").textContent=Utils.formatTime(viewSeeking?Number(el.value):st.currentTime)+" / "+Utils.formatTime(st.duration);
+        }
+        function bindView(){
+          const sleepDialog=viewEl("sleepDialog");
+          const openSleep=()=>{PlayerEngine.renderSleep();if(!sleepDialog.open)sleepDialog.showModal();};
+          viewEl("sleepOpen").onclick=openSleep; viewEl("sleepView").onclick=openSleep;
+          viewEl("sleepClose").onclick=()=>sleepDialog.close();
+          viewEl("sleepStart").onclick=()=>PlayerEngine.startSleep(viewEl("sleepChoice").value);
+          viewEl("sleepCancel").onclick=()=>PlayerEngine.cancelSleep();
+          document.addEventListener("visibilitychange",()=>PlayerEngine.tickSleep());
+          PlayerEngine.renderSleep();
+          try{viewEl("viewAuto").checked=localStorage.getItem(viewKey)!=="false";}catch(_){}
+          viewEl("viewAuto").onchange=()=>{try{localStorage.setItem(viewKey,String(viewEl("viewAuto").checked));}catch(_){ToastUI.show("設定を保存できませんでした。","warning");}};
+          viewEl("viewOpen").onclick=openView;
+          viewEl("viewPlay").onclick=()=>PlayerEngine.toggleCurrentPlayPause(activeCategoryId);
+          viewEl("viewPrev").onclick=()=>PlayerEngine.playPrev();viewEl("viewNext").onclick=()=>PlayerEngine.playNext();
+          viewEl("viewShuffle").onclick=()=>PlayerEngine.toggleShuffle();viewEl("viewRepeat").onclick=()=>PlayerEngine.cycleRepeat();
+          viewEl("viewMute").onclick=()=>PlayerEngine.toggleMute();viewEl("viewVolume").oninput=e=>PlayerEngine.setVolume(e.target.value);
+          viewEl("viewFav").onclick=()=>{const t=PlayerEngine.getState().currentTrack;if(t){FavoriteStore.toggle(t.id);PlayerEngine.syncFavorites();renderTrackList();syncView();}};
+          viewEl("viewTabs").onclick=e=>{const b=e.target.closest("[data-view-tab]");if(b){viewTab=b.dataset.viewTab;syncView();}};
+          const seek=viewEl("viewSeek");seek.onpointerdown=()=>{viewSeeking=true;};seek.oninput=()=>{if(!viewSeeking)PlayerEngine.seekTo(Number(seek.value));syncViewTime();};seek.onchange=()=>{viewSeeking=false;PlayerEngine.seekTo(Number(seek.value));};seek.onpointercancel=()=>{viewSeeking=false;syncViewTime();};window.addEventListener("pointerup",()=>{if(viewSeeking){viewSeeking=false;PlayerEngine.seekTo(Number(seek.value));}});
+          const full=viewEl("viewFull");full.hidden=!viewEl("viewModal").requestFullscreen;full.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else viewEl("viewModal").requestFullscreen().catch(()=>ToastUI.show("全画面表示に対応していません。","warning"));};
+        }
         function createTrackRowElement(track, index, totalCount, visibleIds) {
           const li = document.createElement("li");
           li.className = "track-item";
@@ -3404,11 +4187,11 @@
           overlay.appendChild(eqBars);
           thumbWrap.appendChild(overlay);
 
-          thumbWrap.addEventListener("click", () => PlayerEngine.toggleTrack(track.id, activeCategoryId));
+          thumbWrap.addEventListener("click", () => selectTrackForView(track.id));
           thumbWrap.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              PlayerEngine.toggleTrack(track.id, activeCategoryId);
+              selectTrackForView(track.id);
             }
           });
 
@@ -3475,7 +4258,7 @@
           const playLabel = document.createElement("span");
           playLabel.textContent = "再生";
           playBtn.appendChild(playLabel);
-          playBtn.addEventListener("click", () => PlayerEngine.toggleTrack(track.id, activeCategoryId));
+          playBtn.addEventListener("click", () => selectTrackForView(track.id));
 
           const favoriteBtn = document.createElement("button");
           favoriteBtn.type = "button";
@@ -3609,6 +4392,7 @@
             tab.setAttribute("aria-pressed", String(c.id === activeCategoryId));
             tab.onclick = () => {
               activeCategoryId = c.id;
+              PlayerEngine.saveViewCategory(c.id);
               renderTrackList();
               [...tabs.children].find(el => el.getAttribute("aria-pressed") === "true")?.focus({preventScroll:true});
             };
@@ -3752,8 +4536,6 @@
           // 2. Common Player Info & Cover
           const currentTrack = state.currentTrack;
           playerCoverEl.disabled = !currentTrack || !currentTrack.coverPath;
-          playerLyricsBtn.disabled = !currentTrack;
-          playerLyricsBtn.classList.toggle("has-lyrics", !!(currentTrack && currentTrack.lyrics && currentTrack.lyrics.trim()));
           const coverKey = currentTrack ? `${currentTrack.id}|${currentTrack.coverPath}` : "none";
 
           if (coverKey !== lastPlayerCoverKey) {
@@ -3794,13 +4576,22 @@
           if (currentTrack) {
             playerTitleEl.textContent = currentTrack.title;
             playerSubEl.textContent = state.isPlaying
-              ? "再生中"
+              ? (state.hostRandom ? "シンボルからランダム再生中" : "再生中")
               : state.errorTrackIds.has(currentTrack.id)
                 ? "再生エラー"
                 : "一時停止中";
           } else {
             playerTitleEl.textContent = hasTracks ? "楽曲が選択されていません" : "楽曲を登録してください";
             playerSubEl.textContent = hasTracks ? "一覧または再生ボタンから再生" : "MP3 / MP4 を追加して楽しめます";
+          }
+
+          const plipNow = document.getElementById("footer-now-playing");
+          if (state.isPlaying && currentTrack) {
+            plipNow.textContent = "Now Playing：" + currentTrack.title;
+            plipNow.dataset.source = "player";
+          } else if (plipNow.dataset.source === "player") {
+            plipNow.textContent = "Now Playing：—";
+            plipNow.dataset.source = "";
           }
 
           // 3. Player Controls State
@@ -3841,9 +4632,11 @@
           volHighIcon.toggleAttribute("hidden", isMuted);
           volMuteIcon.toggleAttribute("hidden", !isMuted);
           volumeBar.value = isMuted ? "0" : String(state.settings.volume);
+          syncView();
         }
 
         function syncTimeUI() {
+          syncViewTime();
           const state = PlayerEngine.getState();
           const hasDuration = state.currentTrack && Number.isFinite(state.duration) && state.duration > 0;
 
@@ -4030,10 +4823,6 @@
           });
 
           playerCoverEl.addEventListener("click", () => ModalUI.openCoverView(PlayerEngine.getState().currentTrack));
-          playerLyricsBtn.addEventListener("click", () => {
-            const track = PlayerEngine.getState().currentTrack;
-            if (track) ModalUI.openLyricsModal(track.id);
-          });
           // Common Player Controls
           playPauseBtn.addEventListener("click", () => PlayerEngine.toggleCurrentPlayPause(activeCategoryId));
           prevBtn.addEventListener("click", () => PlayerEngine.playPrev());
@@ -4084,6 +4873,7 @@
 
         function init() {
           ModalUI.initEvents();
+          bindView();
           bindEvents();
 
           TrackStore.subscribe((changeType) => {
@@ -4111,6 +4901,9 @@
             syncTimeUI();
           }
 
+          activeCategoryId = PlayerEngine.restoreResume();
+          renderTrackList();
+          syncTimeUI();
           updatePlayerHeightVar();
         }
 
@@ -4124,6 +4917,251 @@
       document.addEventListener("DOMContentLoaded", () => {
         AppRenderer.init();
       });
+    })();
+  </script>
+  <div id="usage-modal" class="plip-modal" hidden aria-hidden="true">
+    <section class="plip-modal-box" role="dialog" aria-modal="true" aria-labelledby="usage-title">
+      <div class="plip-modal-header">
+        <h2 id="usage-title" class="plip-modal-title">使い方</h2>
+        <button class="plip-modal-close" type="button" data-plip-close-modal="usage-modal" aria-label="閉じる">×</button>
+      </div>
+      <div id="usage-copy" class="modal-copy"></div>
+    </section>
+  </div>
+
+  <!-- ========================================================
+       PLIP共通モーダル：各タブ「？」説明
+       ======================================================== -->
+
+
+  <!-- ========================================================
+       PLIP共通モーダル：作品の軌跡
+       ======================================================== -->
+  <div id="trajectory-modal" class="plip-modal" hidden aria-hidden="true">
+    <section class="plip-modal-box" role="dialog" aria-modal="true" aria-labelledby="trajectory-title">
+      <div class="plip-modal-header">
+        <h2 id="trajectory-title" class="plip-modal-title">作品の軌跡</h2>
+        <button class="plip-modal-close" type="button" data-plip-close-modal="trajectory-modal" aria-label="閉じる">×</button>
+      </div>
+      <div id="trajectory-copy" class="trajectory-history-content">
+        <!-- LINK HPはHTMLを直接取得するため、軌跡は静的HTMLに記録する。新しい履歴を上に追加。 -->
+        <div id="plip-history-modal">
+          <article><h3>Version 1.22　2026.12.11</h3><ul><li>PLIP共通ヘッダー・フッター・使い方・作品の軌跡を統合。</li><li>JUKEBOX操作ボタンと曲数表示を共通ヘッダーに統合。既存の音楽プレイヤー機能を継承。</li><li>シンボルボタンと本体の双方向再生制御を追加し、自動鑑賞への移行処理を修正。</li></ul></article>
+          </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const config = window.PLIP_CONFIG;
+
+      // PLIP共通言語規格：別HTML方式では公開済みの言語版へ移動する。
+      // 一体型作品では、この指定を作品固有の言語切替処理に利用する。
+      const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+      const currentLanguage = config.currentLanguage === "en" ? "en" : "ja";
+      function urlWithLanguage(value, language) {
+        const url = new URL(value, window.location.href);
+        url.searchParams.set("lang", language);
+        return url.href;
+      }
+      if ((requestedLanguage === "ja" || requestedLanguage === "en") &&
+          requestedLanguage !== currentLanguage && config.otherLanguagePublished &&
+          config.otherLanguageFile) {
+        const target = new URL(config.otherLanguageFile, window.location.href);
+        // 遷移先には言語指定を残さず、設定違いによる往復リダイレクトを防ぐ。
+        target.searchParams.delete("lang");
+        const here = new URL(window.location.href);
+        if (target.origin !== here.origin || target.pathname !== here.pathname) {
+          window.location.replace(target.href);
+          return;
+        }
+      }
+      const symbolFrame = document.getElementById("plip-symbol-frame");
+
+      // =======================================================
+      // PLIP共通初期設定
+      // =======================================================
+      document.title = config.workTitle;
+      document.getElementById("plip-work-title").textContent = config.workTitle;
+      document.getElementById("plip-subtitle").textContent = config.subtitle || "";
+      document.getElementById("plip-links-anchor").href = urlWithLanguage(config.plipLinksUrl, currentLanguage);
+      const symbolUrl = new URL(config.symbolButtonFile, window.location.href);
+      symbolUrl.searchParams.set("plipPlayback", "host");
+      symbolFrame.src = symbolUrl.href;
+
+      document.getElementById("footer-credit").textContent = config.footerCredit;
+      document.getElementById("footer-notice").textContent = config.footerNotice;
+      document.getElementById("footer-version").textContent = "Version " + config.version;
+      document.getElementById("footer-updated").textContent = "更新日 " + config.updated;
+
+      document.getElementById("usage-title").textContent = config.usageTitle;
+      document.getElementById("usage-copy").textContent = config.usageText;
+
+      document.getElementById("trajectory-title").textContent = config.trajectoryTitle;
+      // 軌跡はHTML内の #plip-history-modal をそのまま表示する（書き換えない）。
+      document.getElementById("open-trajectory").textContent = "📜 " + config.trajectoryTitle;
+
+      // =======================================================
+      // PLIP共通：言語切替
+      // =======================================================
+      function renderLanguageSwitcher() {
+        const host = document.getElementById("language-switcher");
+
+        if (!config.languageSwitchVisible) {
+          host.hidden = true;
+          return;
+        }
+
+        host.hidden = false;
+
+        const currentJa = config.currentLanguage === "ja";
+        const ja = document.createElement(currentJa ? "span" : (config.otherLanguagePublished ? "a" : "span"));
+        const en = document.createElement(!currentJa ? "span" : (config.otherLanguagePublished ? "a" : "span"));
+
+        ja.textContent = "日本語";
+        en.textContent = "English";
+
+        if (currentJa) {
+          ja.className = "language-current";
+          ja.setAttribute("aria-current", "page");
+        } else if (config.otherLanguagePublished) {
+          ja.className = "language-link";
+          ja.href = config.otherLanguageFile;
+        } else {
+          ja.className = "language-disabled";
+          ja.setAttribute("aria-disabled", "true");
+          ja.title = "日本語版は未公開です";
+        }
+
+        if (!currentJa) {
+          en.className = "language-current";
+          en.setAttribute("aria-current", "page");
+        } else if (config.otherLanguagePublished) {
+          en.className = "language-link";
+          en.href = config.otherLanguageFile;
+        } else {
+          en.className = "language-disabled";
+          en.setAttribute("aria-disabled", "true");
+          en.title = "English edition is not published yet";
+        }
+
+        host.replaceChildren(ja, en);
+      }
+
+      renderLanguageSwitcher();
+
+      // =======================================================
+      // PLIP共通：N連タブ
+      // =======================================================
+      let activeModal = null;
+      let returnFocusTo = null;
+
+      function openModal(modal, source) {
+        if (!modal) return;
+
+        returnFocusTo = source || document.activeElement;
+        modal.hidden = false;
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        activeModal = modal;
+
+        const closeButton = modal.querySelector(".plip-modal-close");
+        if (closeButton) closeButton.focus();
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+
+        modal.hidden = true;
+        modal.setAttribute("aria-hidden", "true");
+
+        if (activeModal === modal) {
+          activeModal = null;
+          document.body.style.overflow = "";
+        }
+
+        if (returnFocusTo && typeof returnFocusTo.focus === "function") {
+          returnFocusTo.focus();
+        }
+        returnFocusTo = null;
+      }
+
+      document.getElementById("open-usage").addEventListener("click", event => {
+        openModal(document.getElementById("usage-modal"), event.currentTarget);
+      });
+
+      document.getElementById("open-trajectory").addEventListener("click", event => {
+        openModal(document.getElementById("trajectory-modal"), event.currentTarget);
+      });
+
+      document.querySelectorAll("[data-plip-close-modal]").forEach(button => {
+        button.addEventListener("click", event => {
+          const modal = document.getElementById(event.currentTarget.dataset.plipCloseModal);
+          closeModal(modal);
+        });
+      });
+
+      document.querySelectorAll(".plip-modal").forEach(modal => {
+        modal.addEventListener("pointerdown", event => {
+          if (event.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && activeModal) {
+          event.preventDefault();
+          closeModal(activeModal);
+        }
+      });
+
+      // =======================================================
+      // PLIP共通：シンボルボタンからの Now Playing 通知
+      // 現行ボタンの仕様は変更せず、親側が受け取れる形式だけ拾う。
+      // =======================================================
+      const nowPlaying = document.getElementById("footer-now-playing");
+
+      function filenameFromUrl(value) {
+        try {
+          const url = new URL(value, window.location.href);
+          const name = decodeURIComponent(url.pathname.split("/").pop() || "");
+          return name || "再生中";
+        } catch (_) {
+          return "再生中";
+        }
+      }
+
+      window.addEventListener("message", event => {
+        if (event.source !== symbolFrame.contentWindow || !event.data || typeof event.data !== "object") return;
+
+        if (event.data.type === "PLIP_BUTTON_STATE" && event.data.stateValue === 2) {
+          if (nowPlaying.dataset.source === "symbol") { nowPlaying.textContent = "Now Playing：—"; nowPlaying.dataset.source = ""; }
+        }
+        if (event.data.type === "PLIP_BUTTON_CLICK" && event.data.stateValue === 2 && nowPlaying.dataset.source === "symbol") { nowPlaying.textContent = "Now Playing：—"; nowPlaying.dataset.source = ""; }
+        if (event.data.type === "PLIP_TRACK_PLAYING" && nowPlaying.dataset.source !== "player") {
+          nowPlaying.dataset.source = "symbol";
+          nowPlaying.textContent =
+            "Now Playing：" + filenameFromUrl(event.data.trackUrl || "");
+        }
+
+        if (event.data.type === "PLIP_NOW_PLAYING" && nowPlaying.dataset.source !== "player") {
+          nowPlaying.dataset.source = "symbol";
+          nowPlaying.textContent =
+            "Now Playing：" + filenameFromUrl(event.data.src || "");
+        }
+      });
+
+      // =======================================================
+      // 作品固有JavaScript：ここから
+      // -------------------------------------------------------
+      // 新しいPLIP作品のロジックは、原則この下へ追加する。
+      // PLIP共通部のID・関数・イベントは理由なく変更しない。
+      // =======================================================
+
+
+      // 作品固有JavaScript：ここまで
     })();
   </script>
 </body>
