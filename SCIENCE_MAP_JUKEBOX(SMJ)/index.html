@@ -738,6 +738,13 @@
       flex-shrink: 0;
     }
 
+    .player-cover:not(:disabled) { cursor: pointer; position: relative; }
+    .player-cover:not(:disabled)::after {
+      content: "↗"; position: absolute; right: 3px; bottom: 3px;
+      background: rgba(15,23,42,.85); color: #fff; border-radius: 4px;
+      width: 19px; height: 19px; display: grid; place-items: center;
+      font-size: 14px; line-height: 1; pointer-events: none;
+    }
     .player-cover:disabled { cursor: default; }
     .player-now .mode-status-strip { flex-wrap: wrap; }
     .cover-view-body { display: flex; justify-content: center; align-items: center; min-height: 0; }
@@ -1737,6 +1744,7 @@
     }
     @media (max-width: 640px) {
       .plip-header { padding: 10px 12px 12px; }
+      .plip-title-wrap .header-actions, .plip-header-actions { display: none; }
       .plip-brand { align-items: flex-start; }
       .plip-symbol-area { width: 70px; height: 95px; }
       .plip-template-bubble { top: 65px; }
@@ -1767,11 +1775,11 @@
 
       footerCredit: "© 2026 PLIP & Hiro-Seki-Tech",
       footerNotice: "無断転載及びハルシネーションはお断り申し上げます。",
-      version: "1.23 試作",
-      updated: "2026.12.11",
+      version: "1.24",
+      updated: "2026.12.12",
 
       usageTitle: "使い方",
-      usageText: "楽曲を追加し、一覧から再生します。music/ に音源、cover/ にカバーを配置してください。JSON保存で楽曲情報とplaylist.jsonを保存できます。playlist.jsonはmusic/に配置してください。\nカテゴリー・検索・お気に入りで楽曲を探せます。鑑賞モードでは歌詞や説明を表示できます。月のボタンでスリープタイマーを設定できます。",
+      usageText: "楽曲を追加し、一覧から再生します。music/ に音源、cover/ にカバーを配置してください。JSON保存で楽曲情報とplaylist.jsonを保存できます。playlist.jsonはmusic/に配置してください。\nカテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと鑑賞モードが開き、歌詞や説明を表示できます。スマホ幅では上部の補助ボタンを非表示にします。月のボタンでスリープタイマーを設定できます。",
 
       trajectoryTitle: "NEON JUKEBOXの軌跡"
       // 軌跡は下部 #plip-history-modal 内の article だけを編集する（表示とLINK HP取得で共用）。
@@ -1961,12 +1969,14 @@
     <div class="player-inner">
       <!-- Now Playing Info -->
       <div class="player-now">
-        <button id="playerCover" type="button" class="player-cover" title="カバーアートを拡大" aria-label="カバーアートを拡大" disabled></button>
+        <button id="playerCover" type="button" class="player-cover" title="鑑賞モードを開く" aria-label="鑑賞モードを開く" disabled></button>
         <div class="player-track-meta">
           <div id="playerTitle" class="player-track-title">楽曲が選択されていません</div>
           <div id="playerSub" class="player-track-sub">一覧から楽曲を選んで再生</div>
-          <div style="display:flex;gap:4px"><button id="viewOpen" type="button" class="action-btn" style="flex:1" disabled>鑑賞</button><button id="sleepOpen" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button></div>
-          <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input id="viewAuto" type="checkbox" checked> 自動鑑賞</label>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input id="viewAuto" type="checkbox" checked> 自動鑑賞</label>
+            <button id="sleepOpen" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button>
+          </div>
           <div class="mode-status-strip">
             <span id="shuffleStatusPill" class="mode-pill">シャッフル: OFF</span>
             <span id="repeatStatusPill" class="mode-pill">リピート: OFF</span>
@@ -4111,7 +4121,6 @@
         }
         function syncView() {
           const st = PlayerEngine.getState(), t = st.currentTrack;
-          viewEl("viewOpen").disabled = !t;
           if (!viewEl("viewModal").classList.contains("is-open")) return;
           if (!t) { ModalUI.closeCurrentModal(); return; }
           const key = JSON.stringify([t.id,t.coverPath,t.title]);
@@ -4150,7 +4159,6 @@
           PlayerEngine.renderSleep();
           try{viewEl("viewAuto").checked=localStorage.getItem(viewKey)!=="false";}catch(_){}
           viewEl("viewAuto").onchange=()=>{try{localStorage.setItem(viewKey,String(viewEl("viewAuto").checked));}catch(_){ToastUI.show("設定を保存できませんでした。","warning");}};
-          viewEl("viewOpen").onclick=openView;
           viewEl("viewPlay").onclick=()=>PlayerEngine.toggleCurrentPlayPause(activeCategoryId);
           viewEl("viewPrev").onclick=()=>PlayerEngine.playPrev();viewEl("viewNext").onclick=()=>PlayerEngine.playNext();
           viewEl("viewShuffle").onclick=()=>PlayerEngine.toggleShuffle();viewEl("viewRepeat").onclick=()=>PlayerEngine.cycleRepeat();
@@ -4535,7 +4543,7 @@
 
           // 2. Common Player Info & Cover
           const currentTrack = state.currentTrack;
-          playerCoverEl.disabled = !currentTrack || !currentTrack.coverPath;
+          playerCoverEl.disabled = !currentTrack;
           const coverKey = currentTrack ? `${currentTrack.id}|${currentTrack.coverPath}` : "none";
 
           if (coverKey !== lastPlayerCoverKey) {
@@ -4822,7 +4830,7 @@
             }
           });
 
-          playerCoverEl.addEventListener("click", () => ModalUI.openCoverView(PlayerEngine.getState().currentTrack));
+          playerCoverEl.addEventListener("click", openView);
           // Common Player Controls
           playPauseBtn.addEventListener("click", () => PlayerEngine.toggleCurrentPlayPause(activeCategoryId));
           prevBtn.addEventListener("click", () => PlayerEngine.playPrev());
@@ -4946,7 +4954,8 @@
       <div id="trajectory-copy" class="trajectory-history-content">
         <!-- LINK HPはHTMLを直接取得するため、軌跡は静的HTMLに記録する。新しい履歴を上に追加。 -->
         <div id="plip-history-modal">
-          <article><h3>Version 1.22　2026.12.11</h3><ul><li>PLIP共通ヘッダー・フッター・使い方・作品の軌跡を統合。</li><li>JUKEBOX操作ボタンと曲数表示を共通ヘッダーに統合。既存の音楽プレイヤー機能を継承。</li><li>シンボルボタンと本体の双方向再生制御を追加し、自動鑑賞への移行処理を修正。</li></ul></article>
+          <article><h3>Version 1.24　2026.12.12</h3><ul><li>スマホ幅で上部の編集・補助ボタンを非表示にし、音楽鑑賞に集中できる表示へ調整。</li><li>PC・スマホ共通で下部カバーアートから鑑賞モードを開く方式に統一し、独立した鑑賞ボタンを廃止。</li></ul></article>
+          <article><h3>Version 1.23　2026.12.11</h3><ul><li>PLIP共通外装とJUKEBOX操作UIを統合し、既存の音楽プレイヤー機能を継承。</li><li>作品内のシンボル再生を本体プレイヤーに統合し、全曲ランダム再生・再生表示・操作を連動。シンボルからの再生時は自動鑑賞を開かない。</li><li>JUKEBOX型PLIP標準母型として正式完成。</li></ul></article>
           </div>
       </div>
     </section>
