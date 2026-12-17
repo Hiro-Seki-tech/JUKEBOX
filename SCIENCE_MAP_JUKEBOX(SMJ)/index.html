@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JUKEBOX</title>
+  <title>SCIENCE MAP JUKEBOX</title>
   <style>
     :root {
       --bg-base: #0c0d12;
@@ -1757,13 +1757,777 @@
       .plip-modal-box { padding: 18px 15px; max-height: 88vh; }
     }
     .plip-modal[hidden], .plip-header [hidden] { display: none !important; }
+
+    /* =========================================================
+       SCIENCE MAP JUKEBOX (SMJ) 固有スタイル
+       ========================================================= */
+    .smj-view-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+      padding: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .smj-view-tab {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .smj-view-tab:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .smj-view-tab[aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.24), rgba(56, 189, 248, 0.18));
+      border-color: rgba(255, 107, 53, 0.55);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .smj-tab-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .smj-view-tab[aria-selected="true"] .smj-tab-count {
+      background: rgba(255, 107, 53, 0.28);
+      color: #ffd4c4;
+    }
+
+    .smj-view-panel[hidden] {
+      display: none !important;
+    }
+
+    .smj-map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .smj-mode-group {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .smj-mode-btn {
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .smj-mode-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .smj-mode-btn.is-active {
+      background: #17618a;
+      color: #fff;
+      box-shadow: inset 0 0 0 1px #7bd9ff;
+    }
+
+    .smj-map-status {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .smj-map-status strong {
+      color: #ffb196;
+    }
+
+    /* Map Stage */
+    .smj-map-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1648 / 928;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      isolation: isolate;
+      container-type: inline-size;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(56, 189, 248, 0.2), transparent 58%),
+        radial-gradient(ellipse at 25% 76%, rgba(100, 237, 131, 0.12), transparent 52%),
+        radial-gradient(ellipse at 78% 78%, rgba(194, 139, 255, 0.14), transparent 50%),
+        linear-gradient(180deg, #060b18 0%, #0d1d36 45%, #102a43 72%, #0a1929 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      user-select: none;
+    }
+
+    .smj-map-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .smj-map-bg.is-missing {
+      display: none;
+    }
+
+    .smj-map-bg-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 16px;
+      background-image:
+        linear-gradient(rgba(123, 217, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(123, 217, 255, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .smj-map-bg-fallback[hidden] {
+      display: none !important;
+    }
+
+    .smj-map-bg-notice {
+      background: rgba(12, 17, 30, 0.84);
+      border: 1px solid rgba(123, 217, 255, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: clamp(11px, 1.3cqw, 13px);
+      color: #cfe3f8;
+      text-align: center;
+      max-width: 92%;
+    }
+
+    .smj-map-bg-notice code {
+      color: #7bd9ff;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .smj-map-objects {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .smj-map-obj {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: var(--w, 8%);
+      aspect-ratio: var(--ratio, 1);
+      touch-action: none;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+      z-index: 2;
+      transition: filter 0.16s ease;
+    }
+
+    .smj-map-stage.is-edit .smj-map-obj {
+      cursor: move;
+    }
+
+    .smj-map-obj:hover,
+    .smj-map-obj:focus-visible {
+      z-index: 6;
+    }
+
+    .smj-map-obj:focus-visible {
+      outline: 2px solid #7bd9ff;
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .smj-map-obj.is-selected {
+      outline: 1.5px dashed #fff;
+      outline-offset: 2px;
+      z-index: 8;
+    }
+
+    .smj-map-obj.is-playing {
+      z-index: 7;
+    }
+
+    .smj-halo {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: 0;
+      height: 23%;
+      border: 2px solid var(--c, #cbd5e1);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--c, #cbd5e1) 32%, transparent);
+      box-shadow: 0 0 10px var(--c, #cbd5e1);
+      pointer-events: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .smj-map-obj:hover .smj-halo {
+      box-shadow: 0 0 16px 2px var(--c, #cbd5e1);
+    }
+
+    .smj-map-obj.is-current .smj-halo {
+      border-width: 2.5px;
+      box-shadow: 0 0 16px 3px var(--c, #cbd5e1);
+    }
+
+    .smj-map-obj.is-playing .smj-halo {
+      animation: smjHaloPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes smjHaloPulse {
+      0%, 100% {
+        box-shadow: 0 0 12px 2px var(--c, #cbd5e1);
+        opacity: 0.95;
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 26px 8px var(--c, #cbd5e1);
+        opacity: 0.55;
+        transform: scale(1.12);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .smj-map-obj.is-playing .smj-halo {
+        animation: none;
+        box-shadow: 0 0 22px 5px var(--c, #cbd5e1);
+      }
+    }
+
+    .smj-obj-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      position: relative;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+    }
+
+    .smj-map-obj.is-playing .smj-obj-img {
+      filter: drop-shadow(0 0 8px var(--c, #cbd5e1)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+    }
+
+    .smj-default-pin {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .smj-default-pin svg {
+      width: 78%;
+      height: 78%;
+      display: block;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.7));
+    }
+
+    .smj-new-badge {
+      position: absolute;
+      right: -4px;
+      top: -8px;
+      background: #e84b35;
+      color: #fff;
+      font-size: clamp(9px, 1.25cqw, 13px);
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+      line-height: 1.1;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      z-index: 3;
+    }
+
+    .smj-playing-tag {
+      position: absolute;
+      left: -4px;
+      top: -8px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #fff;
+      font-size: clamp(9px, 1.2cqw, 12px);
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+      line-height: 1.1;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      z-index: 3;
+    }
+
+    .smj-map-obj.is-playing .smj-playing-tag {
+      display: inline-flex;
+    }
+
+    .smj-obj-label {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 4px);
+      transform: translateX(-50%);
+      background: rgba(10, 14, 24, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      font-size: clamp(10px, 1.2cqw, 12px);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      z-index: 5;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .smj-map-obj:hover .smj-obj-label,
+    .smj-map-obj:focus-visible .smj-obj-label,
+    .smj-map-obj.is-playing .smj-obj-label,
+    .smj-map-obj.is-selected .smj-obj-label {
+      opacity: 1;
+    }
+
+    .smj-handle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border: 2px solid #255075;
+      border-radius: 3px;
+      z-index: 9;
+      touch-action: none;
+    }
+
+    .smj-handle.tl { left: -7px; top: -7px; cursor: nwse-resize; }
+    .smj-handle.tr { right: -7px; top: -7px; cursor: nesw-resize; }
+    .smj-handle.bl { left: -7px; bottom: -7px; cursor: nesw-resize; }
+    .smj-handle.br { right: -7px; bottom: -7px; cursor: nwse-resize; }
+
+    /* Map Legend */
+    .smj-map-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+
+    .smj-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .smj-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .smj-cat-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .smj-map-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Selected Object Edit Inspector */
+    .smj-edit-inspector {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(123, 217, 255, 0.35);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .smj-edit-inspector[hidden] {
+      display: none !important;
+    }
+
+    .smj-inspector-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .smj-inspector-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 340px;
+    }
+
+    .smj-inspector-coords {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .smj-inspector-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .smj-inspector-select {
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .smj-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    /* Unplaced Objects Tray (Below Map) */
+    .smj-tray-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+    }
+
+    .smj-tray-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .smj-tray-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .smj-tray-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .smj-tray-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .smj-tray-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .smj-tray-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      min-width: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .smj-tray-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .smj-tray-card.is-playing {
+      border-color: rgba(255, 107, 53, 0.6);
+      background: rgba(255, 107, 53, 0.1);
+    }
+
+    .smj-tray-thumb {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
+        #111520;
+      background-size: 12px 12px;
+      background-position: 0 0, 6px 6px;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .smj-tray-thumb img {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .smj-tray-thumb svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .smj-tray-meta {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .smj-tray-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .smj-tray-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .smj-tray-new {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #e84b35;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .smj-tray-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .smj-tray-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .smj-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .smj-mini-btn:hover {
+      background: var(--bg-hover);
+      border-color: #7bd9ff;
+    }
+
+    .smj-mini-btn--place {
+      background: rgba(23, 97, 138, 0.45);
+      border-color: rgba(123, 217, 255, 0.55);
+      color: #e0f4ff;
+    }
+
+    .smj-mini-btn--place:hover {
+      background: #17618a;
+      color: #fff;
+    }
+
+    .smj-tray-empty {
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .smj-tray-empty-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    /* Edit Modal SMJ Section */
+    .smj-form-section {
+      margin: 18px 0;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(23, 97, 138, 0.1);
+      border: 1px solid rgba(123, 217, 255, 0.25);
+    }
+
+    .smj-form-section-title {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #7bd9ff;
+      letter-spacing: 0.03em;
+    }
+
+    .smj-object-preview-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
+        #111520;
+      background-size: 14px 14px;
+      background-position: 0 0, 7px 7px;
+      position: relative;
+    }
+
+    .smj-object-preview-box img {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .smj-form-inline-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 800px) {
+      .smj-handle {
+        width: 20px;
+        height: 20px;
+      }
+      .smj-handle.tl { left: -10px; top: -10px; }
+      .smj-handle.tr { right: -10px; top: -10px; }
+      .smj-handle.bl { left: -10px; bottom: -10px; }
+      .smj-handle.br { right: -10px; bottom: -10px; }
+    }
+
+    @media (max-width: 640px) {
+      .smj-view-tabs {
+        margin-bottom: 12px;
+        padding: 4px;
+      }
+      .smj-view-tab {
+        min-height: 40px;
+        font-size: 0.84rem;
+        padding: 6px 8px;
+      }
+      .smj-tray-grid {
+        grid-template-columns: 1fr;
+      }
+      .smj-form-inline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
   <script>
     window.PLIP_CONFIG = {
-      workTitle: "NEON JUKEBOX",
-      subtitle: "PLIP音楽作品 共通母型",
+      workTitle: "SCIENCE MAP JUKEBOX",
+      subtitle: "先端科学技術と英語を音楽で巡る科学技術マップ",
       symbolButtonFile: "./SMJ_button_link.html",
       plipLinksUrl: "https://hiro-seki-tech.github.io/Produce-your-Life-with-IP/links",
 
@@ -1775,13 +2539,13 @@
 
       footerCredit: "© 2026 PLIP & Hiro-Seki-Tech",
       footerNotice: "無断転載及びハルシネーションはお断り申し上げます。",
-      version: "1.24",
-      updated: "2026.12.12",
+      version: "1.00",
+      updated: "2026.12.17",
 
       usageTitle: "使い方",
-      usageText: "楽曲を追加し、一覧から再生します。music/ に音源、cover/ にカバーを配置してください。JSON保存で楽曲情報とplaylist.jsonを保存できます。playlist.jsonはmusic/に配置してください。\nカテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと鑑賞モードが開き、歌詞や説明を表示できます。スマホ幅では上部の補助ボタンを非表示にします。月のボタンでスリープタイマーを設定できます。",
+      usageText: "【SCIENCE MAP】\n世界背景画像（map/world.webp）上に各楽曲の技術オブジェクト（object/）やピンを配置し、クリックして音楽を再生できます。光輪の色で科学分野を識別でき、再生中のオブジェクトは光輪が強調されます。\n「配置編集」に切り替えると、オブジェクト本体のドラッグで位置移動、四隅のハンドルでサイズ調整が行えます。未配置の楽曲は地図下の「未配置オブジェクト置き場」からワンクリックで配置できます。\n\n【JUKEBOX・データ管理】\nmusic/ に音源、cover/ にジャケット、object/ に技術オブジェクト画像、map/ に world.webp を配置してください。JSON保存で smj.json と playlist.json を同時に保存できます（playlist.json は music/ に配置）。従来の JUKEBOX.json もそのまま読み込めます。\nカテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと鑑賞モードが開き、歌詞や説明を表示できます。スマホ幅では上部の補助ボタンを非表示にします。月のボタンでスリープタイマーを設定できます。",
 
-      trajectoryTitle: "NEON JUKEBOXの軌跡"
+      trajectoryTitle: "SCIENCE MAP JUKEBOXの軌跡"
       // 軌跡は下部 #plip-history-modal 内の article だけを編集する（表示とLINK HP取得で共用）。
     };
   </script>
@@ -1894,62 +2658,133 @@
 
   <!-- Main Content -->
   <main class="app-main">
-    <!-- Compact Drop Zone (shown when tracks exist) -->
-    <section id="compactDropZone" class="drop-zone drop-zone--compact" hidden aria-label="楽曲追加ドロップエリア">
-      <div class="drop-zone-compact-info">
-        <div class="drop-zone-icon-sm" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Primary View Switcher (SCIENCE MAP initial active / JUKEBOX) -->
+    <div class="smj-view-tabs" role="tablist" aria-label="表示切り替え">
+      <button id="tabScienceMap" type="button" class="smj-view-tab" role="tab" aria-selected="true" aria-controls="scienceMapView" data-view-target="map">
+        <span>SCIENCE MAP</span>
+        <span id="smjPlacedBadge" class="smj-tab-count">0/0</span>
+      </button>
+      <button id="tabJukebox" type="button" class="smj-view-tab" role="tab" aria-selected="false" aria-controls="jukeboxView" data-view-target="jukebox">
+        <span>JUKEBOX</span>
+        <span id="smjJukeboxCountBadge" class="smj-tab-count">0曲</span>
+      </button>
+    </div>
+
+    <!-- SCIENCE MAP View (Initial Default) -->
+    <section id="scienceMapView" class="smj-view-panel" role="tabpanel" aria-labelledby="tabScienceMap">
+      <div class="smj-map-toolbar">
+        <div class="smj-mode-group" role="group" aria-label="SCIENCE MAP 操作モード">
+          <button id="smjModeViewBtn" type="button" class="smj-mode-btn is-active" aria-pressed="true">鑑賞モード</button>
+          <button id="smjModeEditBtn" type="button" class="smj-mode-btn" aria-pressed="false">配置編集</button>
+        </div>
+        <div id="smjMapStatus" class="smj-map-status">技術オブジェクトをクリックすると楽曲を再生します</div>
+      </div>
+
+      <div id="smjMapStage" class="smj-map-stage" aria-label="SCIENCE MAP 世界地図">
+        <img id="smjMapBg" class="smj-map-bg" src="map/world.webp" alt="SCIENCE MAP 世界背景" draggable="false">
+        <div id="smjMapBgFallback" class="smj-map-bg-fallback" hidden>
+          <div class="smj-map-bg-notice">
+            世界背景画像 <code>map/world.webp</code> が見つかりません。HTMLと同じ階層に <code>map/world.webp</code> を配置すると地図背景が表示されます（未配置のままでもオブジェクト配置・再生は利用できます）。
+          </div>
+        </div>
+        <div id="smjMapObjects" class="smj-map-objects"></div>
+      </div>
+
+      <div class="smj-map-meta-row">
+        <div id="smjMapLegend" class="smj-legend" aria-label="MAP分類の光輪カラー凡例"></div>
+        <span class="smj-map-hint">配置編集：ドラッグで移動・四隅で拡大縮小 ／ 鑑賞モード：クリックで再生</span>
+      </div>
+
+      <!-- Selected Object Quick Inspector (Edit Mode Only) -->
+      <div id="smjEditInspector" class="smj-edit-inspector" hidden>
+        <div class="smj-inspector-info">
+          <div id="smjInspectorTitle" class="smj-inspector-title">オブジェクトを選択してください</div>
+          <div id="smjInspectorCoords" class="smj-inspector-coords">地図上のオブジェクトをクリックするか、下の置き場から配置できます</div>
+        </div>
+        <div id="smjInspectorControls" class="smj-inspector-controls" hidden>
+          <select id="smjInspectorCategory" class="smj-inspector-select" aria-label="MAP分類（光輪の色）"></select>
+          <label class="smj-checkbox-label">
+            <input id="smjInspectorNew" type="checkbox">
+            <span>New!</span>
+          </label>
+          <button id="smjInspectorEditBtn" type="button" class="btn btn-secondary">楽曲を編集</button>
+          <button id="smjInspectorUnplaceBtn" type="button" class="btn btn-danger">未配置に戻す</button>
+        </div>
+      </div>
+
+      <!-- Unplaced Objects Tray (Always Below Map) -->
+      <section id="smjUnplacedTray" class="smj-tray-section" aria-label="未配置オブジェクト置き場">
+        <div class="smj-tray-header">
+          <div class="smj-tray-title-wrap">
+            <h2 class="smj-tray-title">未配置オブジェクト置き場</h2>
+            <span id="smjUnplacedCount" class="track-count-badge">0曲</span>
+          </div>
+          <span class="smj-tray-sub">地図に未配置の楽曲が並びます（「地図に配置」で配置編集モードへ反映）</span>
+        </div>
+        <div id="smjUnplacedList" class="smj-tray-grid"></div>
+        <div id="smjUnplacedEmpty" class="smj-tray-empty" hidden></div>
+      </section>
+    </section>
+
+    <!-- JUKEBOX View (Preserved Existing UI) -->
+    <section id="jukeboxView" class="smj-view-panel" role="tabpanel" aria-labelledby="tabJukebox" hidden>
+      <!-- Compact Drop Zone (shown when tracks exist) -->
+      <section id="compactDropZone" class="drop-zone drop-zone--compact" hidden aria-label="楽曲追加ドロップエリア">
+        <div class="drop-zone-compact-info">
+          <div class="drop-zone-icon-sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <div class="drop-zone-compact-text">
+            <strong>MP3 / MP4 をドラッグ＆ドロップして追加</strong>（<code>music/ファイル名</code> として登録されます）
+          </div>
+        </div>
+        <button id="compactSelectAudioBtn" type="button" class="btn btn-secondary">ファイルを選択</button>
+      </section>
+
+      <!-- Empty State Drop Zone (shown when no tracks) -->
+      <section id="emptyStateZone" class="drop-zone drop-zone--empty" aria-label="初期楽曲登録エリア">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18V5l12-2v13"></path>
             <circle cx="6" cy="18" r="3"></circle>
             <circle cx="18" cy="16" r="3"></circle>
           </svg>
         </div>
-        <div class="drop-zone-compact-text">
-          <strong>MP3 / MP4 をドラッグ＆ドロップして追加</strong>（<code>music/ファイル名</code> として登録されます）
+        <h2 class="empty-title">まだ楽曲が登録されていません</h2>
+        <p class="empty-desc">
+          <code>music</code> フォルダに配置した MP3 / MP4 ファイルをドラッグ＆ドロップ、またはボタンから選択して登録してください。
+          保存済みの <code>smj.json</code> や <code>JUKEBOX.json</code> を読み込むこともできます。
+        </p>
+        <div class="empty-actions">
+          <button id="emptySelectAudioBtn" type="button" class="btn btn-primary">楽曲ファイルを選択</button>
+          <button id="emptyImportJsonBtn" type="button" class="btn btn-secondary">JSONファイルを読み込む</button>
         </div>
-      </div>
-      <button id="compactSelectAudioBtn" type="button" class="btn btn-secondary">ファイルを選択</button>
-    </section>
+        <div class="folder-hint">
+          基本フォルダ構成：HTMLと同じ階層に <code>music/</code>（MP3・MP4）、<code>cover/</code>（ジャケット）、<code>object/</code>（技術オブジェクト WebP等）、<code>map/world.webp</code>（世界地図背景）を配置してご利用ください。
+        </div>
+      </section>
 
-    <!-- Empty State Drop Zone (shown when no tracks) -->
-    <section id="emptyStateZone" class="drop-zone drop-zone--empty" aria-label="初期楽曲登録エリア">
-      <div class="empty-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V5l12-2v13"></path>
-          <circle cx="6" cy="18" r="3"></circle>
-          <circle cx="18" cy="16" r="3"></circle>
-        </svg>
+      <details style="margin: 12px 0;">
+        <summary style="cursor:pointer; padding:10px 0;">カテゴリー管理</summary>
+        <form id="categoryForm" style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+          <input id="categoryName" class="form-input" style="flex:1; min-width:140px;" maxlength="80" placeholder="新しいカテゴリー名" aria-label="新しいカテゴリー名" required>
+          <button class="btn btn-primary" type="submit">追加</button>
+        </form>
+        <div id="categoryList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+      </details>
+      <div role="search" style="display:flex;gap:8px;align-items:center;margin:8px 0;">
+        <input id="trackSearch" type="search" class="form-input" style="flex:1;min-width:0;" placeholder="曲名・歌詞・説明文などを検索" aria-label="楽曲検索">
+        <button id="clearTrackSearch" type="button" class="btn btn-secondary" aria-label="検索を解除" disabled>×</button>
       </div>
-      <h2 class="empty-title">まだ楽曲が登録されていません</h2>
-      <p class="empty-desc">
-        <code>music</code> フォルダに配置した MP3 / MP4 ファイルをドラッグ＆ドロップ、またはボタンから選択して登録してください。
-        保存済みの <code>JUKEBOX.json</code> を読み込むこともできます。
-      </p>
-      <div class="empty-actions">
-        <button id="emptySelectAudioBtn" type="button" class="btn btn-primary">楽曲ファイルを選択</button>
-        <button id="emptyImportJsonBtn" type="button" class="btn btn-secondary">JSONファイルを読み込む</button>
-      </div>
-      <div class="folder-hint">
-        基本フォルダ構成：HTMLと同じ階層に <code>music/</code>（MP3・MP4）と <code>cover/</code>（JPG・PNG・WebP・MP4）を配置してご利用ください。
-      </div>
+      <div id="categoryTabs" role="group" aria-label="カテゴリー切り替え" style="display:flex; gap:8px; overflow-x:auto; padding:4px 0 12px;"></div>
+      <p id="categoryEmpty" hidden style="padding:16px 0; color:var(--text-muted);">このカテゴリーには楽曲がありません。</p>
+      <!-- Track List -->
+      <ul id="trackList" class="track-list" aria-label="楽曲一覧"></ul>
     </section>
-
-    <details style="margin: 12px 0;">
-      <summary style="cursor:pointer; padding:10px 0;">カテゴリー管理</summary>
-      <form id="categoryForm" style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
-        <input id="categoryName" class="form-input" style="flex:1; min-width:140px;" maxlength="80" placeholder="新しいカテゴリー名" aria-label="新しいカテゴリー名" required>
-        <button class="btn btn-primary" type="submit">追加</button>
-      </form>
-      <div id="categoryList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
-    </details>
-    <div role="search" style="display:flex;gap:8px;align-items:center;margin:8px 0;">
-      <input id="trackSearch" type="search" class="form-input" style="flex:1;min-width:0;" placeholder="曲名・歌詞・説明文などを検索" aria-label="楽曲検索">
-      <button id="clearTrackSearch" type="button" class="btn btn-secondary" aria-label="検索を解除" disabled>×</button>
-    </div>
-    <div id="categoryTabs" role="group" aria-label="カテゴリー切り替え" style="display:flex; gap:8px; overflow-x:auto; padding:4px 0 12px;"></div>
-    <p id="categoryEmpty" hidden style="padding:16px 0; color:var(--text-muted);">このカテゴリーには楽曲がありません。</p>
-    <!-- Track List -->
-    <ul id="trackList" class="track-list" aria-label="楽曲一覧"></ul>
   </main>
   <footer class="plip-common-footer">
     <div id="footer-credit" class="plip-footer-line"></div>
@@ -2123,6 +2958,45 @@
           </div>
         </div>
 
+        <div class="smj-form-section">
+          <h3 class="smj-form-section-title">SCIENCE MAP 設定</h3>
+
+          <div class="form-group">
+            <label for="editObjectPathInput" class="form-label">技術オブジェクト画像（任意・主に WebP 透過画像）</label>
+            <div id="editObjectDropBox" class="file-field-box">
+              <div class="cover-editor-grid">
+                <div id="editObjectPreview" class="smj-object-preview-box"></div>
+                <div>
+                  <div class="file-field-row">
+                    <input id="editObjectPathInput" class="form-input" type="text" placeholder="object/fusion.webp">
+                  </div>
+                  <div class="file-field-row">
+                    <button id="editSelectObjectBtn" type="button" class="btn btn-secondary">オブジェクト選択</button>
+                    <button id="editRemoveObjectBtn" type="button" class="btn btn-danger">オブジェクト削除</button>
+                  </div>
+                  <input id="editObjectFileInput" type="file" accept=".webp,.png,.jpg,.jpeg,.svg,image/webp,image/png,image/jpeg,image/svg+xml" hidden>
+                  <span class="form-hint">object フォルダ内の背景透過画像を選択・ドロップ、または相対パスを入力してください。未登録時は地図上でデフォルトピンとして表示されます。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="smj-form-inline-grid">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="editMapCategorySelect" class="form-label">MAP分類（光輪の色・単一選択）</label>
+              <select id="editMapCategorySelect" class="form-input"></select>
+              <span class="form-hint">SCIENCE MAP の光輪の色にのみ使用します（JUKEBOXの複数カテゴリーには影響しません）。</span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:4px;">
+              <label class="smj-checkbox-label">
+                <input id="editIsNewInput" type="checkbox">
+                <span>地図上に「New!」を表示する</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
         <div class="form-group">
           <label for="editDescInput" class="form-label">楽曲の説明文</label>
           <textarea id="editDescInput" class="form-textarea" rows="3" placeholder="楽曲のメモや説明を入力（一覧に表示されます）"></textarea>
@@ -2245,15 +3119,30 @@
        * 1. CONFIG & CONSTANTS
        * ========================================================================= */
       const CONFIG = Object.freeze({
-        APP_NAME: "JUKEBOX",
-        SCHEMA_VERSION: 2,
+        APP_NAME: "SCIENCE MAP JUKEBOX",
+        COMPATIBLE_APP_NAMES: ["SCIENCE MAP JUKEBOX", "JUKEBOX"],
+        SCHEMA_VERSION: 3,
         STORAGE_KEY: "jukebox_app_data_v1",
-        EXPORT_FILENAME: "JUKEBOX.json",
+        EXPORT_FILENAME: "smj.json",
         MUSIC_FOLDER: "music",
         COVER_FOLDER: "cover",
+        OBJECT_FOLDER: "object",
+        MAP_BACKGROUND_PATH: "map/world.webp",
         AUDIO_EXTENSIONS: [".mp3", ".mp4"],
         COVER_IMAGE_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         COVER_VIDEO_EXTENSIONS: [".mp4"],
+        OBJECT_IMAGE_EXTENSIONS: [".webp", ".png", ".jpg", ".jpeg", ".svg"],
+        MAP_CATEGORIES: Object.freeze([
+          Object.freeze({ id: "energy", label: "エネルギー", color: "#ff9c43" }),
+          Object.freeze({ id: "matter", label: "物質", color: "#64ed83" }),
+          Object.freeze({ id: "information", label: "情報", color: "#48caff" }),
+          Object.freeze({ id: "space", label: "宇宙", color: "#c28bff" }),
+          Object.freeze({ id: "other", label: "その他", color: "#cbd5e1" })
+        ]),
+        DEFAULT_MAP_CATEGORY: "other",
+        DEFAULT_MAP_WIDTH: 8,
+        MIN_MAP_WIDTH: 2,
+        MAX_MAP_WIDTH: 35,
         REPEAT_MODES: ["off", "one", "cat", "all"],
         DEFAULT_SETTINGS: {
           volume: 0.85,
@@ -2309,6 +3198,52 @@
 
         isVideoCoverPath(pathOrName) {
           return CONFIG.COVER_VIDEO_EXTENSIONS.includes(this.getExtension(pathOrName));
+        },
+
+        isSupportedObjectFile(pathOrName) {
+          return CONFIG.OBJECT_IMAGE_EXTENSIONS.includes(this.getExtension(pathOrName));
+        },
+
+        normalizeMapCategory(raw) {
+          if (typeof raw === "string" && CONFIG.MAP_CATEGORIES.some((c) => c.id === raw)) {
+            return raw;
+          }
+          return CONFIG.DEFAULT_MAP_CATEGORY;
+        },
+
+        getMapCategory(categoryId) {
+          return (
+            CONFIG.MAP_CATEGORIES.find((c) => c.id === categoryId) ||
+            CONFIG.MAP_CATEGORIES[CONFIG.MAP_CATEGORIES.length - 1]
+          );
+        },
+
+        createDefaultPinSvg(color = "#cbd5e1") {
+          const ns = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("viewBox", "0 0 48 48");
+          svg.setAttribute("aria-hidden", "true");
+          const pinPath = document.createElementNS(ns, "path");
+          pinPath.setAttribute(
+            "d",
+            "M24 5C15.7 5 9 11.7 9 20c0 10.7 13.1 21.7 14.2 22.6a1.3 1.3 0 0 0 1.6 0C25.9 41.7 39 30.7 39 20c0-8.3-6.7-15-15-15z"
+          );
+          pinPath.setAttribute("fill", color);
+          pinPath.setAttribute("fill-opacity", "0.92");
+          pinPath.setAttribute("stroke", "#0b1220");
+          pinPath.setAttribute("stroke-width", "2.4");
+          const ring = document.createElementNS(ns, "circle");
+          ring.setAttribute("cx", "24");
+          ring.setAttribute("cy", "19.5");
+          ring.setAttribute("r", "6.2");
+          ring.setAttribute("fill", "#0b1220");
+          const core = document.createElementNS(ns, "circle");
+          core.setAttribute("cx", "24");
+          core.setAttribute("cy", "19.5");
+          core.setAttribute("r", "3.1");
+          core.setAttribute("fill", "#ffffff");
+          svg.append(pinPath, ring, core);
+          return svg;
         },
 
         /**
@@ -2484,8 +3419,8 @@
             return { ok: false, error: "JSONファイルの形式が正しくありません（ルート要素がオブジェクトではありません）。" };
           }
 
-          if (data.app !== undefined && data.app !== CONFIG.APP_NAME) {
-            return { ok: false, error: "このJSONファイルはJUKEBOXのデータではありません。" };
+          if (data.app !== undefined && !CONFIG.COMPATIBLE_APP_NAMES.includes(data.app)) {
+            return { ok: false, error: "このJSONファイルはSCIENCE MAP JUKEBOX / JUKEBOXのデータではありません。" };
           }
 
           const version = data.schemaVersion;
@@ -2525,6 +3460,15 @@
               coverPath = normalizedCover;
             }
 
+            let objectPath = "";
+            if (typeof item.objectPath === "string" && item.objectPath.trim()) {
+              const normalizedObj = Utils.normalizeRelativePath(item.objectPath, CONFIG.OBJECT_FOLDER);
+              if (!normalizedObj || !Utils.isSupportedObjectFile(normalizedObj)) {
+                return { ok: false, error: `${i + 1}番目の技術オブジェクト画像パスが不正、または非対応形式です（${item.objectPath}）。` };
+              }
+              objectPath = normalizedObj;
+            }
+
             let id = typeof item.id === "string" && item.id.trim() ? item.id.trim() : Utils.generateId();
             if (seenIds.has(id)) {
               id = Utils.generateId();
@@ -2538,6 +3482,16 @@
 
             const description = typeof item.description === "string" ? item.description : "";
             const lyrics = typeof item.lyrics === "string" ? item.lyrics : "";
+            const mapX = typeof item.mapX === "number" && Number.isFinite(item.mapX) ? Utils.clamp(item.mapX, 0, 100) : 50;
+            const mapY = typeof item.mapY === "number" && Number.isFinite(item.mapY) ? Utils.clamp(item.mapY, 0, 100) : 50;
+            const mapW =
+              typeof item.mapW === "number" && Number.isFinite(item.mapW)
+                ? Utils.clamp(item.mapW, CONFIG.MIN_MAP_WIDTH, CONFIG.MAX_MAP_WIDTH)
+                : CONFIG.DEFAULT_MAP_WIDTH;
+            const mapRatio =
+              typeof item.mapRatio === "number" && Number.isFinite(item.mapRatio) && item.mapRatio >= 0.1 && item.mapRatio <= 10
+                ? item.mapRatio
+                : 1;
 
             normalizedTracks.push({
               id,
@@ -2548,7 +3502,15 @@
               lyrics,
               otherTitle: typeof item.otherTitle === "string" ? item.otherTitle.trim() || "その他" : "その他",
               other: typeof item.other === "string" ? item.other : "",
-              categoryIds: this.normalizeCategoryIds(item.categoryIds, settings.categories)
+              categoryIds: this.normalizeCategoryIds(item.categoryIds, settings.categories),
+              objectPath,
+              isNew: item.isNew === true,
+              mapCategory: Utils.normalizeMapCategory(item.mapCategory),
+              mapPlaced: item.mapPlaced === true,
+              mapX,
+              mapY,
+              mapW,
+              mapRatio
             });
           }
 
@@ -2576,7 +3538,15 @@
               lyrics: t.lyrics,
               otherTitle: t.otherTitle || "その他",
               other: t.other || "",
-              categoryIds: this.normalizeCategoryIds(t.categoryIds, settings.categories)
+              categoryIds: this.normalizeCategoryIds(t.categoryIds, settings.categories),
+              objectPath: t.objectPath || "",
+              isNew: t.isNew === true,
+              mapCategory: Utils.normalizeMapCategory(t.mapCategory),
+              mapPlaced: t.mapPlaced === true,
+              mapX: Number.isFinite(t.mapX) ? Number(t.mapX.toFixed(2)) : 50,
+              mapY: Number.isFinite(t.mapY) ? Number(t.mapY.toFixed(2)) : 50,
+              mapW: Number.isFinite(t.mapW) ? Number(t.mapW.toFixed(2)) : CONFIG.DEFAULT_MAP_WIDTH,
+              mapRatio: Number.isFinite(t.mapRatio) && t.mapRatio > 0 ? Number(t.mapRatio.toFixed(4)) : 1
             }))
           };
         },
@@ -2736,7 +3706,15 @@
               lyrics: "",
               otherTitle: "その他",
               other: "",
-              categoryIds: []
+              categoryIds: [],
+              objectPath: "",
+              isNew: false,
+              mapCategory: CONFIG.DEFAULT_MAP_CATEGORY,
+              mapPlaced: false,
+              mapX: 50,
+              mapY: 50,
+              mapW: CONFIG.DEFAULT_MAP_WIDTH,
+              mapRatio: 1
             };
             tracks.push(track);
             added.push(track);
@@ -2763,7 +3741,30 @@
             lyrics: updates.lyrics,
             otherTitle: updates.otherTitle ?? prev.otherTitle ?? "その他",
             other: updates.other ?? prev.other ?? "",
-            categoryIds: StorageService.normalizeCategoryIds(updates.categoryIds ?? prev.categoryIds, settings.categories)
+            categoryIds: StorageService.normalizeCategoryIds(updates.categoryIds ?? prev.categoryIds, settings.categories),
+            objectPath: updates.objectPath !== undefined ? updates.objectPath : (prev.objectPath || ""),
+            isNew: updates.isNew !== undefined ? Boolean(updates.isNew) : Boolean(prev.isNew),
+            mapCategory:
+              updates.mapCategory !== undefined
+                ? Utils.normalizeMapCategory(updates.mapCategory)
+                : Utils.normalizeMapCategory(prev.mapCategory),
+            mapPlaced: updates.mapPlaced !== undefined ? Boolean(updates.mapPlaced) : Boolean(prev.mapPlaced),
+            mapX:
+              updates.mapX !== undefined && Number.isFinite(updates.mapX)
+                ? Utils.clamp(updates.mapX, 0, 100)
+                : (Number.isFinite(prev.mapX) ? prev.mapX : 50),
+            mapY:
+              updates.mapY !== undefined && Number.isFinite(updates.mapY)
+                ? Utils.clamp(updates.mapY, 0, 100)
+                : (Number.isFinite(prev.mapY) ? prev.mapY : 50),
+            mapW:
+              updates.mapW !== undefined && Number.isFinite(updates.mapW)
+                ? Utils.clamp(updates.mapW, CONFIG.MIN_MAP_WIDTH, CONFIG.MAX_MAP_WIDTH)
+                : (Number.isFinite(prev.mapW) ? prev.mapW : CONFIG.DEFAULT_MAP_WIDTH),
+            mapRatio:
+              updates.mapRatio !== undefined && Number.isFinite(updates.mapRatio) && updates.mapRatio >= 0.1 && updates.mapRatio <= 10
+                ? updates.mapRatio
+                : (Number.isFinite(prev.mapRatio) && prev.mapRatio > 0 ? prev.mapRatio : 1)
           };
           tracks[idx] = updated;
           notify("trackUpdated", {
@@ -2773,6 +3774,40 @@
             audioChanged: prev.audioPath !== updated.audioPath,
             coverChanged: prev.coverPath !== updated.coverPath
           });
+          return updated;
+        }
+
+        function updateTrackMapLayout(id, patch) {
+          const idx = tracks.findIndex((t) => t.id === id);
+          if (idx === -1) return null;
+          const prev = tracks[idx];
+          const updated = {
+            ...prev,
+            mapPlaced: patch.mapPlaced !== undefined ? Boolean(patch.mapPlaced) : Boolean(prev.mapPlaced),
+            mapX:
+              patch.mapX !== undefined && Number.isFinite(patch.mapX)
+                ? Utils.clamp(patch.mapX, 0, 100)
+                : (Number.isFinite(prev.mapX) ? prev.mapX : 50),
+            mapY:
+              patch.mapY !== undefined && Number.isFinite(patch.mapY)
+                ? Utils.clamp(patch.mapY, 0, 100)
+                : (Number.isFinite(prev.mapY) ? prev.mapY : 50),
+            mapW:
+              patch.mapW !== undefined && Number.isFinite(patch.mapW)
+                ? Utils.clamp(patch.mapW, CONFIG.MIN_MAP_WIDTH, CONFIG.MAX_MAP_WIDTH)
+                : (Number.isFinite(prev.mapW) ? prev.mapW : CONFIG.DEFAULT_MAP_WIDTH),
+            mapRatio:
+              patch.mapRatio !== undefined && Number.isFinite(patch.mapRatio) && patch.mapRatio >= 0.1 && patch.mapRatio <= 10
+                ? patch.mapRatio
+                : (Number.isFinite(prev.mapRatio) && prev.mapRatio > 0 ? prev.mapRatio : 1),
+            mapCategory:
+              patch.mapCategory !== undefined
+                ? Utils.normalizeMapCategory(patch.mapCategory)
+                : Utils.normalizeMapCategory(prev.mapCategory),
+            isNew: patch.isNew !== undefined ? Boolean(patch.isNew) : Boolean(prev.isNew)
+          };
+          tracks[idx] = updated;
+          notify("trackMapUpdated", { id, prev, updated });
           return updated;
         }
 
@@ -2811,6 +3846,7 @@
           moveCategory,
           addTracksFromFileNames,
           updateTrack,
+          updateTrackMapLayout,
           deleteTrack,
           moveTrack
         };
@@ -2932,7 +3968,7 @@
                 else if (typeof MediaMetadata !== "undefined") {
                   const artwork = track.coverPath && !Utils.isVideoCoverPath(track.coverPath)
                     ? [{ src: new URL(Utils.encodeMediaSrc(track.coverPath), document.baseURI).href }] : [];
-                  mediaSession.metadata = new MediaMetadata({ title: track.title, album: "JUKEBOX", artwork });
+                  mediaSession.metadata = new MediaMetadata({ title: track.title, album: CONFIG.APP_NAME, artwork });
                 }
                 mediaMetadataKey = key;
               } catch (_) {}
@@ -3539,6 +4575,12 @@
         const editLyricsInput = document.getElementById("editLyricsInput");
         const editOtherTitleInput = document.getElementById("editOtherTitleInput");
         const editOtherInput = document.getElementById("editOtherInput");
+        const editObjectPathInput = document.getElementById("editObjectPathInput");
+        const editObjectFileInput = document.getElementById("editObjectFileInput");
+        const editObjectDropBox = document.getElementById("editObjectDropBox");
+        const editObjectPreview = document.getElementById("editObjectPreview");
+        const editMapCategorySelect = document.getElementById("editMapCategorySelect");
+        const editIsNewInput = document.getElementById("editIsNewInput");
 
         const lyricsModal = document.getElementById("lyricsModal");
         const lyricsModalTitle = document.getElementById("lyricsModalTitle");
@@ -3674,6 +4716,30 @@
           }
         }
 
+        function renderObjectPreview(rawPath, categoryId) {
+          editObjectPreview.innerHTML = "";
+          const cat = Utils.getMapCategory(categoryId || editMapCategorySelect.value);
+          const renderPinFallback = () => {
+            editObjectPreview.innerHTML = "";
+            const wrap = document.createElement("div");
+            wrap.className = "smj-default-pin";
+            wrap.appendChild(Utils.createDefaultPinSvg(cat.color));
+            editObjectPreview.appendChild(wrap);
+          };
+
+          const normalized = Utils.normalizeRelativePath(rawPath, CONFIG.OBJECT_FOLDER);
+          if (!normalized || !Utils.isSupportedObjectFile(normalized)) {
+            renderPinFallback();
+            return;
+          }
+
+          const img = document.createElement("img");
+          img.alt = "技術オブジェクトプレビュー";
+          img.src = Utils.encodeMediaSrc(normalized);
+          img.addEventListener("error", renderPinFallback);
+          editObjectPreview.appendChild(img);
+        }
+
         function openEditModal(trackId) {
           const track = TrackStore.getTrackById(trackId);
           if (!track) return;
@@ -3694,11 +4760,15 @@
           }
           editAudioPathInput.value = track.audioPath;
           editCoverPathInput.value = track.coverPath;
+          editObjectPathInput.value = track.objectPath || "";
+          editMapCategorySelect.value = Utils.normalizeMapCategory(track.mapCategory);
+          editIsNewInput.checked = track.isNew === true;
           editDescInput.value = track.description;
           editLyricsInput.value = track.lyrics;
           editOtherTitleInput.value = track.otherTitle || "その他";
           editOtherInput.value = track.other || "";
           renderCoverPreview(track.coverPath);
+          renderObjectPreview(track.objectPath || "", editMapCategorySelect.value);
 
           openModal(editModal);
         }
@@ -3779,6 +4849,20 @@
           }
         }
 
+        function handleEditObjectFile(file) {
+          if (!file) return;
+          if (!Utils.isSupportedObjectFile(file.name)) {
+            showEditError("技術オブジェクト画像は WebP / PNG / JPG / JPEG / SVG 形式のみ対応しています。");
+            return;
+          }
+          showEditError("");
+          const normalized = Utils.normalizeRelativePath(file.name, CONFIG.OBJECT_FOLDER);
+          if (normalized) {
+            editObjectPathInput.value = normalized;
+            renderObjectPreview(normalized, editMapCategorySelect.value);
+          }
+        }
+
         function bindDropBox(boxEl, onFile) {
           boxEl.addEventListener("dragover", (e) => {
             e.preventDefault();
@@ -3855,8 +4939,39 @@
             renderCoverPreview(editCoverPathInput.value);
           });
 
+          // Populate MAP category options
+          editMapCategorySelect.replaceChildren();
+          for (const cat of CONFIG.MAP_CATEGORIES) {
+            const opt = document.createElement("option");
+            opt.value = cat.id;
+            opt.textContent = cat.label;
+            editMapCategorySelect.appendChild(opt);
+          }
+
+          document.getElementById("editSelectObjectBtn").addEventListener("click", () => {
+            editObjectFileInput.value = "";
+            editObjectFileInput.click();
+          });
+          editObjectFileInput.addEventListener("change", () => {
+            if (editObjectFileInput.files && editObjectFileInput.files[0]) {
+              handleEditObjectFile(editObjectFileInput.files[0]);
+            }
+          });
+          document.getElementById("editRemoveObjectBtn").addEventListener("click", () => {
+            editObjectPathInput.value = "";
+            renderObjectPreview("", editMapCategorySelect.value);
+            showEditError("");
+          });
+          editObjectPathInput.addEventListener("input", () => {
+            renderObjectPreview(editObjectPathInput.value, editMapCategorySelect.value);
+          });
+          editMapCategorySelect.addEventListener("change", () => {
+            renderObjectPreview(editObjectPathInput.value, editMapCategorySelect.value);
+          });
+
           bindDropBox(editAudioDropBox, handleEditAudioFile);
           bindDropBox(editCoverDropBox, handleEditCoverFile);
+          bindDropBox(editObjectDropBox, handleEditObjectFile);
 
           // Save edit form
           editForm.addEventListener("submit", (e) => {
@@ -3896,12 +5011,27 @@
               normalizedCover = res;
             }
 
+            let normalizedObject = "";
+            const objectRaw = editObjectPathInput.value.trim();
+            if (objectRaw) {
+              const res = Utils.normalizeRelativePath(objectRaw, CONFIG.OBJECT_FOLDER);
+              if (!res || !Utils.isSupportedObjectFile(res)) {
+                showEditError("技術オブジェクト画像は object/ファイル名（WebP / PNG / JPG / SVG）の相対パスで指定してください。外部URLは使用できません。");
+                editObjectPathInput.focus();
+                return;
+              }
+              normalizedObject = res;
+            }
+
             const categoryIds = [...document.querySelectorAll("#editCategories input:checked")].map(el => el.value);
             TrackStore.updateTrack(editingTrackId, {
               categoryIds,
               title,
               audioPath: normalizedAudio,
               coverPath: normalizedCover,
+              objectPath: normalizedObject,
+              mapCategory: Utils.normalizeMapCategory(editMapCategorySelect.value),
+              isNew: editIsNewInput.checked,
               description: editDescInput.value,
               lyrics: editLyricsInput.value,
               otherTitle: editOtherTitleInput.value.trim() || "その他",
@@ -4113,9 +5243,10 @@
           viewTab = "lyrics"; viewTrackKey = ""; viewTextKey = ""; viewSeeking = false;
           ModalUI.openView(); syncView(); syncViewTime();
         }
-        async function selectTrackForView(id) {
+        async function selectTrackForView(id, categoryOverride) {
           const before = PlayerEngine.getState().currentTrackId;
-          const started = await PlayerEngine.toggleTrack(id, activeCategoryId);
+          const targetCategory = categoryOverride !== undefined ? categoryOverride : activeCategoryId;
+          const started = await PlayerEngine.toggleTrack(id, targetCategory);
           const state = PlayerEngine.getState();
           if (started && before !== id && viewEl("viewAuto").checked && state.currentTrackId === id && state.isPlaying) openView();
         }
@@ -4359,7 +5490,7 @@
           deleteBtn.addEventListener("click", () => {
             ModalUI.openConfirmModal({
               title: "楽曲の削除",
-              message: "この楽曲をJUKEBOXの一覧から削除しますか？（music / cover フォルダ内の実ファイルは削除されません）",
+              message: "この楽曲を一覧から削除しますか？（music / cover / object フォルダ内の実ファイルは削除されません）",
               highlight: track.title,
               okLabel: "削除する",
               isDanger: true,
@@ -4641,6 +5772,7 @@
           volMuteIcon.toggleAttribute("hidden", !isMuted);
           volumeBar.value = isMuted ? "0" : String(state.settings.volume);
           syncView();
+          ScienceMapUI.syncPlayback();
         }
 
         function syncTimeUI() {
@@ -4879,16 +6011,626 @@
           window.addEventListener("resize", updatePlayerHeightVar);
         }
 
+        /* =========================================================================
+         * 8.5 SCIENCE MAP UI (World Map, Tech Objects, Layout Edit, Unplaced Tray)
+         * ========================================================================= */
+        const ScienceMapUI = (() => {
+          const tabScienceMap = document.getElementById("tabScienceMap");
+          const tabJukebox = document.getElementById("tabJukebox");
+          const scienceMapView = document.getElementById("scienceMapView");
+          const jukeboxView = document.getElementById("jukeboxView");
+          const smjPlacedBadge = document.getElementById("smjPlacedBadge");
+          const smjJukeboxCountBadge = document.getElementById("smjJukeboxCountBadge");
+
+          const modeViewBtn = document.getElementById("smjModeViewBtn");
+          const modeEditBtn = document.getElementById("smjModeEditBtn");
+          const mapStatusEl = document.getElementById("smjMapStatus");
+          const mapStageEl = document.getElementById("smjMapStage");
+          const mapBgImg = document.getElementById("smjMapBg");
+          const mapBgFallback = document.getElementById("smjMapBgFallback");
+          const mapObjectsEl = document.getElementById("smjMapObjects");
+          const mapLegendEl = document.getElementById("smjMapLegend");
+
+          const editInspectorEl = document.getElementById("smjEditInspector");
+          const inspectorTitleEl = document.getElementById("smjInspectorTitle");
+          const inspectorCoordsEl = document.getElementById("smjInspectorCoords");
+          const inspectorControlsEl = document.getElementById("smjInspectorControls");
+          const inspectorCategoryEl = document.getElementById("smjInspectorCategory");
+          const inspectorNewEl = document.getElementById("smjInspectorNew");
+          const inspectorEditBtn = document.getElementById("smjInspectorEditBtn");
+          const inspectorUnplaceBtn = document.getElementById("smjInspectorUnplaceBtn");
+
+          const unplacedCountEl = document.getElementById("smjUnplacedCount");
+          const unplacedListEl = document.getElementById("smjUnplacedList");
+          const unplacedEmptyEl = document.getElementById("smjUnplacedEmpty");
+
+          let activeView = "map"; // 初期表示タブは SCIENCE MAP
+          let mapMode = "view";   // "view" | "edit"
+          let selectedTrackId = null;
+          let isDragging = false;
+          const detectedRatios = new Map();
+
+          function setActiveView(viewName) {
+            activeView = viewName === "jukebox" ? "jukebox" : "map";
+            const isMap = activeView === "map";
+            tabScienceMap.setAttribute("aria-selected", String(isMap));
+            tabJukebox.setAttribute("aria-selected", String(!isMap));
+            scienceMapView.hidden = !isMap;
+            jukeboxView.hidden = isMap;
+          }
+
+          function setMapMode(nextMode) {
+            mapMode = nextMode === "edit" ? "edit" : "view";
+            const isEdit = mapMode === "edit";
+            modeViewBtn.classList.toggle("is-active", !isEdit);
+            modeViewBtn.setAttribute("aria-pressed", String(!isEdit));
+            modeEditBtn.classList.toggle("is-active", isEdit);
+            modeEditBtn.setAttribute("aria-pressed", String(isEdit));
+            mapStageEl.classList.toggle("is-edit", isEdit);
+
+            if (isEdit) {
+              const placed = TrackStore.getTracks().filter((t) => t.mapPlaced);
+              if (!selectedTrackId || !placed.some((t) => t.id === selectedTrackId)) {
+                selectedTrackId = placed[0] ? placed[0].id : null;
+              }
+            }
+            render();
+          }
+
+          function getEffectiveRatio(track) {
+            if (detectedRatios.has(track.id)) {
+              return detectedRatios.get(track.id);
+            }
+            return Number.isFinite(track.mapRatio) && track.mapRatio > 0 ? track.mapRatio : 1;
+          }
+
+          function clampPosition(x, y, w, ratio) {
+            const rect = mapStageEl.getBoundingClientRect();
+            const stageW = rect.width || 1648;
+            const stageH = rect.height || 928;
+            const h = (w * stageW) / stageH / ratio;
+            return {
+              x: Utils.clamp(x, w / 2, 100 - w / 2),
+              y: Utils.clamp(y, Math.min(50, h / 2), Math.max(50, 100 - h / 2))
+            };
+          }
+
+          function applyObjectStyle(el, x, y, w, ratio, color) {
+            el.style.left = `${x}%`;
+            el.style.top = `${y}%`;
+            el.style.setProperty("--w", `${w}%`);
+            el.style.setProperty("--ratio", String(ratio));
+            el.style.setProperty("--c", color);
+          }
+
+          function buildObjectVisual(track, catColor) {
+            const createPinNode = () => {
+              const pinWrap = document.createElement("div");
+              pinWrap.className = "smj-default-pin";
+              pinWrap.appendChild(Utils.createDefaultPinSvg(catColor));
+              return pinWrap;
+            };
+
+            if (!track.objectPath) {
+              return createPinNode();
+            }
+
+            const img = document.createElement("img");
+            img.className = "smj-obj-img";
+            img.alt = "";
+            img.draggable = false;
+            img.src = Utils.encodeMediaSrc(track.objectPath);
+
+            img.addEventListener("load", () => {
+              if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                const ratio = img.naturalWidth / img.naturalHeight;
+                detectedRatios.set(track.id, ratio);
+                const parentObj = img.closest(".smj-map-obj");
+                if (parentObj) {
+                  parentObj.style.setProperty("--ratio", String(ratio));
+                }
+              }
+            });
+
+            img.addEventListener("error", () => {
+              const parent = img.parentNode;
+              if (!parent) return;
+              parent.replaceChild(createPinNode(), img);
+            });
+
+            return img;
+          }
+
+          function startObjectDrag(e, track, el, corner) {
+            e.preventDefault();
+            e.stopPropagation();
+            selectedTrackId = track.id;
+            isDragging = true;
+
+            // 選択枠の即時更新（再構築前にドラッグ対象を保持）
+            mapObjectsEl.querySelectorAll(".smj-map-obj").forEach((node) => {
+              node.classList.toggle("is-selected", node.dataset.trackId === track.id);
+            });
+
+            const rect = mapStageEl.getBoundingClientRect();
+            const startClientX = e.clientX;
+            const startClientY = e.clientY;
+            const origX = Number.isFinite(track.mapX) ? track.mapX : 50;
+            const origY = Number.isFinite(track.mapY) ? track.mapY : 50;
+            const origW = Number.isFinite(track.mapW) ? track.mapW : CONFIG.DEFAULT_MAP_WIDTH;
+            const ratio = getEffectiveRatio(track);
+            const cat = Utils.getMapCategory(track.mapCategory);
+
+            let draftX = origX;
+            let draftY = origY;
+            let draftW = origW;
+            let changed = false;
+
+            try {
+              el.setPointerCapture(e.pointerId);
+            } catch (_) {}
+
+            const onMove = (ev) => {
+              if (ev.pointerId !== e.pointerId) return;
+              const dx = ((ev.clientX - startClientX) / (rect.width || 1)) * 100;
+              const dy = ((ev.clientY - startClientY) / (rect.height || 1)) * 100;
+              if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) changed = true;
+
+              if (corner) {
+                const ax = corner.endsWith("r") ? 1 : -1;
+                const ay = corner.startsWith("b") ? 1 : -1;
+                const dw = dx * ax + dy * ay * ((rect.height || 1) / (rect.width || 1)) * ratio;
+                draftW = Utils.clamp(origW + dw, CONFIG.MIN_MAP_WIDTH, CONFIG.MAX_MAP_WIDTH);
+              } else {
+                draftX = origX + dx;
+                draftY = origY + dy;
+              }
+
+              const clamped = clampPosition(draftX, draftY, draftW, ratio);
+              draftX = clamped.x;
+              draftY = clamped.y;
+
+              applyObjectStyle(el, draftX, draftY, draftW, ratio, cat.color);
+              inspectorTitleEl.textContent = track.title;
+              inspectorCoordsEl.textContent = `地図幅の ${draftW.toFixed(1)}% ／ 位置 X:${draftX.toFixed(1)}%, Y:${draftY.toFixed(1)}%`;
+            };
+
+            const onEnd = (ev) => {
+              if (ev.pointerId !== e.pointerId) return;
+              el.removeEventListener("pointermove", onMove);
+              el.removeEventListener("pointerup", onEnd);
+              el.removeEventListener("pointercancel", onEnd);
+              isDragging = false;
+
+              if (changed || Math.abs((track.mapRatio || 1) - ratio) > 0.01) {
+                TrackStore.updateTrackMapLayout(track.id, {
+                  mapX: draftX,
+                  mapY: draftY,
+                  mapW: draftW,
+                  mapRatio: ratio
+                });
+              } else {
+                render();
+              }
+            };
+
+            el.addEventListener("pointermove", onMove);
+            el.addEventListener("pointerup", onEnd);
+            el.addEventListener("pointercancel", onEnd);
+          }
+
+          function placeTrackOnMap(trackId) {
+            const track = TrackStore.getTrackById(trackId);
+            if (!track) return;
+            const placedCount = TrackStore.getTracks().filter((t) => t.mapPlaced).length;
+            const col = placedCount % 5;
+            const row = Math.floor(placedCount / 5) % 4;
+            const defaultX = 22 + col * 14;
+            const defaultY = 30 + row * 16;
+
+            selectedTrackId = track.id;
+            mapMode = "edit";
+            modeViewBtn.classList.remove("is-active");
+            modeViewBtn.setAttribute("aria-pressed", "false");
+            modeEditBtn.classList.add("is-active");
+            modeEditBtn.setAttribute("aria-pressed", "true");
+            mapStageEl.classList.add("is-edit");
+
+            TrackStore.updateTrackMapLayout(track.id, {
+              mapPlaced: true,
+              mapX: defaultX,
+              mapY: defaultY,
+              mapW: track.mapW || CONFIG.DEFAULT_MAP_WIDTH
+            });
+            ToastUI.show(`「${track.title}」を地図に配置しました。ドラッグで位置・サイズを調整できます。`, "success", 3200);
+          }
+
+          function syncInspector() {
+            const isEdit = mapMode === "edit";
+            editInspectorEl.hidden = !isEdit;
+            if (!isEdit) return;
+
+            const selected = selectedTrackId ? TrackStore.getTrackById(selectedTrackId) : null;
+            if (!selected || !selected.mapPlaced) {
+              selectedTrackId = null;
+              inspectorTitleEl.textContent = "配置済みオブジェクトを選択してください";
+              inspectorCoordsEl.textContent = "地図上のオブジェクトをクリックして選択するか、下の「未配置オブジェクト置き場」から配置できます";
+              inspectorControlsEl.hidden = true;
+              return;
+            }
+
+            inspectorTitleEl.textContent = selected.title;
+            inspectorCoordsEl.textContent = `地図幅の ${(selected.mapW || CONFIG.DEFAULT_MAP_WIDTH).toFixed(1)}% ／ 位置 X:${(selected.mapX ?? 50).toFixed(1)}%, Y:${(selected.mapY ?? 50).toFixed(1)}%`;
+            inspectorCategoryEl.value = Utils.normalizeMapCategory(selected.mapCategory);
+            inspectorNewEl.checked = selected.isNew === true;
+            inspectorControlsEl.hidden = false;
+          }
+
+          function renderUnplacedTray(allTracks, unplacedTracks) {
+            unplacedCountEl.textContent = `${unplacedTracks.length}曲`;
+            unplacedListEl.replaceChildren();
+
+            if (allTracks.length === 0) {
+              unplacedEmptyEl.hidden = false;
+              unplacedEmptyEl.replaceChildren();
+              const msg = document.createElement("div");
+              msg.textContent = "まだ楽曲が登録されていません。「楽曲を追加」または「JSON読込」から楽曲を登録すると、ここに未配置オブジェクトとして表示されます。";
+              const actions = document.createElement("div");
+              actions.className = "smj-tray-empty-actions";
+
+              const addBtn = document.createElement("button");
+              addBtn.type = "button";
+              addBtn.className = "btn btn-primary";
+              addBtn.textContent = "楽曲を追加";
+              addBtn.addEventListener("click", () => {
+                audioFileInput.value = "";
+                audioFileInput.click();
+              });
+
+              const importBtn = document.createElement("button");
+              importBtn.type = "button";
+              importBtn.className = "btn btn-secondary";
+              importBtn.textContent = "JSON読込";
+              importBtn.addEventListener("click", () => {
+                jsonFileInput.value = "";
+                jsonFileInput.click();
+              });
+
+              const toJukeboxBtn = document.createElement("button");
+              toJukeboxBtn.type = "button";
+              toJukeboxBtn.className = "btn btn-secondary";
+              toJukeboxBtn.textContent = "JUKEBOXタブを開く";
+              toJukeboxBtn.addEventListener("click", () => setActiveView("jukebox"));
+
+              actions.append(addBtn, importBtn, toJukeboxBtn);
+              unplacedEmptyEl.append(msg, actions);
+              return;
+            }
+
+            if (unplacedTracks.length === 0) {
+              unplacedEmptyEl.hidden = false;
+              unplacedEmptyEl.textContent = "すべての楽曲が SCIENCE MAP に配置されています。配置編集モードから未配置に戻すこともできます。";
+              return;
+            }
+
+            unplacedEmptyEl.hidden = true;
+            const frag = document.createDocumentFragment();
+            for (const track of unplacedTracks) {
+              const cat = Utils.getMapCategory(track.mapCategory);
+              const card = document.createElement("div");
+              card.className = "smj-tray-card";
+              card.dataset.trackId = track.id;
+
+              const thumb = document.createElement("div");
+              thumb.className = "smj-tray-thumb";
+              if (track.objectPath) {
+                const img = document.createElement("img");
+                img.alt = "";
+                img.loading = "lazy";
+                img.src = Utils.encodeMediaSrc(track.objectPath);
+                img.addEventListener("error", () => {
+                  thumb.replaceChildren(Utils.createDefaultPinSvg(cat.color));
+                });
+                thumb.appendChild(img);
+              } else {
+                thumb.appendChild(Utils.createDefaultPinSvg(cat.color));
+              }
+
+              const meta = document.createElement("div");
+              meta.className = "smj-tray-meta";
+
+              const nameRow = document.createElement("div");
+              nameRow.className = "smj-tray-name-row";
+              const nameEl = document.createElement("span");
+              nameEl.className = "smj-tray-name";
+              nameEl.textContent = track.title;
+              nameEl.title = track.title;
+              nameRow.appendChild(nameEl);
+              if (track.isNew) {
+                const newPill = document.createElement("span");
+                newPill.className = "smj-tray-new";
+                newPill.textContent = "New!";
+                nameRow.appendChild(newPill);
+              }
+
+              const catRow = document.createElement("div");
+              catRow.className = "smj-tray-cat";
+              const dot = document.createElement("span");
+              dot.className = "smj-cat-dot";
+              dot.style.background = cat.color;
+              const catLabel = document.createElement("span");
+              catLabel.textContent = `${cat.label}${track.objectPath ? "" : "・ピン表示"}`;
+              catRow.append(dot, catLabel);
+
+              const actions = document.createElement("div");
+              actions.className = "smj-tray-actions";
+
+              const placeBtn = document.createElement("button");
+              placeBtn.type = "button";
+              placeBtn.className = "smj-mini-btn smj-mini-btn--place";
+              placeBtn.textContent = "地図に配置";
+              placeBtn.addEventListener("click", () => placeTrackOnMap(track.id));
+
+              const playBtn = document.createElement("button");
+              playBtn.type = "button";
+              playBtn.className = "smj-mini-btn";
+              playBtn.textContent = "再生";
+              playBtn.addEventListener("click", () => selectTrackForView(track.id, "default"));
+
+              const editBtn = document.createElement("button");
+              editBtn.type = "button";
+              editBtn.className = "smj-mini-btn";
+              editBtn.textContent = "編集";
+              editBtn.addEventListener("click", () => ModalUI.openEditModal(track.id));
+
+              actions.append(placeBtn, playBtn, editBtn);
+              meta.append(nameRow, catRow, actions);
+              card.append(thumb, meta);
+              frag.appendChild(card);
+            }
+            unplacedListEl.appendChild(frag);
+          }
+
+          function syncPlayback() {
+            const state = PlayerEngine.getState();
+            const tracks = TrackStore.getTracks();
+            const placedCount = tracks.filter((t) => t.mapPlaced).length;
+            const unplacedCount = tracks.length - placedCount;
+
+            mapObjectsEl.querySelectorAll(".smj-map-obj").forEach((el) => {
+              const id = el.dataset.trackId;
+              const isCurrent = id === state.currentTrackId;
+              const isPlayingNow = isCurrent && state.isPlaying;
+              el.classList.toggle("is-current", isCurrent);
+              el.classList.toggle("is-playing", isPlayingNow);
+            });
+
+            unplacedListEl.querySelectorAll(".smj-tray-card").forEach((card) => {
+              const isPlayingNow = card.dataset.trackId === state.currentTrackId && state.isPlaying;
+              card.classList.toggle("is-playing", isPlayingNow);
+            });
+
+            if (state.isPlaying && state.currentTrack) {
+              const prefix = state.hostRandom ? "♪ シンボルからランダム再生中：" : "♪ 再生中：";
+              mapStatusEl.replaceChildren();
+              const strong = document.createElement("strong");
+              strong.textContent = `${prefix}${state.currentTrack.title}`;
+              mapStatusEl.appendChild(strong);
+            } else if (mapMode === "edit") {
+              mapStatusEl.textContent = `配置編集モード｜配置済み ${placedCount} 曲・未配置 ${unplacedCount} 曲（ドラッグ移動・四隅リサイズ）`;
+            } else if (placedCount === 0) {
+              mapStatusEl.textContent = tracks.length > 0
+                ? "下の「未配置オブジェクト置き場」から楽曲を地図へ配置できます"
+                : "楽曲を追加して SCIENCE MAP に未来技術の世界を広げていきましょう";
+            } else {
+              mapStatusEl.textContent = `鑑賞モード｜配置済み ${placedCount} 曲（技術オブジェクトをクリックして再生）`;
+            }
+          }
+
+          function render() {
+            if (isDragging) return;
+            const allTracks = TrackStore.getTracks();
+            const placedTracks = allTracks.filter((t) => t.mapPlaced);
+            const unplacedTracks = allTracks.filter((t) => !t.mapPlaced);
+
+            smjPlacedBadge.textContent = `${placedTracks.length}/${allTracks.length}`;
+            smjJukeboxCountBadge.textContent = `${allTracks.length}曲`;
+
+            if (selectedTrackId && !placedTracks.some((t) => t.id === selectedTrackId)) {
+              selectedTrackId = null;
+            }
+
+            mapObjectsEl.replaceChildren();
+            const frag = document.createDocumentFragment();
+            const isEdit = mapMode === "edit";
+
+            for (const track of placedTracks) {
+              const cat = Utils.getMapCategory(track.mapCategory);
+              const ratio = getEffectiveRatio(track);
+              const el = document.createElement("div");
+              el.className = "smj-map-obj" + (isEdit && selectedTrackId === track.id ? " is-selected" : "");
+              el.dataset.trackId = track.id;
+              el.tabIndex = 0;
+              el.setAttribute("role", "button");
+              el.setAttribute("aria-label", isEdit ? `${track.title} を選択して配置編集` : `${track.title} を再生または一時停止`);
+              el.title = track.title;
+
+              applyObjectStyle(
+                el,
+                Number.isFinite(track.mapX) ? track.mapX : 50,
+                Number.isFinite(track.mapY) ? track.mapY : 50,
+                Number.isFinite(track.mapW) ? track.mapW : CONFIG.DEFAULT_MAP_WIDTH,
+                ratio,
+                cat.color
+              );
+
+              const halo = document.createElement("div");
+              halo.className = "smj-halo";
+              const visual = buildObjectVisual(track, cat.color);
+              const playTag = document.createElement("span");
+              playTag.className = "smj-playing-tag";
+              playTag.textContent = "♪";
+
+              const label = document.createElement("span");
+              label.className = "smj-obj-label";
+              label.textContent = track.title;
+
+              el.append(halo, visual, playTag, label);
+
+              if (track.isNew) {
+                const newBadge = document.createElement("span");
+                newBadge.className = "smj-new-badge";
+                newBadge.textContent = "New!";
+                el.appendChild(newBadge);
+              }
+
+              if (isEdit && selectedTrackId === track.id) {
+                for (const corner of ["tl", "tr", "bl", "br"]) {
+                  const handle = document.createElement("span");
+                  handle.className = `smj-handle ${corner}`;
+                  handle.dataset.corner = corner;
+                  el.appendChild(handle);
+                }
+              }
+
+              el.addEventListener("pointerdown", (e) => {
+                if (mapMode !== "edit" || e.button !== 0) return;
+                const corner = e.target && e.target.dataset ? e.target.dataset.corner : undefined;
+                startObjectDrag(e, track, el, corner);
+              });
+
+              el.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (mapMode === "edit") {
+                  if (selectedTrackId !== track.id) {
+                    selectedTrackId = track.id;
+                    render();
+                  }
+                } else {
+                  selectTrackForView(track.id, "default");
+                }
+              });
+
+              el.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  if (mapMode === "edit") {
+                    selectedTrackId = track.id;
+                    render();
+                  } else {
+                    selectTrackForView(track.id, "default");
+                  }
+                }
+              });
+
+              frag.appendChild(el);
+            }
+
+            mapObjectsEl.appendChild(frag);
+            syncInspector();
+            renderUnplacedTray(allTracks, unplacedTracks);
+            syncPlayback();
+          }
+
+          function init() {
+            // 凡例とインスペクター選択肢を初期化
+            mapLegendEl.replaceChildren();
+            inspectorCategoryEl.replaceChildren();
+            for (const cat of CONFIG.MAP_CATEGORIES) {
+              const item = document.createElement("span");
+              item.className = "smj-legend-item";
+              const dot = document.createElement("span");
+              dot.className = "smj-cat-dot";
+              dot.style.background = cat.color;
+              item.append(dot, document.createTextNode(cat.label));
+              mapLegendEl.appendChild(item);
+
+              const opt = document.createElement("option");
+              opt.value = cat.id;
+              opt.textContent = cat.label;
+              inspectorCategoryEl.appendChild(opt);
+            }
+
+            // 外部背景画像 map/world.webp の安全な読み込み監視
+            const showBgFallback = () => {
+              mapBgImg.classList.add("is-missing");
+              mapBgFallback.hidden = false;
+            };
+            const hideBgFallback = () => {
+              mapBgImg.classList.remove("is-missing");
+              mapBgFallback.hidden = true;
+            };
+            mapBgImg.addEventListener("load", () => {
+              if (mapBgImg.naturalWidth > 0) hideBgFallback();
+              else showBgFallback();
+            });
+            mapBgImg.addEventListener("error", showBgFallback);
+            if (mapBgImg.complete) {
+              if (mapBgImg.naturalWidth > 0) hideBgFallback();
+              else showBgFallback();
+            }
+
+            // タブ切替（SCIENCE MAP / JUKEBOX）
+            tabScienceMap.addEventListener("click", () => setActiveView("map"));
+            tabJukebox.addEventListener("click", () => setActiveView("jukebox"));
+
+            // 鑑賞モード / 配置編集切替
+            modeViewBtn.addEventListener("click", () => setMapMode("view"));
+            modeEditBtn.addEventListener("click", () => setMapMode("edit"));
+
+            // 背景クリックで編集時の選択解除
+            mapStageEl.addEventListener("click", (e) => {
+              if (mapMode === "edit" && e.target === mapObjectsEl && selectedTrackId) {
+                selectedTrackId = null;
+                render();
+              }
+            });
+
+            // インスペクターのクイック操作
+            inspectorCategoryEl.addEventListener("change", () => {
+              if (!selectedTrackId) return;
+              TrackStore.updateTrackMapLayout(selectedTrackId, { mapCategory: inspectorCategoryEl.value });
+            });
+            inspectorNewEl.addEventListener("change", () => {
+              if (!selectedTrackId) return;
+              TrackStore.updateTrackMapLayout(selectedTrackId, { isNew: inspectorNewEl.checked });
+            });
+            inspectorEditBtn.addEventListener("click", () => {
+              if (selectedTrackId) ModalUI.openEditModal(selectedTrackId);
+            });
+            inspectorUnplaceBtn.addEventListener("click", () => {
+              if (!selectedTrackId) return;
+              const track = TrackStore.getTrackById(selectedTrackId);
+              if (!track) return;
+              TrackStore.updateTrackMapLayout(track.id, { mapPlaced: false });
+              selectedTrackId = null;
+              ToastUI.show(`「${track.title}」を未配置オブジェクト置き場へ戻しました。`, "info", 2800);
+            });
+
+            setActiveView("map");
+          }
+
+          return {
+            init,
+            render,
+            syncPlayback
+          };
+        })();
+
         function init() {
           ModalUI.initEvents();
           bindView();
           bindEvents();
+          ScienceMapUI.init();
 
           TrackStore.subscribe((changeType) => {
             if (changeType === "settings") {
               syncPlaybackVisuals();
+            } else if (changeType === "trackMapUpdated") {
+              ScienceMapUI.render();
             } else {
               renderTrackList();
+              ScienceMapUI.render();
               syncTimeUI();
             }
           });
@@ -4906,11 +6648,13 @@
             TrackStore.hydrate(saved);
           } else {
             renderTrackList();
+            ScienceMapUI.render();
             syncTimeUI();
           }
 
           activeCategoryId = PlayerEngine.restoreResume();
           renderTrackList();
+          ScienceMapUI.render();
           syncTimeUI();
           updatePlayerHeightVar();
         }
@@ -4954,6 +6698,7 @@
       <div id="trajectory-copy" class="trajectory-history-content">
         <!-- LINK HPはHTMLを直接取得するため、軌跡は静的HTMLに記録する。新しい履歴を上に追加。 -->
         <div id="plip-history-modal">
+          <article><h3>Version 1.00　2026.12.17</h3><ul><li>NEON JUKEBOX v1.24 PLIP を母型として SCIENCE MAP JUKEBOX（SMJ）を新規作成。</li><li>世界背景画像（map/world.webp）上に各楽曲の技術オブジェクト（object/）またはデフォルトピンを配置し、クリックで再生できる SCIENCE MAP を初期表示として追加。</li><li>光輪によるMAP分類の色分け、手動NEW!表示、再生中オブジェクトの強調表示、配置編集（ドラッグ移動・四隅サイズ調整）、地図下の未配置オブジェクト置き場を実装。</li><li>既存JUKEBOXデータとの互換性を維持しつつ、smj.json と playlist.json の同時保存に対応。</li></ul></article>
           <article><h3>Version 1.24　2026.12.12</h3><ul><li>スマホ幅で上部の編集・補助ボタンを非表示にし、音楽鑑賞に集中できる表示へ調整。</li><li>PC・スマホ共通で下部カバーアートから鑑賞モードを開く方式に統一し、独立した鑑賞ボタンを廃止。</li></ul></article>
           <article><h3>Version 1.23　2026.12.11</h3><ul><li>PLIP共通外装とJUKEBOX操作UIを統合し、既存の音楽プレイヤー機能を継承。</li><li>作品内のシンボル再生を本体プレイヤーに統合し、全曲ランダム再生・再生表示・操作を連動。シンボルからの再生時は自動鑑賞を開かない。</li><li>JUKEBOX型PLIP標準母型として正式完成。</li></ul></article>
           </div>
