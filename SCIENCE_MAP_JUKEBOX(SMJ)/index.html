@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
+<html lang="ja" data-smj-mode="public"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SCIENCE MAP JUKEBOX</title>
@@ -1143,6 +1142,8 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
+    #editCategoryGroup[hidden] { display: none !important; }
+
     .file-field-box.is-dragover {
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -1177,6 +1178,23 @@
       border: 1px solid var(--border-subtle);
       position: relative;
     }
+
+    #editObjectPreview {
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      text-align: center;
+    }
+
+    #editObjectPreview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    #editObjectDropBox .cover-editor-grid > div { min-width: 0; }
 
     .form-error-msg {
       display: none;
@@ -1394,6 +1412,42 @@
     #viewCover .cover-media { width:100%; height:100%; object-fit:contain; }
     .view-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin:12px 0; }
     #viewText { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.7; background:#252d3b; padding:16px; border-radius:10px; max-height:55vh; overflow:auto; }
+    /* SMJ: 鑑賞表示専用。登録データ・カバー本体は変更しない。 */
+    #viewTextFrame { position:relative; isolation:isolate; overflow:hidden; border-radius:12px; background:#202837; }
+    #viewTextFrame[data-view-mode="lyrics"] {
+      background:radial-gradient(ellipse at 50% 35%,#29394f 0%,#101827 82%);
+    }
+    #viewTextFrame[data-view-mode="lyrics"]::before,
+    #viewTextFrame[data-view-mode="lyrics"]::after {
+      content:""; position:absolute; pointer-events:none;
+    }
+    #viewTextFrame[data-view-mode="lyrics"]::before {
+      inset:-24px; background-image:var(--smj-lyric-art,none); background-position:center;
+      background-size:cover; filter:blur(22px); opacity:.65; z-index:-2;
+    }
+    #viewTextFrame[data-view-mode="lyrics"]::after {
+      inset:0; background:linear-gradient(180deg,rgba(8,15,29,.76),rgba(10,18,32,.64) 48%,rgba(8,15,29,.83));
+      z-index:-1;
+    }
+    #viewTextFrame #viewText { background:transparent; border-radius:0; scrollbar-width:thin; scrollbar-color:#64748b55 transparent; }
+    #viewTextFrame #viewText::-webkit-scrollbar { width:7px; }
+    #viewTextFrame #viewText::-webkit-scrollbar-thumb { background:#64748b66; border-radius:9px; }
+    #viewText[data-view-mode="lyrics"] { text-align:center; padding:30px clamp(13px,3vw,28px); line-height:1.65; color:#f5f8ff; }
+    #viewText .smj-lyric-line { font-size:clamp(1rem,1.65vw,1.17rem); font-weight:500; margin:0 0 .32em; }
+    #viewText .smj-lyric-line.is-ja, #viewText .smj-lyric-ja { font-size:.91rem; font-weight:400; color:#c1d2e5; }
+    #viewText .smj-lyric-gap { height:1.15em; }
+    #viewText .smj-lyric-line strong { font-weight:700; }
+    #viewText[data-view-mode="description"] { text-align:left; color:#e1e9f3; line-height:1.9; padding:24px clamp(16px,3vw,26px); }
+    #viewText[data-view-mode="description"] strong { color:#a8d6f5; font-weight:700; }
+    #viewText[data-view-mode="vocabulary"] { text-align:left; line-height:1.8; color:#dce6f1; padding:20px clamp(15px,3vw,24px); }
+    #viewText[data-view-mode="vocabulary"] strong { color:#a8deff; font-weight:700; }
+    #viewText .smj-vocab-line { margin:0 0 .55em; }
+    #viewText .smj-vocab-line.is-bullet { border-left:2px solid #6589a7; padding:.35em 0 .35em .85em; margin-bottom:.8em; }
+    #viewText .smj-vocab-gap { height:.7em; }
+    @media(max-width:700px) {
+      #viewText[data-view-mode="lyrics"] { padding:22px 14px; }
+    }
+    #viewTabs button[hidden] { display: none !important; }
     #viewTabs button[aria-pressed=true] { background:var(--accent); color:#111; }
     #viewSeek { width:100%; } #viewTitle { text-align:center; overflow-wrap:anywhere; margin:12px 0; }
     #viewModal:fullscreen .view-panel { width:100%; max-height:100%; height:100%; }
@@ -1757,777 +1811,60 @@
       .plip-modal-box { padding: 18px 15px; max-height: 88vh; }
     }
     .plip-modal[hidden], .plip-header [hidden] { display: none !important; }
-
-    /* =========================================================
-       SCIENCE MAP JUKEBOX (SMJ) 固有スタイル
-       ========================================================= */
-    .smj-view-tabs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 16px;
-      padding: 6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-    }
-
-    .smj-view-tab {
-      flex: 1 1 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      background: transparent;
-      border: 1px solid transparent;
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .smj-view-tab:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-
-    .smj-view-tab[aria-selected="true"] {
-      background: linear-gradient(135deg, rgba(255, 107, 53, 0.24), rgba(56, 189, 248, 0.18));
-      border-color: rgba(255, 107, 53, 0.55);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-    }
-
-    .smj-tab-count {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .smj-view-tab[aria-selected="true"] .smj-tab-count {
-      background: rgba(255, 107, 53, 0.28);
-      color: #ffd4c4;
-    }
-
-    .smj-view-panel[hidden] {
-      display: none !important;
-    }
-
-    .smj-map-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .smj-mode-group {
-      display: inline-flex;
-      gap: 6px;
-      padding: 4px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-    }
-
-    .smj-mode-btn {
-      padding: 7px 13px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .smj-mode-btn:hover {
-      background: var(--bg-hover);
-      color: var(--text-primary);
-    }
-
-    .smj-mode-btn.is-active {
-      background: #17618a;
-      color: #fff;
-      box-shadow: inset 0 0 0 1px #7bd9ff;
-    }
-
-    .smj-map-status {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .smj-map-status strong {
-      color: #ffb196;
-    }
-
-    /* Map Stage */
-    .smj-map-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1648 / 928;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      isolation: isolate;
-      container-type: inline-size;
-      background:
-        radial-gradient(ellipse at 50% 18%, rgba(56, 189, 248, 0.2), transparent 58%),
-        radial-gradient(ellipse at 25% 76%, rgba(100, 237, 131, 0.12), transparent 52%),
-        radial-gradient(ellipse at 78% 78%, rgba(194, 139, 255, 0.14), transparent 50%),
-        linear-gradient(180deg, #060b18 0%, #0d1d36 45%, #102a43 72%, #0a1929 100%);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-md);
-      user-select: none;
-    }
-
-    .smj-map-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      display: block;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .smj-map-bg.is-missing {
-      display: none;
-    }
-
-    .smj-map-bg-fallback {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding: 16px;
-      background-image:
-        linear-gradient(rgba(123, 217, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(123, 217, 255, 0.06) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
-
-    .smj-map-bg-fallback[hidden] {
-      display: none !important;
-    }
-
-    .smj-map-bg-notice {
-      background: rgba(12, 17, 30, 0.84);
-      border: 1px solid rgba(123, 217, 255, 0.35);
-      border-radius: var(--radius-sm);
-      padding: 8px 14px;
-      font-size: clamp(11px, 1.3cqw, 13px);
-      color: #cfe3f8;
-      text-align: center;
-      max-width: 92%;
-    }
-
-    .smj-map-bg-notice code {
-      color: #7bd9ff;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    .smj-map-objects {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-    }
-
-    .smj-map-obj {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      width: var(--w, 8%);
-      aspect-ratio: var(--ratio, 1);
-      touch-action: none;
-      cursor: pointer;
-      user-select: none;
-      outline: none;
-      z-index: 2;
-      transition: filter 0.16s ease;
-    }
-
-    .smj-map-stage.is-edit .smj-map-obj {
-      cursor: move;
-    }
-
-    .smj-map-obj:hover,
-    .smj-map-obj:focus-visible {
-      z-index: 6;
-    }
-
-    .smj-map-obj:focus-visible {
-      outline: 2px solid #7bd9ff;
-      outline-offset: 3px;
-      border-radius: 8px;
-    }
-
-    .smj-map-obj.is-selected {
-      outline: 1.5px dashed #fff;
-      outline-offset: 2px;
-      z-index: 8;
-    }
-
-    .smj-map-obj.is-playing {
-      z-index: 7;
-    }
-
-    .smj-halo {
-      position: absolute;
-      left: 4%;
-      right: 4%;
-      bottom: 0;
-      height: 23%;
-      border: 2px solid var(--c, #cbd5e1);
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--c, #cbd5e1) 32%, transparent);
-      box-shadow: 0 0 10px var(--c, #cbd5e1);
-      pointer-events: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .smj-map-obj:hover .smj-halo {
-      box-shadow: 0 0 16px 2px var(--c, #cbd5e1);
-    }
-
-    .smj-map-obj.is-current .smj-halo {
-      border-width: 2.5px;
-      box-shadow: 0 0 16px 3px var(--c, #cbd5e1);
-    }
-
-    .smj-map-obj.is-playing .smj-halo {
-      animation: smjHaloPulse 1.6s ease-in-out infinite;
-    }
-
-    @keyframes smjHaloPulse {
-      0%, 100% {
-        box-shadow: 0 0 12px 2px var(--c, #cbd5e1);
-        opacity: 0.95;
-        transform: scale(1);
-      }
-      50% {
-        box-shadow: 0 0 26px 8px var(--c, #cbd5e1);
-        opacity: 0.55;
-        transform: scale(1.12);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .smj-map-obj.is-playing .smj-halo {
-        animation: none;
-        box-shadow: 0 0 22px 5px var(--c, #cbd5e1);
-      }
-    }
-
-    .smj-obj-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      position: relative;
-      pointer-events: none;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
-    }
-
-    .smj-map-obj.is-playing .smj-obj-img {
-      filter: drop-shadow(0 0 8px var(--c, #cbd5e1)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
-    }
-
-    .smj-default-pin {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .smj-default-pin svg {
-      width: 78%;
-      height: 78%;
-      display: block;
-      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.7));
-    }
-
-    .smj-new-badge {
-      position: absolute;
-      right: -4px;
-      top: -8px;
-      background: #e84b35;
-      color: #fff;
-      font-size: clamp(9px, 1.25cqw, 13px);
-      font-weight: 800;
-      padding: 2px 5px;
-      border-radius: 5px;
-      line-height: 1.1;
-      pointer-events: none;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-      z-index: 3;
-    }
-
-    .smj-playing-tag {
-      position: absolute;
-      left: -4px;
-      top: -8px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: var(--accent);
-      color: #fff;
-      font-size: clamp(9px, 1.2cqw, 12px);
-      font-weight: 800;
-      padding: 2px 5px;
-      border-radius: 5px;
-      line-height: 1.1;
-      pointer-events: none;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-      z-index: 3;
-    }
-
-    .smj-map-obj.is-playing .smj-playing-tag {
-      display: inline-flex;
-    }
-
-    .smj-obj-label {
-      position: absolute;
-      left: 50%;
-      top: calc(100% + 4px);
-      transform: translateX(-50%);
-      background: rgba(10, 14, 24, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f8fafc;
-      font-size: clamp(10px, 1.2cqw, 12px);
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      white-space: nowrap;
-      max-width: 180px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.14s ease;
-      z-index: 5;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
-    }
-
-    .smj-map-obj:hover .smj-obj-label,
-    .smj-map-obj:focus-visible .smj-obj-label,
-    .smj-map-obj.is-playing .smj-obj-label,
-    .smj-map-obj.is-selected .smj-obj-label {
-      opacity: 1;
-    }
-
-    .smj-handle {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      background: #fff;
-      border: 2px solid #255075;
-      border-radius: 3px;
-      z-index: 9;
-      touch-action: none;
-    }
-
-    .smj-handle.tl { left: -7px; top: -7px; cursor: nwse-resize; }
-    .smj-handle.tr { right: -7px; top: -7px; cursor: nesw-resize; }
-    .smj-handle.bl { left: -7px; bottom: -7px; cursor: nesw-resize; }
-    .smj-handle.br { right: -7px; bottom: -7px; cursor: nwse-resize; }
-
-    /* Map Legend */
-    .smj-map-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px 16px;
-      flex-wrap: wrap;
-      margin: 10px 0 14px;
-    }
-
-    .smj-legend {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    .smj-legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .smj-cat-dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .smj-map-hint {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    /* Selected Object Edit Inspector */
-    .smj-edit-inspector {
-      margin: 0 0 16px;
-      padding: 12px 14px;
-      background: var(--bg-surface);
-      border: 1px solid rgba(123, 217, 255, 0.35);
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .smj-edit-inspector[hidden] {
-      display: none !important;
-    }
-
-    .smj-inspector-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .smj-inspector-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #fff;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 340px;
-    }
-
-    .smj-inspector-coords {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .smj-inspector-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .smj-inspector-select {
-      background: var(--bg-base);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 6px 10px;
-      font-size: 0.82rem;
-      color: var(--text-primary);
-    }
-
-    .smj-checkbox-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.84rem;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    /* Unplaced Objects Tray (Below Map) */
-    .smj-tray-section {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-    }
-
-    .smj-tray-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .smj-tray-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .smj-tray-title {
-      margin: 0;
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .smj-tray-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .smj-tray-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 10px;
-    }
-
-    .smj-tray-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      min-width: 0;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .smj-tray-card:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-hover);
-    }
-
-    .smj-tray-card.is-playing {
-      border-color: rgba(255, 107, 53, 0.6);
-      background: rgba(255, 107, 53, 0.1);
-    }
-
-    .smj-tray-thumb {
-      position: relative;
-      width: 52px;
-      height: 52px;
-      border-radius: 9px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
-        linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
-        #111520;
-      background-size: 12px 12px;
-      background-position: 0 0, 6px 6px;
-      border: 1px solid var(--border-subtle);
-      overflow: hidden;
-    }
-
-    .smj-tray-thumb img {
-      width: 88%;
-      height: 88%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .smj-tray-thumb svg {
-      width: 28px;
-      height: 28px;
-    }
-
-    .smj-tray-meta {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .smj-tray-name-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .smj-tray-name {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .smj-tray-new {
-      font-size: 0.64rem;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: #e84b35;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .smj-tray-cat {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-    }
-
-    .smj-tray-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
-    .smj-mini-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: var(--bg-base);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      transition: background-color 0.14s ease, border-color 0.14s ease;
-    }
-
-    .smj-mini-btn:hover {
-      background: var(--bg-hover);
-      border-color: #7bd9ff;
-    }
-
-    .smj-mini-btn--place {
-      background: rgba(23, 97, 138, 0.45);
-      border-color: rgba(123, 217, 255, 0.55);
-      color: #e0f4ff;
-    }
-
-    .smj-mini-btn--place:hover {
-      background: #17618a;
-      color: #fff;
-    }
-
-    .smj-tray-empty {
-      padding: 16px 12px;
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .smj-tray-empty-actions {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    /* Edit Modal SMJ Section */
-    .smj-form-section {
-      margin: 18px 0;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background: rgba(23, 97, 138, 0.1);
-      border: 1px solid rgba(123, 217, 255, 0.25);
-    }
-
-    .smj-form-section-title {
-      margin: 0 0 12px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #7bd9ff;
-      letter-spacing: 0.03em;
-    }
-
-    .smj-object-preview-box {
-      width: 96px;
-      height: 96px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
-        linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
-        #111520;
-      background-size: 14px 14px;
-      background-position: 0 0, 7px 7px;
-      position: relative;
-    }
-
-    .smj-object-preview-box img {
-      width: 88%;
-      height: 88%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .smj-form-inline-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 12px;
-      align-items: end;
-    }
-
-    @media (max-width: 800px) {
-      .smj-handle {
-        width: 20px;
-        height: 20px;
-      }
-      .smj-handle.tl { left: -10px; top: -10px; }
-      .smj-handle.tr { right: -10px; top: -10px; }
-      .smj-handle.bl { left: -10px; bottom: -10px; }
-      .smj-handle.br { right: -10px; bottom: -10px; }
-    }
-
-    @media (max-width: 640px) {
-      .smj-view-tabs {
-        margin-bottom: 12px;
-        padding: 4px;
-      }
-      .smj-view-tab {
-        min-height: 40px;
-        font-size: 0.84rem;
-        padding: 6px 8px;
-      }
-      .smj-tray-grid {
-        grid-template-columns: 1fr;
-      }
-      .smj-form-inline-grid {
-        grid-template-columns: 1fr;
-      }
-    }
   </style>
-</head>
+<style>
+#smPanel [hidden],#smPanel[hidden],#smList[hidden]{display:none!important}
+.smLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#smTabs button,#smPanel button:not(.smNode),#smPick{background:#111d30;color:#d7e9fa;border:1px solid #34516c;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+#smPick{max-width:100%;min-width:0;flex:1 1 170px}
+#smTabs button{flex:1;letter-spacing:.08em;padding:12px 3px}
+#smTabs [aria-pressed=true],#smPanel #smMode[aria-pressed=true]{background:#87f2ed;color:#052334;border-color:#87f2ed}
+#smPanel button:disabled{opacity:.45;cursor:default}
+#smPanel{color:#d9eaff;font-size:14px}
+#smCount{margin-left:auto}
+#smHint,#smMissing,#smKey,#smCount{font-size:13px;color:#adc6dd;line-height:1.65;margin-block:8px}
+#smStage{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px #427091;background:radial-gradient(ellipse at 64% 108%,#178a96 0%,#154364 43%,#68c6da 44%,#14355a 45%,#070e24 75%)}
+#smStage:before{content:"";position:absolute;inset:0;background:radial-gradient(#fff7 .8px,transparent 1px) 0 0/51px 53px,radial-gradient(#aef8 .7px,transparent 1px) 12px 5px/31px 39px}
+#smWorld{display:block;width:100%;position:relative;pointer-events:none}
+#smStage.fallback{aspect-ratio:1648/928}
+.fallback #smWorld{display:none}
+#smLayer{position:absolute;inset:0}
+.smNode{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;background:none;border:0;padding:0;cursor:pointer;color:var(--ring);display:grid;place-items:center;user-select:none}
+.smNode>*{pointer-events:none}
+.smNode img,.smNode svg{position:absolute;width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 2px 3px #0009)}
+.smNode:before{content:"";position:absolute;inset:66% 6% 5%;border-radius:50%;border:2px solid currentColor;box-shadow:0 0 9px currentColor,inset 0 0 7px currentColor}
+.smNode.multi-ring:before{display:none}
+.smNode svg.smRing{position:absolute;left:6%;top:66%;width:88%;height:29%;overflow:visible;filter:none;pointer-events:none}
+#smShelf .smNode svg.smRing{position:absolute;left:9px;top:auto;bottom:6px;width:35px;height:9px;filter:none}
+.smNode.live .smRing{animation:smSegmentPulse 1.4s infinite alternate}
+@keyframes smSegmentPulse{to{filter:brightness(1.7) drop-shadow(0 0 5px #ffffffb0);transform:scale(1.12)}}
+.smNode b{position:absolute;top:0;right:0;font:bold 10px Arial;color:#341b00;background:#ffdc58;padding:2px;border-radius:4px}
+.smNode:hover,.smNode.chosen,.smNode:focus-visible{outline:2px dashed white;outline-offset:-2px;border-radius:18%;z-index:4}
+.smNode.live:before{animation:smPulse 1.4s infinite alternate;border-color:white}
+.smNode.live:after{content:"♫";position:absolute;bottom:0;left:0;color:#001322;background:white;border-radius:50%;font:bold 14px Arial;padding:1px 4px}
+@keyframes smPulse{to{box-shadow:0 0 20px 6px currentColor,inset 0 0 14px currentColor;transform:scale(1.12)}}
+#smKey{gap:14px;margin:15px 0 22px}
+#smShelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,151px),1fr));gap:8px;margin:12px 0 32px}
+#smShelf .smNode{position:relative;transform:none;aspect-ratio:auto;width:100%;display:flex;gap:10px;text-align:left;background:#122036;border-radius:10px;padding:8px}
+#smShelf .smNode:before{inset:auto auto 6px 9px;width:35px;height:9px}
+#smShelf img,#smShelf svg{position:relative;width:40px;height:40px;flex:none}
+.smNode span{color:white;overflow-wrap:anywhere}
+#smPanel.editing .smNode{touch-action:none;cursor:grab}
+#smLayer .smResizeHandle{display:none;position:absolute;box-sizing:border-box;width:min(14px,32%);height:min(14px,32%);background:#e9fbff;border:2px solid #214763;border-radius:3px;z-index:5;touch-action:none}
+#smPanel.editing #smLayer .smNode.chosen .smResizeHandle{display:block;pointer-events:auto}
+#smLayer .smResizeHandle.tl{top:0;left:0;cursor:nwse-resize}
+#smLayer .smResizeHandle.tr{top:0;right:0;cursor:nesw-resize}
+#smLayer .smResizeHandle.bl{bottom:0;left:0;cursor:nesw-resize}
+#smLayer .smResizeHandle.br{bottom:0;right:0;cursor:nwse-resize}
+@media(max-width:640px){#smLayer .smResizeHandle{width:min(12px,32%);height:min(12px,32%)}}
+#smPanel.editing #smLayer{cursor:crosshair}
+@media(max-width:640px){#smPanel button:not(.smNode){padding:8px}#smTabs button{font-size:12px}#smShelf{grid-template-columns:1fr 1fr}}
+</style></head>
 <body>
   <script>
     window.PLIP_CONFIG = {
       workTitle: "SCIENCE MAP JUKEBOX",
-      subtitle: "先端科学技術と英語を音楽で巡る科学技術マップ",
+      subtitle: "音楽で巡る未来の科学技術と英語",
       symbolButtonFile: "./SMJ_button_link.html",
       plipLinksUrl: "https://hiro-seki-tech.github.io/Produce-your-Life-with-IP/links",
 
@@ -2539,11 +1876,11 @@
 
       footerCredit: "© 2026 PLIP & Hiro-Seki-Tech",
       footerNotice: "無断転載及びハルシネーションはお断り申し上げます。",
-      version: "1.00",
-      updated: "2026.12.17",
+      version: "SMJ 1.8",
+      updated: "2026.12.19",
 
       usageTitle: "使い方",
-      usageText: "【SCIENCE MAP】\n世界背景画像（map/world.webp）上に各楽曲の技術オブジェクト（object/）やピンを配置し、クリックして音楽を再生できます。光輪の色で科学分野を識別でき、再生中のオブジェクトは光輪が強調されます。\n「配置編集」に切り替えると、オブジェクト本体のドラッグで位置移動、四隅のハンドルでサイズ調整が行えます。未配置の楽曲は地図下の「未配置オブジェクト置き場」からワンクリックで配置できます。\n\n【JUKEBOX・データ管理】\nmusic/ に音源、cover/ にジャケット、object/ に技術オブジェクト画像、map/ に world.webp を配置してください。JSON保存で smj.json と playlist.json を同時に保存できます（playlist.json は music/ に配置）。従来の JUKEBOX.json もそのまま読み込めます。\nカテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと鑑賞モードが開き、歌詞や説明を表示できます。スマホ幅では上部の補助ボタンを非表示にします。月のボタンでスリープタイマーを設定できます。",
+      usageText: "SCIENCE MAPでは光輪を押して再生します。背景は map/world.webp、技術画像は object/ に置いてください。配置編集で曲を選び、地図を押すかドラッグして配置します。地図上で選んだオブジェクトの四隅をドラッグすると、拡大・縮小できます。曲の編集で技術画像（選択・ドラッグ＆ドロップ）・共通カテゴリー（複数選択）・NEW! を変更できます。光輪は所属カテゴリーの色に分割され、JUKEBOXの一覧にも反映します。標準5分類に加え、カテゴリー管理で自由カテゴリー（共通の中立色）を追加できます。配置はブラウザに自動保存されます。バックアップには smj.json を保存してください。\n楽曲を追加し、一覧から再生します。music/ に音源、cover/ にカバーを配置してください。JSON保存で楽曲情報とplaylist.jsonを保存できます。公開版出力で index.html・smj.json・playlist.json を保存します。公開版は smj.json を自動読込します。playlist.jsonはmusic/に配置してください。\nカテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと鑑賞モードが開き、歌詞・技術解説・用語説明・追加項目を表示できます。編集欄の **太字** は鑑賞時に太字として表示します。スマホ幅では上部の補助ボタンを非表示にします。月のボタンでスリープタイマーを設定できます。",
 
       trajectoryTitle: "SCIENCE MAP JUKEBOXの軌跡"
       // 軌跡は下部 #plip-history-modal 内の article だけを編集する（表示とLINK HP取得で共用）。
@@ -2557,12 +1894,7 @@
         既存のリンク参照式ボタンHTMLを、そのまま iframe で参照する。
         iframe 内部のCSS/JSは変更しない。
         -->
-        <iframe
-          id="plip-symbol-frame"
-          class="plip-symbol-frame"
-          title="PLIPシンボルボタン"
-          sandbox="allow-scripts allow-same-origin"
-        ></iframe>
+        <iframe id="plip-symbol-frame" class="plip-symbol-frame" title="PLIPシンボルボタン" sandbox="allow-scripts allow-same-origin"></iframe>
 
         <!--
         LINK HPでは出さず、PLIP作品本体だけで表示する吹き出し。
@@ -2571,9 +1903,7 @@
         <div class="plip-template-bubble" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 35">
             <g class="plip-template-bubble-float" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
-              <path d="M 6 8 H 42 L 48 3 L 54 8 H 90 A 4 4 0 0 1 94 12 V 29 A 4 4 0 0 1 90 33 H 6 A 4 4 0 0 1 2 29 V 12 A 4 4 0 0 1 6 8 Z"
-                    fill="#151d30" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.85"
-                    filter="drop-shadow(0 3px 6px rgba(0,0,0,0.4))"></path>
+              <path d="M 6 8 H 42 L 48 3 L 54 8 H 90 A 4 4 0 0 1 94 12 V 29 A 4 4 0 0 1 90 33 H 6 A 4 4 0 0 1 2 29 V 12 A 4 4 0 0 1 6 8 Z" fill="#151d30" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.85" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.4))"></path>
               <g transform="translate(6, 11) scale(0.85)">
                 <g stroke="#fbbf24" stroke-linecap="round" stroke-width="1.2" opacity="0.55">
                   <line x1="8" y1="1" x2="8" y2="3"></line>
@@ -2584,24 +1914,15 @@
                   <line x1="15" y1="8" x2="13" y2="8"></line>
                   <line x1="13" y1="3" x2="11.5" y2="4.5"></line>
                 </g>
-                <path class="plip-template-bulb"
-                      d="M8,2 C4.7,2 2,4.7 2,8 C2,10.1 3.1,11.2 4,12.1 C4.6,12.7 4.7,13.2 4.7,13.8 L11.3,13.8 C11.3,13.2 11.4,12.7 12,12.1 C12.9,11.2 14,10.1 14,8 C14,4.7 11.3,2 8,2 Z"
-                      fill="#94a3b8"></path>
-                <path d="M5.5,9.5 L7,6.5 L9,6.5 L10.5,9.5"
-                      fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
-                      opacity="0.95" style="filter:drop-shadow(0 0 1px #fff)"></path>
-                <path d="M4.7,13.8 H11.3 V15.5 C11.3,16 10.9,16.5 10.3,16.5 H5.7 C5.1,16.5 4.7,16 4.7,15.5 Z"
-                      fill="#94a3b8" stroke="#334155" stroke-width="0.5"></path>
-                <path d="M5.5,16.5 H10.5 V17.5 C10.5,18 10,18.5 9.5,18.5 H6.5 C6,18.5 5.5,18 5.5,17.5 Z"
-                      fill="#475569"></path>
+                <path class="plip-template-bulb" d="M8,2 C4.7,2 2,4.7 2,8 C2,10.1 3.1,11.2 4,12.1 C4.6,12.7 4.7,13.2 4.7,13.8 L11.3,13.8 C11.3,13.2 11.4,12.7 12,12.1 C12.9,11.2 14,10.1 14,8 C14,4.7 11.3,2 8,2 Z" fill="#94a3b8"></path>
+                <path d="M5.5,9.5 L7,6.5 L9,6.5 L10.5,9.5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" style="filter:drop-shadow(0 0 1px #fff)"></path>
+                <path d="M4.7,13.8 H11.3 V15.5 C11.3,16 10.9,16.5 10.3,16.5 H5.7 C5.1,16.5 4.7,16 4.7,15.5 Z" fill="#94a3b8" stroke="#334155" stroke-width="0.5"></path>
+                <path d="M5.5,16.5 H10.5 V17.5 C10.5,18 10,18.5 9.5,18.5 H6.5 C6,18.5 5.5,18 5.5,17.5 Z" fill="#475569"></path>
                 <line x1="5" y1="14.8" x2="11" y2="14.8" stroke="#334155" stroke-width="0.8"></line>
                 <line x1="5.3" y1="15.8" x2="10.7" y2="15.8" stroke="#334155" stroke-width="0.8"></line>
                 <polygon class="plip-template-bolt" points="16,0.5 8,8.5 12,8.5 10,15.5 18,6.5 14,6.5" fill="#fde047"></polygon>
               </g>
-              <text x="58" y="24" fill="#fbbf24"
-                    font-family="Arial,'Yu Gothic UI',Meiryo,sans-serif"
-                    font-size="11" font-weight="900" letter-spacing="0.03em"
-                    text-anchor="middle">PLIP !!</text>
+              <text x="58" y="24" fill="#fbbf24" font-family="Arial,'Yu Gothic UI',Meiryo,sans-serif" font-size="11" font-weight="900" letter-spacing="0.03em" text-anchor="middle">PLIP !!</text>
             </g>
           </svg>
         </div>
@@ -2613,31 +1934,7 @@
           <span id="trackCountBadge" class="track-count-badge">0曲</span>
         </div>
         <p id="plip-subtitle" class="plip-subtitle">PLIP作品 共通母型</p>
-      <div class="header-actions">
-          <button id="addTrackBtn" type="button" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            楽曲を追加
-          </button>
-          <button id="exportJsonBtn" type="button" class="btn btn-secondary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            JSON保存
-          </button>
-          <button id="importJsonBtn" type="button" class="btn btn-secondary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
-            JSON読込
-          </button>
-        </div>
+      
       </div>
     </div>
 
@@ -2652,140 +1949,42 @@
     </div>
   </header>
   <!-- Hidden File Inputs -->
-  <input id="audioFileInput" type="file" accept=".mp3,.mp4,audio/mpeg,audio/mp4,video/mp4" multiple hidden>
-  <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
+  
+  
 
 
   <!-- Main Content -->
   <main class="app-main">
-    <!-- Primary View Switcher (SCIENCE MAP initial active / JUKEBOX) -->
-    <div class="smj-view-tabs" role="tablist" aria-label="表示切り替え">
-      <button id="tabScienceMap" type="button" class="smj-view-tab" role="tab" aria-selected="true" aria-controls="scienceMapView" data-view-target="map">
-        <span>SCIENCE MAP</span>
-        <span id="smjPlacedBadge" class="smj-tab-count">0/0</span>
-      </button>
-      <button id="tabJukebox" type="button" class="smj-view-tab" role="tab" aria-selected="false" aria-controls="jukeboxView" data-view-target="jukebox">
-        <span>JUKEBOX</span>
-        <span id="smjJukeboxCountBadge" class="smj-tab-count">0曲</span>
-      </button>
+    <p id="publicLoadStatus" class="form-hint" role="status" hidden=""></p>
+    <nav id="smTabs" class="smLine" aria-label="表示切替">
+        <button id="smMap" aria-pressed="true">SCIENCE MAP</button><button id="smBox" aria-pressed="false">JUKEBOX</button>
+      </nav>
+      <section id="smPanel">
+        <div class="smLine"><span id="smCount"></span></div>
+        
+        <p id="smHint" aria-live="polite"></p>
+        <div id="smStage"><img id="smWorld" alt=""><div id="smLayer"></div></div>
+        <p id="smMissing" hidden="">背景は仮表示です。HTMLと同じ階層に map/world.webp を配置して再読み込みしてください。</p>
+        <div id="smKey" class="smLine"></div>
+        <h3 id="smShelfTitle">地図に未配置の楽曲</h3><div id="smShelf"></div>
+      </section>
+      <div id="smList" hidden="">
+    <!-- Compact Drop Zone (shown when tracks exist) -->
+    
+
+    <!-- Empty State Drop Zone (shown when no tracks) -->
+    
+
+    
+    <div role="search" style="display:flex;gap:8px;align-items:center;margin:8px 0;">
+      <input id="trackSearch" type="search" class="form-input" style="flex:1;min-width:0;" placeholder="曲名・歌詞・技術解説・用語などを検索" aria-label="楽曲検索">
+      <button id="clearTrackSearch" type="button" class="btn btn-secondary" aria-label="検索を解除" disabled="">×</button>
     </div>
-
-    <!-- SCIENCE MAP View (Initial Default) -->
-    <section id="scienceMapView" class="smj-view-panel" role="tabpanel" aria-labelledby="tabScienceMap">
-      <div class="smj-map-toolbar">
-        <div class="smj-mode-group" role="group" aria-label="SCIENCE MAP 操作モード">
-          <button id="smjModeViewBtn" type="button" class="smj-mode-btn is-active" aria-pressed="true">鑑賞モード</button>
-          <button id="smjModeEditBtn" type="button" class="smj-mode-btn" aria-pressed="false">配置編集</button>
-        </div>
-        <div id="smjMapStatus" class="smj-map-status">技術オブジェクトをクリックすると楽曲を再生します</div>
-      </div>
-
-      <div id="smjMapStage" class="smj-map-stage" aria-label="SCIENCE MAP 世界地図">
-        <img id="smjMapBg" class="smj-map-bg" src="map/world.webp" alt="SCIENCE MAP 世界背景" draggable="false">
-        <div id="smjMapBgFallback" class="smj-map-bg-fallback" hidden>
-          <div class="smj-map-bg-notice">
-            世界背景画像 <code>map/world.webp</code> が見つかりません。HTMLと同じ階層に <code>map/world.webp</code> を配置すると地図背景が表示されます（未配置のままでもオブジェクト配置・再生は利用できます）。
-          </div>
-        </div>
-        <div id="smjMapObjects" class="smj-map-objects"></div>
-      </div>
-
-      <div class="smj-map-meta-row">
-        <div id="smjMapLegend" class="smj-legend" aria-label="MAP分類の光輪カラー凡例"></div>
-        <span class="smj-map-hint">配置編集：ドラッグで移動・四隅で拡大縮小 ／ 鑑賞モード：クリックで再生</span>
-      </div>
-
-      <!-- Selected Object Quick Inspector (Edit Mode Only) -->
-      <div id="smjEditInspector" class="smj-edit-inspector" hidden>
-        <div class="smj-inspector-info">
-          <div id="smjInspectorTitle" class="smj-inspector-title">オブジェクトを選択してください</div>
-          <div id="smjInspectorCoords" class="smj-inspector-coords">地図上のオブジェクトをクリックするか、下の置き場から配置できます</div>
-        </div>
-        <div id="smjInspectorControls" class="smj-inspector-controls" hidden>
-          <select id="smjInspectorCategory" class="smj-inspector-select" aria-label="MAP分類（光輪の色）"></select>
-          <label class="smj-checkbox-label">
-            <input id="smjInspectorNew" type="checkbox">
-            <span>New!</span>
-          </label>
-          <button id="smjInspectorEditBtn" type="button" class="btn btn-secondary">楽曲を編集</button>
-          <button id="smjInspectorUnplaceBtn" type="button" class="btn btn-danger">未配置に戻す</button>
-        </div>
-      </div>
-
-      <!-- Unplaced Objects Tray (Always Below Map) -->
-      <section id="smjUnplacedTray" class="smj-tray-section" aria-label="未配置オブジェクト置き場">
-        <div class="smj-tray-header">
-          <div class="smj-tray-title-wrap">
-            <h2 class="smj-tray-title">未配置オブジェクト置き場</h2>
-            <span id="smjUnplacedCount" class="track-count-badge">0曲</span>
-          </div>
-          <span class="smj-tray-sub">地図に未配置の楽曲が並びます（「地図に配置」で配置編集モードへ反映）</span>
-        </div>
-        <div id="smjUnplacedList" class="smj-tray-grid"></div>
-        <div id="smjUnplacedEmpty" class="smj-tray-empty" hidden></div>
-      </section>
-    </section>
-
-    <!-- JUKEBOX View (Preserved Existing UI) -->
-    <section id="jukeboxView" class="smj-view-panel" role="tabpanel" aria-labelledby="tabJukebox" hidden>
-      <!-- Compact Drop Zone (shown when tracks exist) -->
-      <section id="compactDropZone" class="drop-zone drop-zone--compact" hidden aria-label="楽曲追加ドロップエリア">
-        <div class="drop-zone-compact-info">
-          <div class="drop-zone-icon-sm" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18V5l12-2v13"></path>
-              <circle cx="6" cy="18" r="3"></circle>
-              <circle cx="18" cy="16" r="3"></circle>
-            </svg>
-          </div>
-          <div class="drop-zone-compact-text">
-            <strong>MP3 / MP4 をドラッグ＆ドロップして追加</strong>（<code>music/ファイル名</code> として登録されます）
-          </div>
-        </div>
-        <button id="compactSelectAudioBtn" type="button" class="btn btn-secondary">ファイルを選択</button>
-      </section>
-
-      <!-- Empty State Drop Zone (shown when no tracks) -->
-      <section id="emptyStateZone" class="drop-zone drop-zone--empty" aria-label="初期楽曲登録エリア">
-        <div class="empty-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-          </svg>
-        </div>
-        <h2 class="empty-title">まだ楽曲が登録されていません</h2>
-        <p class="empty-desc">
-          <code>music</code> フォルダに配置した MP3 / MP4 ファイルをドラッグ＆ドロップ、またはボタンから選択して登録してください。
-          保存済みの <code>smj.json</code> や <code>JUKEBOX.json</code> を読み込むこともできます。
-        </p>
-        <div class="empty-actions">
-          <button id="emptySelectAudioBtn" type="button" class="btn btn-primary">楽曲ファイルを選択</button>
-          <button id="emptyImportJsonBtn" type="button" class="btn btn-secondary">JSONファイルを読み込む</button>
-        </div>
-        <div class="folder-hint">
-          基本フォルダ構成：HTMLと同じ階層に <code>music/</code>（MP3・MP4）、<code>cover/</code>（ジャケット）、<code>object/</code>（技術オブジェクト WebP等）、<code>map/world.webp</code>（世界地図背景）を配置してご利用ください。
-        </div>
-      </section>
-
-      <details style="margin: 12px 0;">
-        <summary style="cursor:pointer; padding:10px 0;">カテゴリー管理</summary>
-        <form id="categoryForm" style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
-          <input id="categoryName" class="form-input" style="flex:1; min-width:140px;" maxlength="80" placeholder="新しいカテゴリー名" aria-label="新しいカテゴリー名" required>
-          <button class="btn btn-primary" type="submit">追加</button>
-        </form>
-        <div id="categoryList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
-      </details>
-      <div role="search" style="display:flex;gap:8px;align-items:center;margin:8px 0;">
-        <input id="trackSearch" type="search" class="form-input" style="flex:1;min-width:0;" placeholder="曲名・歌詞・説明文などを検索" aria-label="楽曲検索">
-        <button id="clearTrackSearch" type="button" class="btn btn-secondary" aria-label="検索を解除" disabled>×</button>
-      </div>
-      <div id="categoryTabs" role="group" aria-label="カテゴリー切り替え" style="display:flex; gap:8px; overflow-x:auto; padding:4px 0 12px;"></div>
-      <p id="categoryEmpty" hidden style="padding:16px 0; color:var(--text-muted);">このカテゴリーには楽曲がありません。</p>
-      <!-- Track List -->
-      <ul id="trackList" class="track-list" aria-label="楽曲一覧"></ul>
-    </section>
-  </main>
+    <div id="categoryTabs" role="group" aria-label="カテゴリー切り替え" style="display:flex; gap:8px; overflow-x:auto; padding:4px 0 12px;"></div>
+    <p id="categoryEmpty" hidden="" style="padding:16px 0; color:var(--text-muted);">このカテゴリーには楽曲がありません。</p>
+    <!-- Track List -->
+    <ul id="trackList" class="track-list" aria-label="楽曲一覧"></ul>
+  </div></main>
   <footer class="plip-common-footer">
     <div id="footer-credit" class="plip-footer-line"></div>
     <div id="footer-now-playing" class="plip-footer-line plip-now-playing">Now Playing：—</div>
@@ -2804,12 +2003,12 @@
     <div class="player-inner">
       <!-- Now Playing Info -->
       <div class="player-now">
-        <button id="playerCover" type="button" class="player-cover" title="鑑賞モードを開く" aria-label="鑑賞モードを開く" disabled></button>
+        <button id="playerCover" type="button" class="player-cover" title="鑑賞モードを開く" aria-label="鑑賞モードを開く" disabled=""></button>
         <div class="player-track-meta">
           <div id="playerTitle" class="player-track-title">楽曲が選択されていません</div>
           <div id="playerSub" class="player-track-sub">一覧から楽曲を選んで再生</div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input id="viewAuto" type="checkbox" checked> 自動鑑賞</label>
+            <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input id="viewAuto" type="checkbox" checked=""> 自動鑑賞</label>
             <button id="sleepOpen" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button>
           </div>
           <div class="mode-status-strip">
@@ -2835,22 +2034,22 @@
 
           <button id="prevBtn" type="button" class="ctrl-btn" title="前の曲" aria-label="前の曲">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
             </svg>
           </button>
 
           <button id="playPauseBtn" type="button" class="ctrl-btn ctrl-btn--play" title="再生 / 一時停止" aria-label="再生">
             <svg id="playerPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z"/>
+              <path d="M8 5v14l11-7z"></path>
             </svg>
-            <svg id="playerPauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
-              <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+            <svg id="playerPauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden="">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
             </svg>
           </button>
 
           <button id="nextBtn" type="button" class="ctrl-btn" title="次の曲" aria-label="次の曲">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
             </svg>
           </button>
 
@@ -2867,7 +2066,7 @@
 
         <div class="player-seek-row">
           <span id="currentTimeLabel" class="time-label">0:00</span>
-          <input id="seekBar" class="range-slider" type="range" min="0" max="0" step="0.1" value="0" aria-label="再生位置" disabled>
+          <input id="seekBar" class="range-slider" type="range" min="0" max="0" step="0.1" value="0" aria-label="再生位置" disabled="">
           <span id="durationLabel" class="time-label">0:00</span>
         </div>
       </div>
@@ -2880,7 +2079,7 @@
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <svg id="volMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <svg id="volMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden="">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="23" y1="9" x2="17" y2="15"></line>
             <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -2894,134 +2093,10 @@
   </section>
 
   <!-- Global Drag Overlay -->
-  <div id="globalDragOverlay" class="global-drag-overlay" aria-hidden="true">
-    <div class="global-drag-box">
-      <h2>ここにドロップして楽曲を追加</h2>
-      <p>MP3 / MP4 ファイルを <code>music/ファイル名</code> として登録します</p>
-    </div>
-  </div>
+  
 
   <!-- Edit Track Modal -->
-  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h2 id="editModalTitle" class="modal-title">楽曲情報の編集</h2>
-        <button type="button" class="modal-close" data-close-modal="editModal" aria-label="閉じる">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <form id="editTrackForm" class="modal-body" novalidate>
-        <div id="editFormError" class="form-error-msg" role="alert"></div>
-
-        <div class="form-group">
-          <label for="editTitleInput" class="form-label">曲名</label>
-          <input id="editTitleInput" class="form-input" type="text" maxlength="200" placeholder="曲名を入力" required>
-        </div>
-
-        <fieldset class="form-group" style="border:0; padding:0; min-width:0;">
-          <legend class="form-label">所属カテゴリー（任意）</legend>
-          <div id="editCategories" style="display:flex; flex-wrap:wrap; gap:12px;"></div>
-        </fieldset>
-        <div class="form-group">
-          <label for="editAudioPathInput" class="form-label">楽曲ファイル（MP3 / MP4）</label>
-          <div id="editAudioDropBox" class="file-field-box">
-            <div class="file-field-row">
-              <input id="editAudioPathInput" class="form-input" type="text" placeholder="music/song01.mp3" required>
-              <button id="editSelectAudioBtn" type="button" class="btn btn-secondary">ファイル選択</button>
-            </div>
-            <input id="editAudioFileInput" type="file" accept=".mp3,.mp4,audio/mpeg,audio/mp4,video/mp4" hidden>
-            <span class="form-hint">music フォルダ内のファイルを選択・ドロップ、または相対パスを入力してください（music/ は自動補完・重複防止）。</span>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="editCoverPathInput" class="form-label">ジャケットファイル（JPG / PNG / WebP / MP4）</label>
-          <div id="editCoverDropBox" class="file-field-box">
-            <div class="cover-editor-grid">
-              <div id="editCoverPreview" class="cover-preview-box"></div>
-              <div>
-                <div class="file-field-row">
-                  <input id="editCoverPathInput" class="form-input" type="text" placeholder="cover/cover01.jpg">
-                </div>
-                <div class="file-field-row">
-                  <button id="editSelectCoverBtn" type="button" class="btn btn-secondary">ジャケット選択</button>
-                  <button id="editRemoveCoverBtn" type="button" class="btn btn-danger">ジャケット削除</button>
-                </div>
-                <input id="editCoverFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,image/jpeg,image/png,image/webp,video/mp4" hidden>
-                <span class="form-hint">cover フォルダ内の画像・MP4を選択またはドロップできます。動画ジャケットは再生中に無音ループします。</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="smj-form-section">
-          <h3 class="smj-form-section-title">SCIENCE MAP 設定</h3>
-
-          <div class="form-group">
-            <label for="editObjectPathInput" class="form-label">技術オブジェクト画像（任意・主に WebP 透過画像）</label>
-            <div id="editObjectDropBox" class="file-field-box">
-              <div class="cover-editor-grid">
-                <div id="editObjectPreview" class="smj-object-preview-box"></div>
-                <div>
-                  <div class="file-field-row">
-                    <input id="editObjectPathInput" class="form-input" type="text" placeholder="object/fusion.webp">
-                  </div>
-                  <div class="file-field-row">
-                    <button id="editSelectObjectBtn" type="button" class="btn btn-secondary">オブジェクト選択</button>
-                    <button id="editRemoveObjectBtn" type="button" class="btn btn-danger">オブジェクト削除</button>
-                  </div>
-                  <input id="editObjectFileInput" type="file" accept=".webp,.png,.jpg,.jpeg,.svg,image/webp,image/png,image/jpeg,image/svg+xml" hidden>
-                  <span class="form-hint">object フォルダ内の背景透過画像を選択・ドロップ、または相対パスを入力してください。未登録時は地図上でデフォルトピンとして表示されます。</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="smj-form-inline-grid">
-            <div class="form-group" style="margin-bottom:0;">
-              <label for="editMapCategorySelect" class="form-label">MAP分類（光輪の色・単一選択）</label>
-              <select id="editMapCategorySelect" class="form-input"></select>
-              <span class="form-hint">SCIENCE MAP の光輪の色にのみ使用します（JUKEBOXの複数カテゴリーには影響しません）。</span>
-            </div>
-
-            <div class="form-group" style="margin-bottom:4px;">
-              <label class="smj-checkbox-label">
-                <input id="editIsNewInput" type="checkbox">
-                <span>地図上に「New!」を表示する</span>
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="editDescInput" class="form-label">楽曲の説明文</label>
-          <textarea id="editDescInput" class="form-textarea" rows="3" placeholder="楽曲のメモや説明を入力（一覧に表示されます）"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="editLyricsInput" class="form-label">歌詞</label>
-          <textarea id="editLyricsInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="歌詞を入力（改行はそのまま保持されます）"></textarea>
-        </div>
-        <div class="form-group">
-          <label for="editOtherTitleInput" class="form-label">追加項目の名称（変更可能）</label>
-          <input id="editOtherTitleInput" class="form-input" type="text" placeholder="その他">
-        </div>
-        <div class="form-group">
-          <label for="editOtherInput" class="form-label">追加項目の本文</label>
-          <textarea id="editOtherInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="自由に文章を入力"></textarea>
-        </div>
-      </form>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close-modal="editModal">キャンセル</button>
-        <button id="saveEditBtn" type="submit" form="editTrackForm" class="btn btn-primary">変更を保存</button>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- Lyrics View Modal -->
   <div id="viewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
@@ -3031,14 +2106,14 @@
       <input id="viewSeek" type="range" min="0" max="0" step="0.1" aria-label="再生位置"><div id="viewTime" style="text-align:center"></div>
       <div class="view-controls"><button id="viewShuffle" class="action-btn"></button><button id="viewPrev" class="action-btn" aria-label="前の曲">⏮</button><button id="viewPlay" class="btn btn-primary"></button><button id="viewNext" class="action-btn" aria-label="次の曲">⏭</button><button id="viewRepeat" class="action-btn"></button></div>
       <div class="view-controls"><button id="viewMute" class="action-btn"></button><input id="viewVolume" type="range" min="0" max="1" step="0.01" aria-label="音量"><button id="viewFav" class="action-btn"></button><button id="sleepView" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button></div></div>
-      <div><div id="viewTabs" class="view-controls"><button class="action-btn" data-view-tab="lyrics">歌詞</button><button class="action-btn" data-view-tab="description">楽曲の説明</button><button class="action-btn" data-view-tab="other">その他</button></div><div id="viewText"></div></div></div>
+      <div><div id="viewTabs" class="view-controls"><button class="action-btn" data-view-tab="lyrics">歌詞</button><button class="action-btn" data-view-tab="description">技術解説</button><button class="action-btn" data-view-tab="vocabulary">用語説明</button><button class="action-btn" data-view-tab="other">その他</button></div><div id="viewTextFrame"><div id="viewText"></div></div></div></div>
     </div>
   </div>
   <dialog id="sleepDialog" aria-labelledby="sleepTitle" style="background:#191e28;color:#fff;border:1px solid #555;border-radius:12px;padding:20px;width:min(340px,90vw);max-height:85vh;overflow:auto">
     <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="sleepTitle">☾ スリープタイマー</h2><button id="sleepClose" class="action-btn" aria-label="閉じる">×</button></div>
     <p>指定した時間が経過すると再生を停止します。</p>
     <label for="sleepChoice">停止するタイミング</label>
-    <select id="sleepChoice" class="form-input" style="width:100%;margin:8px 0"><option value="15">15分後</option><option value="30" selected>30分後</option><option value="60">60分後</option><option value="90">90分後</option><option value="120">120分後</option><option value="end">現在の曲が終わったら</option></select>
+    <select id="sleepChoice" class="form-input" style="width:100%;margin:8px 0"><option value="15">15分後</option><option value="30" selected="">30分後</option><option value="60">60分後</option><option value="90">90分後</option><option value="120">120分後</option><option value="end">現在の曲が終わったら</option></select>
     <p id="sleepStatus" role="status"></p><button id="sleepStart" class="btn btn-primary">タイマーを開始</button> <button id="sleepCancel" class="btn btn-secondary">タイマーを解除</button>
   </dialog>
   <div id="lyricsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lyricsModalTitle">
@@ -3056,17 +2131,19 @@
       <div class="modal-body">
         <div class="lyrics-tabs" role="group" aria-label="楽曲情報の切り替え">
           <button type="button" class="btn btn-secondary" data-info-tab="lyrics" aria-pressed="true">歌詞</button>
-          <button type="button" class="btn btn-secondary" data-info-tab="description" aria-pressed="false">楽曲の説明</button>
+          <button type="button" class="btn btn-secondary" data-info-tab="description" aria-pressed="false">技術解説</button>
+          <button type="button" class="btn btn-secondary" data-info-tab="vocabulary" aria-pressed="false">用語説明</button>
           <button type="button" class="btn btn-secondary" data-info-tab="other" aria-pressed="false">その他</button>
         </div>
-        <div id="lyricsTrackMeta" class="lyrics-meta" hidden></div>
+        <div id="lyricsTrackMeta" class="lyrics-meta" hidden=""></div>
         <div id="lyricsContent" class="lyrics-content"></div>
-        <div id="lyricsOtherContent" class="lyrics-meta" hidden></div>
-        <div id="lyricsEmptyState" class="lyrics-empty" hidden>この楽曲には歌詞が登録されていません。</div>
+        <div id="lyricsVocabularyContent" class="lyrics-meta" hidden=""></div>
+        <div id="lyricsOtherContent" class="lyrics-meta" hidden=""></div>
+        <div id="lyricsEmptyState" class="lyrics-empty" hidden="">この楽曲には歌詞が登録されていません。</div>
       </div>
 
       <div class="modal-footer">
-        <button id="lyricsEditShortcutBtn" type="button" class="btn btn-secondary">この楽曲を編集</button>
+        
         <button type="button" class="btn btn-primary" data-close-modal="lyricsModal">閉じる</button>
       </div>
     </div>
@@ -3084,29 +2161,7 @@
   </div>
 
   <!-- Confirm Modal (Delete Track / Overwrite JSON) -->
-  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
-    <div class="modal-dialog modal-dialog--sm">
-      <div class="modal-header">
-        <h2 id="confirmModalTitle" class="modal-title">確認</h2>
-        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="閉じる">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <p id="confirmModalMessage" class="confirm-message"></p>
-        <div id="confirmModalHighlight" class="confirm-highlight" hidden></div>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">キャンセル</button>
-        <button id="confirmOkBtn" type="button" class="btn btn-danger">実行する</button>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
@@ -3118,31 +2173,96 @@
       /* =========================================================================
        * 1. CONFIG & CONSTANTS
        * ========================================================================= */
+      
+      const sm=id=>document.getElementById(id);
+      const PUBLIC_MODE = document.documentElement.dataset.smjMode === "public";
+      // 初期HTMLを、楽曲読込やPLIP共通部の描画より前に一度だけ保持する。
+      // 生成済みHTMLや現在の楽曲DOMを再利用しないため、出力を繰り返しても肥大化しない。
+      let publicSourceTemplate = null;
+      if (!PUBLIC_MODE) document.addEventListener("smj-capture-source", () => {
+        publicSourceTemplate = document.documentElement.cloneNode(true);
+      }, {once:true});
+      const rings=new Map([["その他","#82f8ec"],["エネルギー","#ffcb58"],["物質","#ff91be"],["情報","#73baff"],["宇宙","#c598ff"]]);
+      // カテゴリー名に対応する固定の光輪色。旧データのIDはそのまま使用する。
+      const standardCategoryNames = ["エネルギー","物質","情報","宇宙","その他"];
+      const customRingColor = "#b0bacb";
+      function ensureStandardCategories(categories) {
+        const result = categories.slice();
+        for (const [index,name] of standardCategoryNames.entries()) {
+          if (result.some(c => c.name === name)) continue;
+          let id = "smj-standard-" + (index + 1);
+          while (result.some(c => c.id === id)) id += "-smj";
+          result.push({id,name});
+        }
+        return result;
+      }
+      function categoryNamesFor(ids,categories) {
+        return categories.filter(c => c.id !== "default" && ids.includes(c.id)).map(c => c.name);
+      }
+      function categoryRingColor(name) {
+        return rings.get(name) || customRingColor;
+      }
+      // field は旧版との互換用に残し、現在は categoryIds を唯一の所属情報とする。
+      function scienceWithCategories(science,ids,categories) {
+        const field = categoryNamesFor(ids,categories).find(name => rings.has(name)) || "その他";
+        return scienceData({...science,field});
+      }
+      const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+      function objectPath(value){
+        const name=typeof value==="string"?value.trim().replace(/^object\//,""):"";
+        return /^[^\\/\x00-\x1f]+\.(webp|png|jpe?g|gif|avif)$/i.test(name)?"object/"+name:"";
+      }
+      function scienceData(m){
+        const placed=Number.isFinite(m?.x)&&Number.isFinite(m?.y);
+        return {path:objectPath(m?.path),field:rings.has(m?.field)?m.field:"その他",fresh:m?.fresh===true,
+          x:placed?clamp(m.x,0,100):null,y:placed?clamp(m.y,0,100):null,
+          size:Number.isFinite(m?.size)?clamp(m.size,3,32):9};
+      }
+      // **太字** だけを解釈し、その他の文字列はHTMLとして実行せず表示する。
+      function renderLearningText(target, text) {
+        const fragment = document.createDocumentFragment();
+        const value = String(text ?? "");
+        const pattern = /\*\*([^*\r\n]+)\*\*/g;
+        let last = 0;
+        for (const match of value.matchAll(pattern)) {
+          fragment.append(document.createTextNode(value.slice(last, match.index)));
+          const strong = document.createElement("strong");
+          strong.textContent = match[1];
+          fragment.append(strong);
+          last = match.index + match[0].length;
+        }
+        fragment.append(document.createTextNode(value.slice(last)));
+        target.replaceChildren(fragment);
+      }
+
+      // 旧版の追加項目から、名称が明確に用語説明であるものだけ移行する。
+      function normalizeLearningFields(item) {
+        const explicitVocabulary = typeof item.vocabulary === "string";
+        let vocabulary = explicitVocabulary ? item.vocabulary : "";
+        let otherTitle = typeof item.otherTitle === "string" ? item.otherTitle.trim() || "その他" : "その他";
+        let other = typeof item.other === "string" ? item.other : "";
+        const titleKey = otherTitle.normalize("NFKC").toLowerCase().replace(/[\s()／/・|｜:：-]+/g, "");
+        if (!explicitVocabulary && other.trim() &&
+            /^(?:vocabulary|用語説明|用語解説|vocabulary用語説明|vocabulary用語解説|用語説明vocabulary|用語解説vocabulary)$/.test(titleKey)) {
+          vocabulary = other;
+          otherTitle = "その他";
+          other = "";
+        }
+        return { vocabulary, otherTitle, other };
+      }
+
       const CONFIG = Object.freeze({
-        APP_NAME: "SCIENCE MAP JUKEBOX",
-        COMPATIBLE_APP_NAMES: ["SCIENCE MAP JUKEBOX", "JUKEBOX"],
-        SCHEMA_VERSION: 3,
-        STORAGE_KEY: "jukebox_app_data_v1",
+        APP_NAME: "JUKEBOX",
+        SCHEMA_VERSION: 2,
+        STORAGE_KEY: PUBLIC_MODE
+          ? "smj_public_v1:" + location.pathname.replace(/index\.html$/i,"")
+          : "jukebox_app_data_v1",
         EXPORT_FILENAME: "smj.json",
         MUSIC_FOLDER: "music",
         COVER_FOLDER: "cover",
-        OBJECT_FOLDER: "object",
-        MAP_BACKGROUND_PATH: "map/world.webp",
         AUDIO_EXTENSIONS: [".mp3", ".mp4"],
         COVER_IMAGE_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         COVER_VIDEO_EXTENSIONS: [".mp4"],
-        OBJECT_IMAGE_EXTENSIONS: [".webp", ".png", ".jpg", ".jpeg", ".svg"],
-        MAP_CATEGORIES: Object.freeze([
-          Object.freeze({ id: "energy", label: "エネルギー", color: "#ff9c43" }),
-          Object.freeze({ id: "matter", label: "物質", color: "#64ed83" }),
-          Object.freeze({ id: "information", label: "情報", color: "#48caff" }),
-          Object.freeze({ id: "space", label: "宇宙", color: "#c28bff" }),
-          Object.freeze({ id: "other", label: "その他", color: "#cbd5e1" })
-        ]),
-        DEFAULT_MAP_CATEGORY: "other",
-        DEFAULT_MAP_WIDTH: 8,
-        MIN_MAP_WIDTH: 2,
-        MAX_MAP_WIDTH: 35,
         REPEAT_MODES: ["off", "one", "cat", "all"],
         DEFAULT_SETTINGS: {
           volume: 0.85,
@@ -3150,7 +2270,7 @@
           shuffle: false,
           shuffleCategory: false,
           repeat: "off",
-          categories: [{ id: "default", name: "All" }]
+          categories: ensureStandardCategories([{ id: "default", name: "All" }])
         }
       });
 
@@ -3198,52 +2318,6 @@
 
         isVideoCoverPath(pathOrName) {
           return CONFIG.COVER_VIDEO_EXTENSIONS.includes(this.getExtension(pathOrName));
-        },
-
-        isSupportedObjectFile(pathOrName) {
-          return CONFIG.OBJECT_IMAGE_EXTENSIONS.includes(this.getExtension(pathOrName));
-        },
-
-        normalizeMapCategory(raw) {
-          if (typeof raw === "string" && CONFIG.MAP_CATEGORIES.some((c) => c.id === raw)) {
-            return raw;
-          }
-          return CONFIG.DEFAULT_MAP_CATEGORY;
-        },
-
-        getMapCategory(categoryId) {
-          return (
-            CONFIG.MAP_CATEGORIES.find((c) => c.id === categoryId) ||
-            CONFIG.MAP_CATEGORIES[CONFIG.MAP_CATEGORIES.length - 1]
-          );
-        },
-
-        createDefaultPinSvg(color = "#cbd5e1") {
-          const ns = "http://www.w3.org/2000/svg";
-          const svg = document.createElementNS(ns, "svg");
-          svg.setAttribute("viewBox", "0 0 48 48");
-          svg.setAttribute("aria-hidden", "true");
-          const pinPath = document.createElementNS(ns, "path");
-          pinPath.setAttribute(
-            "d",
-            "M24 5C15.7 5 9 11.7 9 20c0 10.7 13.1 21.7 14.2 22.6a1.3 1.3 0 0 0 1.6 0C25.9 41.7 39 30.7 39 20c0-8.3-6.7-15-15-15z"
-          );
-          pinPath.setAttribute("fill", color);
-          pinPath.setAttribute("fill-opacity", "0.92");
-          pinPath.setAttribute("stroke", "#0b1220");
-          pinPath.setAttribute("stroke-width", "2.4");
-          const ring = document.createElementNS(ns, "circle");
-          ring.setAttribute("cx", "24");
-          ring.setAttribute("cy", "19.5");
-          ring.setAttribute("r", "6.2");
-          ring.setAttribute("fill", "#0b1220");
-          const core = document.createElementNS(ns, "circle");
-          core.setAttribute("cx", "24");
-          core.setAttribute("cy", "19.5");
-          core.setAttribute("r", "3.1");
-          core.setAttribute("fill", "#ffffff");
-          svg.append(pinPath, ring, core);
-          return svg;
         },
 
         /**
@@ -3405,7 +2479,7 @@
               categories.push({id:c.id,name});
             }
           }
-          base.categories = categories;
+          base.categories = ensureStandardCategories(categories);
           return base;
         },
 
@@ -3419,8 +2493,8 @@
             return { ok: false, error: "JSONファイルの形式が正しくありません（ルート要素がオブジェクトではありません）。" };
           }
 
-          if (data.app !== undefined && !CONFIG.COMPATIBLE_APP_NAMES.includes(data.app)) {
-            return { ok: false, error: "このJSONファイルはSCIENCE MAP JUKEBOX / JUKEBOXのデータではありません。" };
+          if (data.app !== undefined && data.app !== CONFIG.APP_NAME) {
+            return { ok: false, error: "このJSONファイルはJUKEBOXのデータではありません。" };
           }
 
           const version = data.schemaVersion;
@@ -3460,15 +2534,6 @@
               coverPath = normalizedCover;
             }
 
-            let objectPath = "";
-            if (typeof item.objectPath === "string" && item.objectPath.trim()) {
-              const normalizedObj = Utils.normalizeRelativePath(item.objectPath, CONFIG.OBJECT_FOLDER);
-              if (!normalizedObj || !Utils.isSupportedObjectFile(normalizedObj)) {
-                return { ok: false, error: `${i + 1}番目の技術オブジェクト画像パスが不正、または非対応形式です（${item.objectPath}）。` };
-              }
-              objectPath = normalizedObj;
-            }
-
             let id = typeof item.id === "string" && item.id.trim() ? item.id.trim() : Utils.generateId();
             if (seenIds.has(id)) {
               id = Utils.generateId();
@@ -3482,17 +2547,13 @@
 
             const description = typeof item.description === "string" ? item.description : "";
             const lyrics = typeof item.lyrics === "string" ? item.lyrics : "";
-            const mapX = typeof item.mapX === "number" && Number.isFinite(item.mapX) ? Utils.clamp(item.mapX, 0, 100) : 50;
-            const mapY = typeof item.mapY === "number" && Number.isFinite(item.mapY) ? Utils.clamp(item.mapY, 0, 100) : 50;
-            const mapW =
-              typeof item.mapW === "number" && Number.isFinite(item.mapW)
-                ? Utils.clamp(item.mapW, CONFIG.MIN_MAP_WIDTH, CONFIG.MAX_MAP_WIDTH)
-                : CONFIG.DEFAULT_MAP_WIDTH;
-            const mapRatio =
-              typeof item.mapRatio === "number" && Number.isFinite(item.mapRatio) && item.mapRatio >= 0.1 && item.mapRatio <= 10
-                ? item.mapRatio
-                : 1;
 
+            const categoryIds = this.normalizeCategoryIds(item.categoryIds, settings.categories);
+            // 旧SMJではMAP分類とJUKEBOX所属先が別々だった。移行は旧形式の読込時だけ行う。
+            if (data.categoryModel !== "unified" && rings.has(item.science?.field)) {
+              const legacyCategory = settings.categories.find(c => c.name === item.science.field);
+              if (legacyCategory && !categoryIds.includes(legacyCategory.id)) categoryIds.push(legacyCategory.id);
+            }
             normalizedTracks.push({
               id,
               title,
@@ -3500,17 +2561,9 @@
               coverPath,
               description,
               lyrics,
-              otherTitle: typeof item.otherTitle === "string" ? item.otherTitle.trim() || "その他" : "その他",
-              other: typeof item.other === "string" ? item.other : "",
-              categoryIds: this.normalizeCategoryIds(item.categoryIds, settings.categories),
-              objectPath,
-              isNew: item.isNew === true,
-              mapCategory: Utils.normalizeMapCategory(item.mapCategory),
-              mapPlaced: item.mapPlaced === true,
-              mapX,
-              mapY,
-              mapW,
-              mapRatio
+              science: scienceWithCategories(item.science,categoryIds,settings.categories),
+              ...normalizeLearningFields(item),
+              categoryIds
             });
           }
 
@@ -3527,6 +2580,7 @@
           return {
             app: CONFIG.APP_NAME,
             schemaVersion: CONFIG.SCHEMA_VERSION,
+            categoryModel: "unified",
             exportedAt: new Date().toISOString(),
             settings: this.sanitizeSettings(settings),
             tracks: tracks.map((t) => ({
@@ -3536,24 +2590,21 @@
               coverPath: t.coverPath,
               description: t.description,
               lyrics: t.lyrics,
+              science: scienceWithCategories(t.science,t.categoryIds,settings.categories),
+              vocabulary: t.vocabulary || "",
               otherTitle: t.otherTitle || "その他",
               other: t.other || "",
-              categoryIds: this.normalizeCategoryIds(t.categoryIds, settings.categories),
-              objectPath: t.objectPath || "",
-              isNew: t.isNew === true,
-              mapCategory: Utils.normalizeMapCategory(t.mapCategory),
-              mapPlaced: t.mapPlaced === true,
-              mapX: Number.isFinite(t.mapX) ? Number(t.mapX.toFixed(2)) : 50,
-              mapY: Number.isFinite(t.mapY) ? Number(t.mapY.toFixed(2)) : 50,
-              mapW: Number.isFinite(t.mapW) ? Number(t.mapW.toFixed(2)) : CONFIG.DEFAULT_MAP_WIDTH,
-              mapRatio: Number.isFinite(t.mapRatio) && t.mapRatio > 0 ? Number(t.mapRatio.toFixed(4)) : 1
+              categoryIds: this.normalizeCategoryIds(t.categoryIds, settings.categories)
             }))
           };
         },
 
         saveToLocalStorage(tracks, settings) {
           try {
-            const payload = this.buildExportObject(tracks, settings);
+            // 公開版では作品データを複製・上書きせず、閲覧者の再生設定だけを保存する。
+            const payload = PUBLIC_MODE
+              ? {volume:settings.volume,muted:settings.muted,shuffle:settings.shuffle,shuffleCategory:settings.shuffleCategory,repeat:settings.repeat}
+              : this.buildExportObject(tracks, settings);
             window.localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(payload));
             return true;
           } catch (err) {
@@ -3577,6 +2628,40 @@
             ToastUI.show("ローカル保存データの読み込みに失敗したため、初期状態で起動しました。", "warning");
             return null;
           }
+        },
+
+        async loadPublicPayload() {
+          const response = await fetch("./smj.json", {cache:"no-store"});
+          if (!response.ok) throw new Error("smj.json（HTTP " + response.status + "）");
+          const result = this.validateAndNormalizePayload(await response.json());
+          if (!result.ok) throw new Error(result.error);
+          // 作者の音量・再生モードを引き継がず、公開カテゴリーと閲覧者設定を合成する。
+          let prefs = {};
+          try { prefs = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || "{}") || {}; } catch (_) {}
+          result.payload.settings = this.sanitizeSettings({
+            volume:prefs.volume,muted:prefs.muted,shuffle:prefs.shuffle,
+            shuffleCategory:prefs.shuffleCategory,repeat:prefs.repeat,
+            categories:result.payload.settings.categories
+          });
+          return result.payload;
+        },
+
+        downloadPublicPage() {
+          if (PUBLIC_MODE || !publicSourceTemplate) return false;
+          const root = publicSourceTemplate.cloneNode(true);
+          root.dataset.smjMode = "public";
+          // 編集専用DOMを出力から物理的に除去。共通コードは公開モードでは編集経路を起動しない。
+          const categoryManagement = root.querySelector("#categoryForm")?.closest("details");
+          categoryManagement?.remove();
+          root.querySelectorAll(".header-actions,#audioFileInput,#jsonFileInput,#smMode,#smAdd,#smTools,#compactDropZone,#emptyStateZone,#globalDragOverlay,#editModal,#confirmModal,#lyricsEditShortcutBtn").forEach(el => el.remove());
+          root.querySelector("#smShelfTitle").textContent = "地図に未配置の楽曲";
+          const blob = new Blob(["<!DOCTYPE html>\n" + root.outerHTML], {type:"text/html;charset=utf-8"});
+          const url = URL.createObjectURL(blob);
+          const anchor = document.createElement("a");
+          anchor.href=url; anchor.download="index.html";
+          document.body.appendChild(anchor); anchor.click(); anchor.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url),1000);
+          return true;
         },
 
         downloadPlaylist(tracks) {
@@ -3635,6 +2720,7 @@
         }
 
         function replaceAll(payload) {
+          if (PUBLIC_MODE) return;
           tracks = payload.tracks.slice();
           settings = { ...CONFIG.DEFAULT_SETTINGS, ...payload.settings };
           notify("replaced");
@@ -3662,6 +2748,7 @@
         }
 
         function addCategory(name) {
+          if (PUBLIC_MODE) return false;
           name = name.trim();
           if (!name || settings.categories.some(c => c.name === name)) return false;
           settings = {...settings, categories: [...settings.categories, {id: Utils.generateId(), name}]};
@@ -3669,6 +2756,7 @@
           return true;
         }
         function moveCategory(id, direction) {
+          if (PUBLIC_MODE) return;
           const categories = settings.categories.slice();
           const index = categories.findIndex(c => c.id === id);
           const target = index + direction;
@@ -3678,12 +2766,18 @@
           notify("categoriesChanged");
         }
         function deleteCategory(id) {
-          if (id === "default" || !settings.categories.some(c => c.id === id)) return;
+          if (PUBLIC_MODE) return;
+          const category = settings.categories.find(c => c.id === id);
+          if (!category || id === "default" || rings.has(category.name)) return;
           settings = {...settings, categories: settings.categories.filter(c => c.id !== id)};
-          tracks = tracks.map(t => ({...t, categoryIds: StorageService.normalizeCategoryIds(t.categoryIds, settings.categories)}));
+          tracks = tracks.map(t => {
+            const categoryIds = StorageService.normalizeCategoryIds(t.categoryIds, settings.categories);
+            return {...t, categoryIds, science: scienceWithCategories(t.science,categoryIds,settings.categories)};
+          });
           notify("categoriesChanged");
         }
         function addTracksFromFileNames(fileNames) {
+          if (PUBLIC_MODE) return {added:[],rejected:[]};
           const added = [];
           const rejected = [];
 
@@ -3704,17 +2798,10 @@
               coverPath: "",
               description: "",
               lyrics: "",
+              vocabulary: "",
               otherTitle: "その他",
               other: "",
-              categoryIds: [],
-              objectPath: "",
-              isNew: false,
-              mapCategory: CONFIG.DEFAULT_MAP_CATEGORY,
-              mapPlaced: false,
-              mapX: 50,
-              mapY: 50,
-              mapW: CONFIG.DEFAULT_MAP_WIDTH,
-              mapRatio: 1
+              categoryIds: []
             };
             tracks.push(track);
             added.push(track);
@@ -3727,44 +2814,32 @@
           return { added, rejected };
         }
 
+        function placeScience(id, patch) {
+          if (PUBLIC_MODE) return;
+          const t=getTrackById(id);
+          if(!t)return;
+          t.science=scienceData({...t.science,...patch});
+          notify("science");
+        }
         function updateTrack(id, updates) {
+          if (PUBLIC_MODE) return null;
           const idx = tracks.findIndex((t) => t.id === id);
           if (idx === -1) return null;
 
           const prev = tracks[idx];
+          const categoryIds = StorageService.normalizeCategoryIds(updates.categoryIds ?? prev.categoryIds, settings.categories);
           const updated = {
             ...prev,
+            science: scienceWithCategories(updates.science ?? prev.science,categoryIds,settings.categories),
             title: updates.title,
             audioPath: updates.audioPath,
             coverPath: updates.coverPath,
             description: updates.description,
             lyrics: updates.lyrics,
+            vocabulary: updates.vocabulary ?? prev.vocabulary ?? "",
             otherTitle: updates.otherTitle ?? prev.otherTitle ?? "その他",
             other: updates.other ?? prev.other ?? "",
-            categoryIds: StorageService.normalizeCategoryIds(updates.categoryIds ?? prev.categoryIds, settings.categories),
-            objectPath: updates.objectPath !== undefined ? updates.objectPath : (prev.objectPath || ""),
-            isNew: updates.isNew !== undefined ? Boolean(updates.isNew) : Boolean(prev.isNew),
-            mapCategory:
-              updates.mapCategory !== undefined
-                ? Utils.normalizeMapCategory(updates.mapCategory)
-                : Utils.normalizeMapCategory(prev.mapCategory),
-            mapPlaced: updates.mapPlaced !== undefined ? Boolean(updates.mapPlaced) : Boolean(prev.mapPlaced),
-            mapX:
-              updates.mapX !== undefined && Number.isFinite(updates.mapX)
-                ? Utils.clamp(updates.mapX, 0, 100)
-                : (Number.isFinite(prev.mapX) ? prev.mapX : 50),
-            mapY:
-              updates.mapY !== undefined && Number.isFinite(updates.mapY)
-                ? Utils.clamp(updates.mapY, 0, 100)
-                : (Number.isFinite(prev.mapY) ? prev.mapY : 50),
-            mapW:
-              updates.mapW !== undefined && Number.isFinite(updates.mapW)
-                ? Utils.clamp(updates.mapW, CONFIG.MIN_MAP_WIDTH, CONFIG.MAX_MAP_WIDTH)
-                : (Number.isFinite(prev.mapW) ? prev.mapW : CONFIG.DEFAULT_MAP_WIDTH),
-            mapRatio:
-              updates.mapRatio !== undefined && Number.isFinite(updates.mapRatio) && updates.mapRatio >= 0.1 && updates.mapRatio <= 10
-                ? updates.mapRatio
-                : (Number.isFinite(prev.mapRatio) && prev.mapRatio > 0 ? prev.mapRatio : 1)
+            categoryIds
           };
           tracks[idx] = updated;
           notify("trackUpdated", {
@@ -3777,41 +2852,8 @@
           return updated;
         }
 
-        function updateTrackMapLayout(id, patch) {
-          const idx = tracks.findIndex((t) => t.id === id);
-          if (idx === -1) return null;
-          const prev = tracks[idx];
-          const updated = {
-            ...prev,
-            mapPlaced: patch.mapPlaced !== undefined ? Boolean(patch.mapPlaced) : Boolean(prev.mapPlaced),
-            mapX:
-              patch.mapX !== undefined && Number.isFinite(patch.mapX)
-                ? Utils.clamp(patch.mapX, 0, 100)
-                : (Number.isFinite(prev.mapX) ? prev.mapX : 50),
-            mapY:
-              patch.mapY !== undefined && Number.isFinite(patch.mapY)
-                ? Utils.clamp(patch.mapY, 0, 100)
-                : (Number.isFinite(prev.mapY) ? prev.mapY : 50),
-            mapW:
-              patch.mapW !== undefined && Number.isFinite(patch.mapW)
-                ? Utils.clamp(patch.mapW, CONFIG.MIN_MAP_WIDTH, CONFIG.MAX_MAP_WIDTH)
-                : (Number.isFinite(prev.mapW) ? prev.mapW : CONFIG.DEFAULT_MAP_WIDTH),
-            mapRatio:
-              patch.mapRatio !== undefined && Number.isFinite(patch.mapRatio) && patch.mapRatio >= 0.1 && patch.mapRatio <= 10
-                ? patch.mapRatio
-                : (Number.isFinite(prev.mapRatio) && prev.mapRatio > 0 ? prev.mapRatio : 1),
-            mapCategory:
-              patch.mapCategory !== undefined
-                ? Utils.normalizeMapCategory(patch.mapCategory)
-                : Utils.normalizeMapCategory(prev.mapCategory),
-            isNew: patch.isNew !== undefined ? Boolean(patch.isNew) : Boolean(prev.isNew)
-          };
-          tracks[idx] = updated;
-          notify("trackMapUpdated", { id, prev, updated });
-          return updated;
-        }
-
         function deleteTrack(id) {
+          if (PUBLIC_MODE) return null;
           const idx = tracks.findIndex((t) => t.id === id);
           if (idx === -1) return null;
           const [removed] = tracks.splice(idx, 1);
@@ -3820,6 +2862,7 @@
         }
 
         function moveTrack(id, direction, visibleIds) {
+          if (PUBLIC_MODE) return false;
           const idx = tracks.findIndex((t) => t.id === id);
           if (idx === -1) return false;
           const targetIdx = visibleIds ? tracks.findIndex(t => t.id === visibleIds[visibleIds.indexOf(id) + (direction === "up" ? -1 : 1)]) : (direction === "up" ? idx - 1 : idx + 1);
@@ -3845,8 +2888,7 @@
           deleteCategory,
           moveCategory,
           addTracksFromFileNames,
-          updateTrack,
-          updateTrackMapLayout,
+          placeScience, updateTrack,
           deleteTrack,
           moveTrack
         };
@@ -3968,7 +3010,7 @@
                 else if (typeof MediaMetadata !== "undefined") {
                   const artwork = track.coverPath && !Utils.isVideoCoverPath(track.coverPath)
                     ? [{ src: new URL(Utils.encodeMediaSrc(track.coverPath), document.baseURI).href }] : [];
-                  mediaSession.metadata = new MediaMetadata({ title: track.title, album: CONFIG.APP_NAME, artwork });
+                  mediaSession.metadata = new MediaMetadata({ title: track.title, album: "JUKEBOX", artwork });
                 }
                 mediaMetadataKey = key;
               } catch (_) {}
@@ -4116,7 +3158,7 @@
           if (data.on === true) {
             if (!TrackStore.getTracks().length) {
               notifyHostRandom(false);
-              ToastUI.show("先に楽曲を登録してください。", "warning");
+              ToastUI.show(PUBLIC_MODE ? "再生できる楽曲がありません。" : "先に楽曲を登録してください。", "warning");
               return true;
             }
             hostRandom = true;
@@ -4573,20 +3615,16 @@
         const editCoverPreview = document.getElementById("editCoverPreview");
         const editDescInput = document.getElementById("editDescInput");
         const editLyricsInput = document.getElementById("editLyricsInput");
+        const editVocabularyInput = document.getElementById("editVocabularyInput");
         const editOtherTitleInput = document.getElementById("editOtherTitleInput");
         const editOtherInput = document.getElementById("editOtherInput");
-        const editObjectPathInput = document.getElementById("editObjectPathInput");
-        const editObjectFileInput = document.getElementById("editObjectFileInput");
-        const editObjectDropBox = document.getElementById("editObjectDropBox");
-        const editObjectPreview = document.getElementById("editObjectPreview");
-        const editMapCategorySelect = document.getElementById("editMapCategorySelect");
-        const editIsNewInput = document.getElementById("editIsNewInput");
 
         const lyricsModal = document.getElementById("lyricsModal");
         const lyricsModalTitle = document.getElementById("lyricsModalTitle");
         const lyricsTrackMeta = document.getElementById("lyricsTrackMeta");
         const lyricsContent = document.getElementById("lyricsContent");
         const lyricsEmptyState = document.getElementById("lyricsEmptyState");
+        const lyricsVocabularyContent = document.getElementById("lyricsVocabularyContent");
         const lyricsOtherContent = document.getElementById("lyricsOtherContent");
         const infoTabs = [...lyricsModal.querySelectorAll("[data-info-tab]")];
         const lyricsEditShortcutBtn = document.getElementById("lyricsEditShortcutBtn");
@@ -4642,13 +3680,14 @@
             coverViewBody.replaceChildren();
           }
           if (openModalId === "viewModal") {
+            document.getElementById("viewTextFrame").style.removeProperty("--smj-lyric-art");
             const v = document.querySelector("#viewCover video");
             if (v) { v.dataset.shouldPlay = "false"; v.pause(); }
             document.getElementById("viewCover").replaceChildren();
             if (document.fullscreenElement === modalEl) document.exitFullscreen().catch(()=>{});
           }
           // 編集プレビュー動画が動いていれば確実に停止
-          const previewVideo = editCoverPreview.querySelector("video");
+          const previewVideo = editCoverPreview?.querySelector("video");
           if (previewVideo) previewVideo.pause();
 
           openModalId = null;
@@ -4716,59 +3755,58 @@
           }
         }
 
-        function renderObjectPreview(rawPath, categoryId) {
-          editObjectPreview.innerHTML = "";
-          const cat = Utils.getMapCategory(categoryId || editMapCategorySelect.value);
-          const renderPinFallback = () => {
-            editObjectPreview.innerHTML = "";
-            const wrap = document.createElement("div");
-            wrap.className = "smj-default-pin";
-            wrap.appendChild(Utils.createDefaultPinSvg(cat.color));
-            editObjectPreview.appendChild(wrap);
-          };
-
-          const normalized = Utils.normalizeRelativePath(rawPath, CONFIG.OBJECT_FOLDER);
-          if (!normalized || !Utils.isSupportedObjectFile(normalized)) {
-            renderPinFallback();
+        function renderObjectPreview(rawPath) {
+          const box = sm("editObjectPreview");
+          const path = objectPath(rawPath);
+          box.replaceChildren();
+          if (!path) {
+            box.textContent = rawPath.trim() ? "画像形式を確認" : "未登録";
             return;
           }
-
           const img = document.createElement("img");
-          img.alt = "技術オブジェクトプレビュー";
-          img.src = Utils.encodeMediaSrc(normalized);
-          img.addEventListener("error", renderPinFallback);
-          editObjectPreview.appendChild(img);
+          img.alt = "技術画像プレビュー";
+          img.addEventListener("error", () => {
+            if (img.parentNode === box) box.textContent = "画像なし";
+          });
+          box.appendChild(img);
+          img.src = Utils.encodeMediaSrc(path);
         }
 
         function openEditModal(trackId) {
+          if (PUBLIC_MODE) return;
           const track = TrackStore.getTrackById(trackId);
           if (!track) return;
 
           editingTrackId = track.id;
           showEditError("");
           editTitleInput.value = track.title;
+          const m=scienceData(track.science);
+          sm("smPath").value=m.path;
+          renderObjectPreview(m.path);
+          sm("smFile").value="";
+          sm("smNew").checked=m.fresh;
           const categoryBox = document.getElementById("editCategories");
           categoryBox.replaceChildren();
-          for (const c of TrackStore.getSettings().categories.filter(c => c.id !== "default")) {
+          const editableCategories = TrackStore.getSettings().categories.filter(c => c.id !== "default");
+          sm("editCategoryGroup").hidden = editableCategories.length === 0;
+          for (const c of editableCategories) {
             const label = document.createElement("label");
             const input = document.createElement("input");
             input.type = "checkbox";
             input.value = c.id;
             input.checked = track.categoryIds.includes(c.id);
+            label.style.color = categoryRingColor(c.name);
             label.append(input, document.createTextNode(" " + c.name));
             categoryBox.append(label);
           }
           editAudioPathInput.value = track.audioPath;
           editCoverPathInput.value = track.coverPath;
-          editObjectPathInput.value = track.objectPath || "";
-          editMapCategorySelect.value = Utils.normalizeMapCategory(track.mapCategory);
-          editIsNewInput.checked = track.isNew === true;
           editDescInput.value = track.description;
           editLyricsInput.value = track.lyrics;
+          editVocabularyInput.value = track.vocabulary || "";
           editOtherTitleInput.value = track.otherTitle || "その他";
           editOtherInput.value = track.other || "";
           renderCoverPreview(track.coverPath);
-          renderObjectPreview(track.objectPath || "", editMapCategorySelect.value);
 
           openModal(editModal);
         }
@@ -4776,16 +3814,19 @@
         function showInfoTab(key) {
           const track = TrackStore.getTrackById(lyricsTrackId);
           if (!track) return;
-          const panels = { lyrics: lyricsContent, description: lyricsTrackMeta, other: lyricsOtherContent };
+          const hasOther = !!(track.other || "").trim();
+          if (key === "other" && !hasOther) key = "lyrics";
+          infoTabs.find(btn => btn.dataset.infoTab === "other").hidden = !hasOther;
+          const panels = { lyrics: lyricsContent, description: lyricsTrackMeta, vocabulary: lyricsVocabularyContent, other: lyricsOtherContent };
           const value = track[key] || "";
           const hasText = !!value.trim();
           infoTabs.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.infoTab === key)));
           Object.entries(panels).forEach(([name, panel]) => {
             panel.hidden = name !== key || !hasText;
-            panel.textContent = name === key ? value : "";
+            renderLearningText(panel, name === key ? value : "");
           });
           lyricsEmptyState.hidden = hasText;
-          const label = key === "lyrics" ? "歌詞" : key === "description" ? "楽曲の説明" : track.otherTitle || "その他";
+          const label = key === "lyrics" ? "歌詞" : key === "description" ? "技術解説" : key === "vocabulary" ? "用語説明" : track.otherTitle || "その他";
           lyricsEmptyState.textContent = `${label}は登録されていません。`;
           lyricsModal.querySelector(".modal-body").scrollTop = 0;
         }
@@ -4802,6 +3843,7 @@
         }
 
         function openConfirmModal({ title, message, highlight = "", okLabel = "実行する", isDanger = true, onConfirm }) {
+          if (PUBLIC_MODE) return;
           confirmModalTitle.textContent = title;
           confirmModalMessage.textContent = message;
 
@@ -4851,16 +3893,14 @@
 
         function handleEditObjectFile(file) {
           if (!file) return;
-          if (!Utils.isSupportedObjectFile(file.name)) {
-            showEditError("技術オブジェクト画像は WebP / PNG / JPG / JPEG / SVG 形式のみ対応しています。");
+          const normalized = objectPath(file.name);
+          if (!normalized) {
+            showEditError("技術画像は WebP / PNG / JPEG / GIF / AVIF 形式のみ対応しています。");
             return;
           }
           showEditError("");
-          const normalized = Utils.normalizeRelativePath(file.name, CONFIG.OBJECT_FOLDER);
-          if (normalized) {
-            editObjectPathInput.value = normalized;
-            renderObjectPreview(normalized, editMapCategorySelect.value);
-          }
+          sm("smPath").value = normalized;
+          renderObjectPreview(normalized);
         }
 
         function bindDropBox(boxEl, onFile) {
@@ -4892,7 +3932,7 @@
           });
 
           // Backdrop click
-          [editModal, lyricsModal, coverViewModal, confirmModal, document.getElementById("viewModal")].forEach((backdrop) => {
+          [editModal, lyricsModal, coverViewModal, confirmModal, document.getElementById("viewModal")].filter(Boolean).forEach((backdrop) => {
             backdrop.addEventListener("click", (e) => {
               if (e.target === backdrop) {
                 closeCurrentModal();
@@ -4907,6 +3947,9 @@
               closeCurrentModal();
             }
           });
+
+          infoTabs.forEach(btn => btn.addEventListener("click", () => showInfoTab(btn.dataset.infoTab)));
+          if (PUBLIC_MODE) return;
 
           // Edit modal file pickers
           document.getElementById("editSelectAudioBtn").addEventListener("click", () => {
@@ -4939,39 +3982,20 @@
             renderCoverPreview(editCoverPathInput.value);
           });
 
-          // Populate MAP category options
-          editMapCategorySelect.replaceChildren();
-          for (const cat of CONFIG.MAP_CATEGORIES) {
-            const opt = document.createElement("option");
-            opt.value = cat.id;
-            opt.textContent = cat.label;
-            editMapCategorySelect.appendChild(opt);
-          }
-
-          document.getElementById("editSelectObjectBtn").addEventListener("click", () => {
-            editObjectFileInput.value = "";
-            editObjectFileInput.click();
+          sm("editSelectObjectBtn").addEventListener("click", () => {
+            sm("smFile").value = "";
+            sm("smFile").click();
           });
-          editObjectFileInput.addEventListener("change", () => {
-            if (editObjectFileInput.files && editObjectFileInput.files[0]) {
-              handleEditObjectFile(editObjectFileInput.files[0]);
-            }
+          sm("smFile").addEventListener("change", () => {
+            handleEditObjectFile(sm("smFile").files[0]);
           });
-          document.getElementById("editRemoveObjectBtn").addEventListener("click", () => {
-            editObjectPathInput.value = "";
-            renderObjectPreview("", editMapCategorySelect.value);
-            showEditError("");
+          sm("smPath").addEventListener("input", () => {
+            renderObjectPreview(sm("smPath").value);
           });
-          editObjectPathInput.addEventListener("input", () => {
-            renderObjectPreview(editObjectPathInput.value, editMapCategorySelect.value);
-          });
-          editMapCategorySelect.addEventListener("change", () => {
-            renderObjectPreview(editObjectPathInput.value, editMapCategorySelect.value);
-          });
+          bindDropBox(sm("editObjectDropBox"), handleEditObjectFile);
 
           bindDropBox(editAudioDropBox, handleEditAudioFile);
           bindDropBox(editCoverDropBox, handleEditCoverFile);
-          bindDropBox(editObjectDropBox, handleEditObjectFile);
 
           // Save edit form
           editForm.addEventListener("submit", (e) => {
@@ -5011,29 +4035,18 @@
               normalizedCover = res;
             }
 
-            let normalizedObject = "";
-            const objectRaw = editObjectPathInput.value.trim();
-            if (objectRaw) {
-              const res = Utils.normalizeRelativePath(objectRaw, CONFIG.OBJECT_FOLDER);
-              if (!res || !Utils.isSupportedObjectFile(res)) {
-                showEditError("技術オブジェクト画像は object/ファイル名（WebP / PNG / JPG / SVG）の相対パスで指定してください。外部URLは使用できません。");
-                editObjectPathInput.focus();
-                return;
-              }
-              normalizedObject = res;
-            }
-
             const categoryIds = [...document.querySelectorAll("#editCategories input:checked")].map(el => el.value);
+            const path=objectPath(sm("smPath").value);
+            if(sm("smPath").value.trim() && !path)return showEditError("object/ 内の画像ファイル名を指定してください（WebP・PNG・JPEG・GIF・AVIF）。");
             TrackStore.updateTrack(editingTrackId, {
+              science:{...TrackStore.getTrackById(editingTrackId).science,path,fresh:sm("smNew").checked},
               categoryIds,
               title,
               audioPath: normalizedAudio,
               coverPath: normalizedCover,
-              objectPath: normalizedObject,
-              mapCategory: Utils.normalizeMapCategory(editMapCategorySelect.value),
-              isNew: editIsNewInput.checked,
               description: editDescInput.value,
               lyrics: editLyricsInput.value,
+              vocabulary: editVocabularyInput.value,
               otherTitle: editOtherTitleInput.value.trim() || "その他",
               other: editOtherInput.value
             });
@@ -5041,8 +4054,6 @@
             closeCurrentModal();
             ToastUI.show(`「${title}」の情報を更新しました。`, "success", 2800);
           });
-
-          infoTabs.forEach(btn => btn.addEventListener("click", () => showInfoTab(btn.dataset.infoTab)));
 
           // Lyrics modal -> Edit shortcut
           lyricsEditShortcutBtn.addEventListener("click", () => {
@@ -5243,13 +4254,63 @@
           viewTab = "lyrics"; viewTrackKey = ""; viewTextKey = ""; viewSeeking = false;
           ModalUI.openView(); syncView(); syncViewTime();
         }
-        async function selectTrackForView(id, categoryOverride) {
+        async function selectTrackForView(id, category=activeCategoryId) {
           const before = PlayerEngine.getState().currentTrackId;
-          const targetCategory = categoryOverride !== undefined ? categoryOverride : activeCategoryId;
-          const started = await PlayerEngine.toggleTrack(id, targetCategory);
+          const started = await PlayerEngine.toggleTrack(id, category);
           const state = PlayerEngine.getState();
           if (started && before !== id && viewEl("viewAuto").checked && state.currentTrackId === id && state.isPlaying) openView();
         }
+        // 日本語を含む文はまとめて扱い、英語の後に続く日本語訳だけを小さくする。
+        function renderViewLyrics(target, text) {
+          const hasJapanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+          const fragment = document.createDocumentFragment();
+          for (const line of String(text).split(/\r\n|\r|\n/)) {
+            const row = document.createElement("div");
+            if (!line.trim()) {
+              row.className = "smj-lyric-gap";
+              row.setAttribute("aria-hidden", "true");
+            } else {
+              row.className = "smj-lyric-line";
+              // 括弧付きの訳、または英語文に続く日本語文。日本語文内のAI・CO₂等は分割しない。
+              const mixed = line.match(/^(.+?)(\s*[（(][^）)]*[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}][^）)]*[）)]\s*)$/u)
+                || line.match(/^(.+?[.!?])([ \t]+[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}].*)$/u);
+              const isMixed = mixed && !hasJapanese.test(mixed[1]) && /[A-Za-z]/.test(mixed[1])
+                && (mixed[1].match(/\*\*/g) || []).length % 2 === 0
+                && (mixed[2].match(/\*\*/g) || []).length % 2 === 0;
+              if (isMixed) {
+                const en = document.createElement("span");
+                const ja = document.createElement("span");
+                ja.className = "smj-lyric-ja";
+                renderLearningText(en, mixed[1]);
+                renderLearningText(ja, mixed[2]);
+                row.append(en, ja);
+              } else {
+                if (hasJapanese.test(line)) row.classList.add("is-ja");
+                renderLearningText(row, line);
+              }
+            }
+            fragment.append(row);
+          }
+          target.replaceChildren(fragment);
+        }
+
+        function renderViewVocabulary(target, text) {
+          const fragment = document.createDocumentFragment();
+          for (const line of String(text).split(/\r\n|\r|\n/)) {
+            const row = document.createElement("div");
+            if (!line.trim()) {
+              row.className = "smj-vocab-gap";
+              row.setAttribute("aria-hidden", "true");
+            } else {
+              const bullet = /^\s*[*・-]\s+/.test(line);
+              row.className = "smj-vocab-line" + (bullet ? " is-bullet" : "");
+              renderLearningText(row, bullet ? line.replace(/^\s*[*・-]\s+/, "") : line);
+            }
+            fragment.append(row);
+          }
+          target.replaceChildren(fragment);
+        }
+
         function syncView() {
           const st = PlayerEngine.getState(), t = st.currentTrack;
           if (!viewEl("viewModal").classList.contains("is-open")) return;
@@ -5258,6 +4319,11 @@
           if (key !== viewTrackKey) {
             const old = viewEl("viewCover").querySelector("video"); if(old){old.dataset.shouldPlay="false";old.pause();}
             viewEl("viewCover").replaceChildren(buildCoverContent(t.coverPath,t.title,{showVideoBadge:false}));
+            const textFrame = viewEl("viewTextFrame");
+            textFrame.style.removeProperty("--smj-lyric-art");
+            if (t.coverPath && !Utils.isVideoCoverPath(t.coverPath)) {
+              textFrame.style.setProperty("--smj-lyric-art", "url(" + JSON.stringify(Utils.encodeMediaSrc(t.coverPath)) + ")");
+            }
             viewTrackKey = key;
           }
           const v = viewEl("viewCover").querySelector("video");
@@ -5269,9 +4335,20 @@
           viewEl("viewMute").textContent=st.settings.muted?"消音解除":"消音";
           viewEl("viewVolume").value=st.settings.volume;
           const fav=FavoriteStore.has(t.id); viewEl("viewFav").textContent=fav?"♥ お気に入り":"♡ お気に入り"; viewEl("viewFav").setAttribute("aria-pressed",String(fav));
-          viewEl("viewTabs").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.viewTab===viewTab));if(b.dataset.viewTab==="other")b.textContent=t.otherTitle||"その他";});
+          const hasOther = !!(t.other || "").trim();
+          if (viewTab === "other" && !hasOther) viewTab = "lyrics";
+          viewEl("viewTabs").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.viewTab===viewTab));if(b.dataset.viewTab==="other"){b.textContent=t.otherTitle||"その他";b.hidden=!hasOther;}});
           const content=t[viewTab]||"登録されていません。", textKey=JSON.stringify([t.id,viewTab,content]);
-          if(textKey!==viewTextKey){viewEl("viewText").textContent=content;viewEl("viewText").scrollTop=0;viewTextKey=textKey;}
+          if(textKey!==viewTextKey){
+            const target=viewEl("viewText");
+            viewEl("viewTextFrame").dataset.viewMode=viewTab;
+            target.dataset.viewMode=viewTab;
+            if(viewTab==="lyrics") renderViewLyrics(target,content);
+            else if(viewTab==="vocabulary") renderViewVocabulary(target,content);
+            else renderLearningText(target,content);
+            target.scrollTop=0;
+            viewTextKey=textKey;
+          }
         }
         function syncViewTime(){
           if(!viewEl("viewModal").classList.contains("is-open"))return;
@@ -5360,10 +4437,10 @@
           const descEl = document.createElement("p");
           if (track.description && track.description.trim()) {
             descEl.className = "track-description";
-            descEl.textContent = track.description;
+            renderLearningText(descEl, track.description);
           } else {
             descEl.className = "track-description is-empty";
-            descEl.textContent = "説明文は未登録です";
+            descEl.textContent = "技術解説は未登録です";
           }
 
           const metaRow = document.createElement("div");
@@ -5375,9 +4452,9 @@
 
           const errorTag = document.createElement("span");
           errorTag.className = "track-error-tag";
-          errorTag.textContent = "再生エラー（ファイル配置を確認）";
+          errorTag.textContent = PUBLIC_MODE ? "再生できません" : "再生エラー（ファイル配置を確認）";
 
-          metaRow.appendChild(pathTag);
+          if (!PUBLIC_MODE) metaRow.appendChild(pathTag);
           metaRow.appendChild(errorTag);
 
           info.appendChild(titleRow);
@@ -5433,6 +4510,10 @@
           lyricsBtn.appendChild(lyricsLabel);
           lyricsBtn.addEventListener("click", () => ModalUI.openLyricsModal(track.id));
 
+          actions.appendChild(playBtn);
+          actions.appendChild(favoriteBtn);
+          actions.appendChild(lyricsBtn);
+          if (!PUBLIC_MODE) {
           // Edit Button
           const editBtn = document.createElement("button");
           editBtn.type = "button";
@@ -5490,7 +4571,7 @@
           deleteBtn.addEventListener("click", () => {
             ModalUI.openConfirmModal({
               title: "楽曲の削除",
-              message: "この楽曲を一覧から削除しますか？（music / cover / object フォルダ内の実ファイルは削除されません）",
+              message: "この楽曲をJUKEBOXの一覧から削除しますか？（music / cover フォルダ内の実ファイルは削除されません）",
               highlight: track.title,
               okLabel: "削除する",
               isDanger: true,
@@ -5501,12 +4582,10 @@
             });
           });
 
-          actions.appendChild(playBtn);
-          actions.appendChild(favoriteBtn);
-          actions.appendChild(lyricsBtn);
           actions.appendChild(editBtn);
           actions.appendChild(reorderGroup);
           actions.appendChild(deleteBtn);
+          }
 
           li.appendChild(thumbWrap);
           li.appendChild(info);
@@ -5528,6 +4607,7 @@
             tab.className = "btn " + (c.id === activeCategoryId ? "btn-primary" : "btn-secondary");
             tab.style.cssText = "flex:0 0 auto; white-space:nowrap;";
             tab.textContent = c.name;
+            if (c.id !== activeCategoryId && rings.has(c.name)) tab.style.color = categoryRingColor(c.name);
             tab.setAttribute("aria-pressed", String(c.id === activeCategoryId));
             tab.onclick = () => {
               activeCategoryId = c.id;
@@ -5538,6 +4618,7 @@
             tabs.append(tab);
           }
           tabs.scrollLeft = scrollLeft;
+          if (PUBLIC_MODE) return;
           const list = document.getElementById("categoryList");
           list.replaceChildren();
           for (const c of TrackStore.getSettings().categories) {
@@ -5559,19 +4640,24 @@
                 move.onclick = () => TrackStore.moveCategory(c.id, direction);
                 item.append(move);
               }
-              const del = document.createElement("button");
-              del.type = "button";
-              del.className = "btn btn-secondary";
-              del.textContent = "削除";
-              del.setAttribute("aria-label", c.name + "を削除");
-              del.onclick = () => ModalUI.openConfirmModal({title:"カテゴリー削除", message:"楽曲は削除されません。所属先がなくなる曲はAllに移動します。", highlight:c.name, onConfirm:()=>TrackStore.deleteCategory(c.id)});
-              item.append(del);
+              if (rings.has(c.name)) {
+                name.style.color = categoryRingColor(c.name);
+                name.title = "SMJ標準カテゴリー（削除不可）";
+              } else {
+                const del = document.createElement("button");
+                del.type = "button";
+                del.className = "btn btn-secondary";
+                del.textContent = "削除";
+                del.setAttribute("aria-label", c.name + "を削除");
+                del.onclick = () => ModalUI.openConfirmModal({title:"カテゴリー削除", message:"楽曲は削除されません。所属先がなくなる曲はAllに移動します。", highlight:c.name, onConfirm:()=>TrackStore.deleteCategory(c.id)});
+                item.append(del);
+              }
             }
             list.append(item);
           }
         }
         function matchesTrackSearch(track, query) {
-          return [track.title, track.lyrics, track.description, track.otherTitle, track.other]
+          return [track.title, track.lyrics, track.description, track.vocabulary, track.otherTitle, track.other]
             .some(value => String(value ?? "").toLowerCase().includes(query));
         }
         function renderTrackList() {
@@ -5585,8 +4671,10 @@
           trackCountBadge.textContent = `${tracks.length}曲`;
           document.getElementById("categoryEmpty").hidden = !allTracks.length || tracks.length > 0;
           const hasTracks = allTracks.length > 0;
-          compactDropZone.hidden = !hasTracks;
-          emptyStateZone.hidden = hasTracks;
+          if (!PUBLIC_MODE) {
+            compactDropZone.hidden = !hasTracks;
+            emptyStateZone.hidden = hasTracks;
+          }
 
           // 既存動画ジャケットを確実に停止してから再描画
           trackListEl.querySelectorAll("video").forEach((v) => v.pause());
@@ -5606,7 +4694,7 @@
         /**
          * DOMを再構築せずに、再生状態・動画ジャケット再生/停止・共通プレーヤー表示を同期する。
          */
-        function syncPlaybackVisuals() {
+        function syncPlaybackVisuals() { syncScience();
           const state = PlayerEngine.getState();
           const tracks = TrackStore.getTracks();
           const hasTracks = tracks.length > 0;
@@ -5720,8 +4808,8 @@
                 ? "再生エラー"
                 : "一時停止中";
           } else {
-            playerTitleEl.textContent = hasTracks ? "楽曲が選択されていません" : "楽曲を登録してください";
-            playerSubEl.textContent = hasTracks ? "一覧または再生ボタンから再生" : "MP3 / MP4 を追加して楽しめます";
+            playerTitleEl.textContent = hasTracks ? "楽曲が選択されていません" : PUBLIC_MODE ? "楽曲がありません" : "楽曲を登録してください";
+            playerSubEl.textContent = hasTracks ? "一覧または再生ボタンから再生" : PUBLIC_MODE ? "—" : "MP3 / MP4 を追加して楽しめます";
           }
 
           const plipNow = document.getElementById("footer-now-playing");
@@ -5772,7 +4860,6 @@
           volMuteIcon.toggleAttribute("hidden", !isMuted);
           volumeBar.value = isMuted ? "0" : String(state.settings.volume);
           syncView();
-          ScienceMapUI.syncPlayback();
         }
 
         function syncTimeUI() {
@@ -5869,6 +4956,7 @@
             renderTrackList();
             searchInput.focus();
           });
+          if (!PUBLIC_MODE) {
           document.getElementById("categoryForm").addEventListener("submit", e => {
             e.preventDefault();
             const input = document.getElementById("categoryName");
@@ -5896,6 +4984,16 @@
             StorageService.downloadJson(TrackStore.getTracks(), TrackStore.getSettings());
             StorageService.downloadPlaylist(TrackStore.getTracks());
             ToastUI.show(`${CONFIG.EXPORT_FILENAME} と playlist.json の保存を開始しました。`, "success", 3000);
+          });
+
+          document.getElementById("publicExportBtn").addEventListener("click", () => {
+            if (!StorageService.downloadPublicPage()) {
+              ToastUI.show("公開版の出力準備に失敗しました。再読み込みしてお試しください。","error");
+              return;
+            }
+            StorageService.downloadJson(TrackStore.getTracks(), TrackStore.getSettings());
+            StorageService.downloadPlaylist(TrackStore.getTracks());
+            ToastUI.show("index.html・smj.json・playlist.json の保存を開始しました。","success",4500);
           });
 
           audioFileInput.addEventListener("change", () => {
@@ -5962,6 +5060,12 @@
             }
           });
 
+          } else {
+            // 公開版にファイルを落としてもブラウザが離脱しないようにする。
+            for (const type of ["dragover","drop"]) window.addEventListener(type,e => {
+              if (e.dataTransfer && Array.from(e.dataTransfer.types).includes("Files")) e.preventDefault();
+            });
+          }
           playerCoverEl.addEventListener("click", openView);
           // Common Player Controls
           playPauseBtn.addEventListener("click", () => PlayerEngine.toggleCurrentPlayPause(activeCategoryId));
@@ -6011,626 +5115,211 @@
           window.addEventListener("resize", updatePlayerHeightVar);
         }
 
-        /* =========================================================================
-         * 8.5 SCIENCE MAP UI (World Map, Tech Objects, Layout Edit, Unplaced Tray)
-         * ========================================================================= */
-        const ScienceMapUI = (() => {
-          const tabScienceMap = document.getElementById("tabScienceMap");
-          const tabJukebox = document.getElementById("tabJukebox");
-          const scienceMapView = document.getElementById("scienceMapView");
-          const jukeboxView = document.getElementById("jukeboxView");
-          const smjPlacedBadge = document.getElementById("smjPlacedBadge");
-          const smjJukeboxCountBadge = document.getElementById("smjJukeboxCountBadge");
-
-          const modeViewBtn = document.getElementById("smjModeViewBtn");
-          const modeEditBtn = document.getElementById("smjModeEditBtn");
-          const mapStatusEl = document.getElementById("smjMapStatus");
-          const mapStageEl = document.getElementById("smjMapStage");
-          const mapBgImg = document.getElementById("smjMapBg");
-          const mapBgFallback = document.getElementById("smjMapBgFallback");
-          const mapObjectsEl = document.getElementById("smjMapObjects");
-          const mapLegendEl = document.getElementById("smjMapLegend");
-
-          const editInspectorEl = document.getElementById("smjEditInspector");
-          const inspectorTitleEl = document.getElementById("smjInspectorTitle");
-          const inspectorCoordsEl = document.getElementById("smjInspectorCoords");
-          const inspectorControlsEl = document.getElementById("smjInspectorControls");
-          const inspectorCategoryEl = document.getElementById("smjInspectorCategory");
-          const inspectorNewEl = document.getElementById("smjInspectorNew");
-          const inspectorEditBtn = document.getElementById("smjInspectorEditBtn");
-          const inspectorUnplaceBtn = document.getElementById("smjInspectorUnplaceBtn");
-
-          const unplacedCountEl = document.getElementById("smjUnplacedCount");
-          const unplacedListEl = document.getElementById("smjUnplacedList");
-          const unplacedEmptyEl = document.getElementById("smjUnplacedEmpty");
-
-          let activeView = "map"; // 初期表示タブは SCIENCE MAP
-          let mapMode = "view";   // "view" | "edit"
-          let selectedTrackId = null;
-          let isDragging = false;
-          const detectedRatios = new Map();
-
-          function setActiveView(viewName) {
-            activeView = viewName === "jukebox" ? "jukebox" : "map";
-            const isMap = activeView === "map";
-            tabScienceMap.setAttribute("aria-selected", String(isMap));
-            tabJukebox.setAttribute("aria-selected", String(!isMap));
-            scienceMapView.hidden = !isMap;
-            jukeboxView.hidden = isMap;
+        
+        let editing=false, selected="", drag=null;
+        function syncScience(){
+          const state=PlayerEngine.getState();
+          sm("smPanel").querySelectorAll(".smNode").forEach(el=>{
+            el.classList.toggle("live",state.isPlaying && el.dataset.song===state.currentTrackId);
+          });
+        }
+        function selectScience(id){
+          if (PUBLIC_MODE) return;
+          selected=id;
+          sm("smPick").value=id;
+          const t=TrackStore.getTrackById(id), m=scienceData(t?.science);
+          sm("smPanel").querySelectorAll(".smNode").forEach(el=>el.classList.toggle("chosen",editing&&el.dataset.song===id));
+          sm("smEdit").disabled=!t;
+          sm("smBack").disabled=m.x===null;
+          sm("smSize").textContent=t?Math.round(m.size*10)/10+"%":"";
+        }
+        function layoutNode(el,m){
+          const r=sm("smLayer").getBoundingClientRect();
+          if(!r.width||!r.height)return;
+          const w=Math.min(r.height,Math.max(30,m.size*r.width/100));
+          el.style.width=w+"px";
+          el.style.left=clamp(m.x*r.width/100,w/2,r.width-w/2)+"px";
+          el.style.top=clamp(m.y*r.height/100,w/2,r.height-w/2)+"px";
+        }
+        function buildSegmentedRing(colors) {
+          const ns = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(ns,"svg");
+          svg.setAttribute("class","smRing");
+          svg.setAttribute("viewBox","0 0 100 30");
+          svg.setAttribute("preserveAspectRatio","none");
+          svg.setAttribute("aria-hidden","true");
+          const length = 100 / colors.length;
+          for (const [index,color] of colors.entries()) {
+            const segment = document.createElementNS(ns,"ellipse");
+            for (const [name,value] of Object.entries({cx:50,cy:15,rx:47,ry:12,pathLength:100,fill:"none",stroke:color,"stroke-width":2,"vector-effect":"non-scaling-stroke","stroke-dasharray":length+" "+(100-length),"stroke-dashoffset":-index*length})) segment.setAttribute(name,String(value));
+            segment.style.filter = "drop-shadow(0 0 3px "+color+")";
+            svg.append(segment);
           }
-
-          function setMapMode(nextMode) {
-            mapMode = nextMode === "edit" ? "edit" : "view";
-            const isEdit = mapMode === "edit";
-            modeViewBtn.classList.toggle("is-active", !isEdit);
-            modeViewBtn.setAttribute("aria-pressed", String(!isEdit));
-            modeEditBtn.classList.toggle("is-active", isEdit);
-            modeEditBtn.setAttribute("aria-pressed", String(isEdit));
-            mapStageEl.classList.toggle("is-edit", isEdit);
-
-            if (isEdit) {
-              const placed = TrackStore.getTracks().filter((t) => t.mapPlaced);
-              if (!selectedTrackId || !placed.some((t) => t.id === selectedTrackId)) {
-                selectedTrackId = placed[0] ? placed[0].id : null;
+          return svg;
+        }
+        function renderScience(){
+          const layer=sm("smLayer"), shelf=sm("smShelf"), pick=sm("smPick"), tracks=TrackStore.getTracks();
+          const categories=TrackStore.getSettings().categories;
+          drag=null;
+          layer.replaceChildren(); shelf.replaceChildren(); pick?.replaceChildren();
+          for(const t of tracks){
+            const m=scienceData(t.science), placed=m.x!==null;
+            pick?.add(new Option((placed?"":"未配置 · ")+t.title,t.id));
+            const el=document.createElement("button");
+            const names=categoryNamesFor(t.categoryIds,categories);
+            const colors=names.length?names.map(categoryRingColor):[rings.get("その他")];
+            el.className="smNode"; el.dataset.song=t.id; el.title=t.title+" ｜ "+(names.join("・")||"未分類");
+            el.setAttribute("aria-label",el.title);
+            el.style.setProperty("--ring",colors[0]);
+            el.innerHTML='<svg viewBox="0 0 40 48" aria-hidden="true"><path fill="currentColor" stroke="#082139" d="M20 45Q3 25 3 19a17 17 0 1 1 34 0Q37 25 20 45Z"/><circle cx="20" cy="19" r="10" fill="#102136"/><path d="M17 13v12l10-6Z" fill="white"/></svg>';
+            if(m.path){
+              const img=new Image(),pin=el.firstChild;
+              img.alt=""; img.draggable=false;
+              img.onload=()=>pin.replaceWith(img);
+              img.onerror=()=>el.title+=" ｜ 画像なし "+m.path;
+              img.src="object/"+encodeURIComponent(m.path.slice(7));
+            }
+            if(colors.length>1){
+              el.classList.add("multi-ring");
+              el.prepend(buildSegmentedRing(colors));
+            }
+            if(m.fresh)el.appendChild(document.createElement("b")).textContent="NEW!";
+            if(placed){
+              if (!PUBLIC_MODE) for(const corner of ["tl","tr","bl","br"]){
+                const handle=document.createElement("span");
+                handle.className="smResizeHandle "+corner;
+                handle.dataset.corner=corner;
+                handle.setAttribute("aria-hidden","true");
+                el.appendChild(handle);
               }
+              layer.append(el);layoutNode(el,m);
             }
-            render();
-          }
-
-          function getEffectiveRatio(track) {
-            if (detectedRatios.has(track.id)) {
-              return detectedRatios.get(track.id);
-            }
-            return Number.isFinite(track.mapRatio) && track.mapRatio > 0 ? track.mapRatio : 1;
-          }
-
-          function clampPosition(x, y, w, ratio) {
-            const rect = mapStageEl.getBoundingClientRect();
-            const stageW = rect.width || 1648;
-            const stageH = rect.height || 928;
-            const h = (w * stageW) / stageH / ratio;
-            return {
-              x: Utils.clamp(x, w / 2, 100 - w / 2),
-              y: Utils.clamp(y, Math.min(50, h / 2), Math.max(50, 100 - h / 2))
+            else{el.appendChild(document.createElement("span")).textContent=t.title;shelf.append(el)}
+            el.onclick=e=>{
+              e.stopPropagation();
+              if(editing)selectScience(t.id);
+              else selectTrackForView(t.id,"default");
             };
-          }
-
-          function applyObjectStyle(el, x, y, w, ratio, color) {
-            el.style.left = `${x}%`;
-            el.style.top = `${y}%`;
-            el.style.setProperty("--w", `${w}%`);
-            el.style.setProperty("--ratio", String(ratio));
-            el.style.setProperty("--c", color);
-          }
-
-          function buildObjectVisual(track, catColor) {
-            const createPinNode = () => {
-              const pinWrap = document.createElement("div");
-              pinWrap.className = "smj-default-pin";
-              pinWrap.appendChild(Utils.createDefaultPinSvg(catColor));
-              return pinWrap;
-            };
-
-            if (!track.objectPath) {
-              return createPinNode();
-            }
-
-            const img = document.createElement("img");
-            img.className = "smj-obj-img";
-            img.alt = "";
-            img.draggable = false;
-            img.src = Utils.encodeMediaSrc(track.objectPath);
-
-            img.addEventListener("load", () => {
-              if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-                const ratio = img.naturalWidth / img.naturalHeight;
-                detectedRatios.set(track.id, ratio);
-                const parentObj = img.closest(".smj-map-obj");
-                if (parentObj) {
-                  parentObj.style.setProperty("--ratio", String(ratio));
-                }
+            if (PUBLIC_MODE) continue;
+            el.onpointerdown=e=>{
+              if(!editing||e.button!==0||drag)return;
+              selectScience(t.id);
+              const r=el.getBoundingClientRect();
+              const corner=placed?e.target.closest(".smResizeHandle")?.dataset.corner:null;
+              drag={id:t.id,p:e.pointerId,x:e.clientX,y:e.clientY,dx:placed?r.left+r.width/2-e.clientX:0,dy:placed?r.top+r.height/2-e.clientY:0};
+              if(corner){
+                drag.resize={el,corner,startSize:m.size,size:m.size,mapWidth:layer.getBoundingClientRect().width};
+                e.preventDefault();
               }
-            });
-
-            img.addEventListener("error", () => {
-              const parent = img.parentNode;
-              if (!parent) return;
-              parent.replaceChild(createPinNode(), img);
-            });
-
-            return img;
-          }
-
-          function startObjectDrag(e, track, el, corner) {
-            e.preventDefault();
-            e.stopPropagation();
-            selectedTrackId = track.id;
-            isDragging = true;
-
-            // 選択枠の即時更新（再構築前にドラッグ対象を保持）
-            mapObjectsEl.querySelectorAll(".smj-map-obj").forEach((node) => {
-              node.classList.toggle("is-selected", node.dataset.trackId === track.id);
-            });
-
-            const rect = mapStageEl.getBoundingClientRect();
-            const startClientX = e.clientX;
-            const startClientY = e.clientY;
-            const origX = Number.isFinite(track.mapX) ? track.mapX : 50;
-            const origY = Number.isFinite(track.mapY) ? track.mapY : 50;
-            const origW = Number.isFinite(track.mapW) ? track.mapW : CONFIG.DEFAULT_MAP_WIDTH;
-            const ratio = getEffectiveRatio(track);
-            const cat = Utils.getMapCategory(track.mapCategory);
-
-            let draftX = origX;
-            let draftY = origY;
-            let draftW = origW;
-            let changed = false;
-
-            try {
               el.setPointerCapture(e.pointerId);
-            } catch (_) {}
-
-            const onMove = (ev) => {
-              if (ev.pointerId !== e.pointerId) return;
-              const dx = ((ev.clientX - startClientX) / (rect.width || 1)) * 100;
-              const dy = ((ev.clientY - startClientY) / (rect.height || 1)) * 100;
-              if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) changed = true;
-
-              if (corner) {
-                const ax = corner.endsWith("r") ? 1 : -1;
-                const ay = corner.startsWith("b") ? 1 : -1;
-                const dw = dx * ax + dy * ay * ((rect.height || 1) / (rect.width || 1)) * ratio;
-                draftW = Utils.clamp(origW + dw, CONFIG.MIN_MAP_WIDTH, CONFIG.MAX_MAP_WIDTH);
-              } else {
-                draftX = origX + dx;
-                draftY = origY + dy;
-              }
-
-              const clamped = clampPosition(draftX, draftY, draftW, ratio);
-              draftX = clamped.x;
-              draftY = clamped.y;
-
-              applyObjectStyle(el, draftX, draftY, draftW, ratio, cat.color);
-              inspectorTitleEl.textContent = track.title;
-              inspectorCoordsEl.textContent = `地図幅の ${draftW.toFixed(1)}% ／ 位置 X:${draftX.toFixed(1)}%, Y:${draftY.toFixed(1)}%`;
             };
-
-            const onEnd = (ev) => {
-              if (ev.pointerId !== e.pointerId) return;
-              el.removeEventListener("pointermove", onMove);
-              el.removeEventListener("pointerup", onEnd);
-              el.removeEventListener("pointercancel", onEnd);
-              isDragging = false;
-
-              if (changed || Math.abs((track.mapRatio || 1) - ratio) > 0.01) {
-                TrackStore.updateTrackMapLayout(track.id, {
-                  mapX: draftX,
-                  mapY: draftY,
-                  mapW: draftW,
-                  mapRatio: ratio
-                });
-              } else {
-                render();
+            el.onpointermove=e=>{
+              if(!drag||drag.p!==e.pointerId)return;
+              if(drag.resize){
+                const rs=drag.resize;
+                if(!rs.mapWidth)return;
+                const sx=rs.corner.endsWith("r")?1:-1;
+                const sy=rs.corner.startsWith("b")?1:-1;
+                // 対角方向への移動量を地図幅の割合に換算。中心を基準に等比拡大・縮小。
+                const delta=(sx*(e.clientX-drag.x)+sy*(e.clientY-drag.y))*100/rs.mapWidth;
+                rs.size=clamp(Math.round((rs.startSize+delta)*10)/10,3,32);
+                layoutNode(el,{...m,size:rs.size});
+                sm("smSize").textContent=rs.size+"%";
+                return;
               }
+              if(!drag.ghost){
+                if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;
+                drag.ghost=el.cloneNode(true);
+                drag.ghost.querySelectorAll("span").forEach(node=>node.remove());
+                Object.assign(drag.ghost.style,{pointerEvents:"none",opacity:".8",zIndex:10});
+                layer.append(drag.ghost);
+              }
+              layoutNode(drag.ghost,{...m,...point(e,drag)});
             };
-
-            el.addEventListener("pointermove", onMove);
-            el.addEventListener("pointerup", onEnd);
-            el.addEventListener("pointercancel", onEnd);
-          }
-
-          function placeTrackOnMap(trackId) {
-            const track = TrackStore.getTrackById(trackId);
-            if (!track) return;
-            const placedCount = TrackStore.getTracks().filter((t) => t.mapPlaced).length;
-            const col = placedCount % 5;
-            const row = Math.floor(placedCount / 5) % 4;
-            const defaultX = 22 + col * 14;
-            const defaultY = 30 + row * 16;
-
-            selectedTrackId = track.id;
-            mapMode = "edit";
-            modeViewBtn.classList.remove("is-active");
-            modeViewBtn.setAttribute("aria-pressed", "false");
-            modeEditBtn.classList.add("is-active");
-            modeEditBtn.setAttribute("aria-pressed", "true");
-            mapStageEl.classList.add("is-edit");
-
-            TrackStore.updateTrackMapLayout(track.id, {
-              mapPlaced: true,
-              mapX: defaultX,
-              mapY: defaultY,
-              mapW: track.mapW || CONFIG.DEFAULT_MAP_WIDTH
-            });
-            ToastUI.show(`「${track.title}」を地図に配置しました。ドラッグで位置・サイズを調整できます。`, "success", 3200);
-          }
-
-          function syncInspector() {
-            const isEdit = mapMode === "edit";
-            editInspectorEl.hidden = !isEdit;
-            if (!isEdit) return;
-
-            const selected = selectedTrackId ? TrackStore.getTrackById(selectedTrackId) : null;
-            if (!selected || !selected.mapPlaced) {
-              selectedTrackId = null;
-              inspectorTitleEl.textContent = "配置済みオブジェクトを選択してください";
-              inspectorCoordsEl.textContent = "地図上のオブジェクトをクリックして選択するか、下の「未配置オブジェクト置き場」から配置できます";
-              inspectorControlsEl.hidden = true;
-              return;
-            }
-
-            inspectorTitleEl.textContent = selected.title;
-            inspectorCoordsEl.textContent = `地図幅の ${(selected.mapW || CONFIG.DEFAULT_MAP_WIDTH).toFixed(1)}% ／ 位置 X:${(selected.mapX ?? 50).toFixed(1)}%, Y:${(selected.mapY ?? 50).toFixed(1)}%`;
-            inspectorCategoryEl.value = Utils.normalizeMapCategory(selected.mapCategory);
-            inspectorNewEl.checked = selected.isNew === true;
-            inspectorControlsEl.hidden = false;
-          }
-
-          function renderUnplacedTray(allTracks, unplacedTracks) {
-            unplacedCountEl.textContent = `${unplacedTracks.length}曲`;
-            unplacedListEl.replaceChildren();
-
-            if (allTracks.length === 0) {
-              unplacedEmptyEl.hidden = false;
-              unplacedEmptyEl.replaceChildren();
-              const msg = document.createElement("div");
-              msg.textContent = "まだ楽曲が登録されていません。「楽曲を追加」または「JSON読込」から楽曲を登録すると、ここに未配置オブジェクトとして表示されます。";
-              const actions = document.createElement("div");
-              actions.className = "smj-tray-empty-actions";
-
-              const addBtn = document.createElement("button");
-              addBtn.type = "button";
-              addBtn.className = "btn btn-primary";
-              addBtn.textContent = "楽曲を追加";
-              addBtn.addEventListener("click", () => {
-                audioFileInput.value = "";
-                audioFileInput.click();
-              });
-
-              const importBtn = document.createElement("button");
-              importBtn.type = "button";
-              importBtn.className = "btn btn-secondary";
-              importBtn.textContent = "JSON読込";
-              importBtn.addEventListener("click", () => {
-                jsonFileInput.value = "";
-                jsonFileInput.click();
-              });
-
-              const toJukeboxBtn = document.createElement("button");
-              toJukeboxBtn.type = "button";
-              toJukeboxBtn.className = "btn btn-secondary";
-              toJukeboxBtn.textContent = "JUKEBOXタブを開く";
-              toJukeboxBtn.addEventListener("click", () => setActiveView("jukebox"));
-
-              actions.append(addBtn, importBtn, toJukeboxBtn);
-              unplacedEmptyEl.append(msg, actions);
-              return;
-            }
-
-            if (unplacedTracks.length === 0) {
-              unplacedEmptyEl.hidden = false;
-              unplacedEmptyEl.textContent = "すべての楽曲が SCIENCE MAP に配置されています。配置編集モードから未配置に戻すこともできます。";
-              return;
-            }
-
-            unplacedEmptyEl.hidden = true;
-            const frag = document.createDocumentFragment();
-            for (const track of unplacedTracks) {
-              const cat = Utils.getMapCategory(track.mapCategory);
-              const card = document.createElement("div");
-              card.className = "smj-tray-card";
-              card.dataset.trackId = track.id;
-
-              const thumb = document.createElement("div");
-              thumb.className = "smj-tray-thumb";
-              if (track.objectPath) {
-                const img = document.createElement("img");
-                img.alt = "";
-                img.loading = "lazy";
-                img.src = Utils.encodeMediaSrc(track.objectPath);
-                img.addEventListener("error", () => {
-                  thumb.replaceChildren(Utils.createDefaultPinSvg(cat.color));
-                });
-                thumb.appendChild(img);
-              } else {
-                thumb.appendChild(Utils.createDefaultPinSvg(cat.color));
-              }
-
-              const meta = document.createElement("div");
-              meta.className = "smj-tray-meta";
-
-              const nameRow = document.createElement("div");
-              nameRow.className = "smj-tray-name-row";
-              const nameEl = document.createElement("span");
-              nameEl.className = "smj-tray-name";
-              nameEl.textContent = track.title;
-              nameEl.title = track.title;
-              nameRow.appendChild(nameEl);
-              if (track.isNew) {
-                const newPill = document.createElement("span");
-                newPill.className = "smj-tray-new";
-                newPill.textContent = "New!";
-                nameRow.appendChild(newPill);
-              }
-
-              const catRow = document.createElement("div");
-              catRow.className = "smj-tray-cat";
-              const dot = document.createElement("span");
-              dot.className = "smj-cat-dot";
-              dot.style.background = cat.color;
-              const catLabel = document.createElement("span");
-              catLabel.textContent = `${cat.label}${track.objectPath ? "" : "・ピン表示"}`;
-              catRow.append(dot, catLabel);
-
-              const actions = document.createElement("div");
-              actions.className = "smj-tray-actions";
-
-              const placeBtn = document.createElement("button");
-              placeBtn.type = "button";
-              placeBtn.className = "smj-mini-btn smj-mini-btn--place";
-              placeBtn.textContent = "地図に配置";
-              placeBtn.addEventListener("click", () => placeTrackOnMap(track.id));
-
-              const playBtn = document.createElement("button");
-              playBtn.type = "button";
-              playBtn.className = "smj-mini-btn";
-              playBtn.textContent = "再生";
-              playBtn.addEventListener("click", () => selectTrackForView(track.id, "default"));
-
-              const editBtn = document.createElement("button");
-              editBtn.type = "button";
-              editBtn.className = "smj-mini-btn";
-              editBtn.textContent = "編集";
-              editBtn.addEventListener("click", () => ModalUI.openEditModal(track.id));
-
-              actions.append(placeBtn, playBtn, editBtn);
-              meta.append(nameRow, catRow, actions);
-              card.append(thumb, meta);
-              frag.appendChild(card);
-            }
-            unplacedListEl.appendChild(frag);
-          }
-
-          function syncPlayback() {
-            const state = PlayerEngine.getState();
-            const tracks = TrackStore.getTracks();
-            const placedCount = tracks.filter((t) => t.mapPlaced).length;
-            const unplacedCount = tracks.length - placedCount;
-
-            mapObjectsEl.querySelectorAll(".smj-map-obj").forEach((el) => {
-              const id = el.dataset.trackId;
-              const isCurrent = id === state.currentTrackId;
-              const isPlayingNow = isCurrent && state.isPlaying;
-              el.classList.toggle("is-current", isCurrent);
-              el.classList.toggle("is-playing", isPlayingNow);
-            });
-
-            unplacedListEl.querySelectorAll(".smj-tray-card").forEach((card) => {
-              const isPlayingNow = card.dataset.trackId === state.currentTrackId && state.isPlaying;
-              card.classList.toggle("is-playing", isPlayingNow);
-            });
-
-            if (state.isPlaying && state.currentTrack) {
-              const prefix = state.hostRandom ? "♪ シンボルからランダム再生中：" : "♪ 再生中：";
-              mapStatusEl.replaceChildren();
-              const strong = document.createElement("strong");
-              strong.textContent = `${prefix}${state.currentTrack.title}`;
-              mapStatusEl.appendChild(strong);
-            } else if (mapMode === "edit") {
-              mapStatusEl.textContent = `配置編集モード｜配置済み ${placedCount} 曲・未配置 ${unplacedCount} 曲（ドラッグ移動・四隅リサイズ）`;
-            } else if (placedCount === 0) {
-              mapStatusEl.textContent = tracks.length > 0
-                ? "下の「未配置オブジェクト置き場」から楽曲を地図へ配置できます"
-                : "楽曲を追加して SCIENCE MAP に未来技術の世界を広げていきましょう";
-            } else {
-              mapStatusEl.textContent = `鑑賞モード｜配置済み ${placedCount} 曲（技術オブジェクトをクリックして再生）`;
-            }
-          }
-
-          function render() {
-            if (isDragging) return;
-            const allTracks = TrackStore.getTracks();
-            const placedTracks = allTracks.filter((t) => t.mapPlaced);
-            const unplacedTracks = allTracks.filter((t) => !t.mapPlaced);
-
-            smjPlacedBadge.textContent = `${placedTracks.length}/${allTracks.length}`;
-            smjJukeboxCountBadge.textContent = `${allTracks.length}曲`;
-
-            if (selectedTrackId && !placedTracks.some((t) => t.id === selectedTrackId)) {
-              selectedTrackId = null;
-            }
-
-            mapObjectsEl.replaceChildren();
-            const frag = document.createDocumentFragment();
-            const isEdit = mapMode === "edit";
-
-            for (const track of placedTracks) {
-              const cat = Utils.getMapCategory(track.mapCategory);
-              const ratio = getEffectiveRatio(track);
-              const el = document.createElement("div");
-              el.className = "smj-map-obj" + (isEdit && selectedTrackId === track.id ? " is-selected" : "");
-              el.dataset.trackId = track.id;
-              el.tabIndex = 0;
-              el.setAttribute("role", "button");
-              el.setAttribute("aria-label", isEdit ? `${track.title} を選択して配置編集` : `${track.title} を再生または一時停止`);
-              el.title = track.title;
-
-              applyObjectStyle(
-                el,
-                Number.isFinite(track.mapX) ? track.mapX : 50,
-                Number.isFinite(track.mapY) ? track.mapY : 50,
-                Number.isFinite(track.mapW) ? track.mapW : CONFIG.DEFAULT_MAP_WIDTH,
-                ratio,
-                cat.color
-              );
-
-              const halo = document.createElement("div");
-              halo.className = "smj-halo";
-              const visual = buildObjectVisual(track, cat.color);
-              const playTag = document.createElement("span");
-              playTag.className = "smj-playing-tag";
-              playTag.textContent = "♪";
-
-              const label = document.createElement("span");
-              label.className = "smj-obj-label";
-              label.textContent = track.title;
-
-              el.append(halo, visual, playTag, label);
-
-              if (track.isNew) {
-                const newBadge = document.createElement("span");
-                newBadge.className = "smj-new-badge";
-                newBadge.textContent = "New!";
-                el.appendChild(newBadge);
-              }
-
-              if (isEdit && selectedTrackId === track.id) {
-                for (const corner of ["tl", "tr", "bl", "br"]) {
-                  const handle = document.createElement("span");
-                  handle.className = `smj-handle ${corner}`;
-                  handle.dataset.corner = corner;
-                  el.appendChild(handle);
+            el.onlostpointercapture=el.onpointercancel=el.onpointerup=e=>{
+              if(!drag||drag.p!==e.pointerId)return;
+              const d=drag;drag=null;
+              if(d.resize){
+                if(e.type==="pointerup"&&d.resize.size!==d.resize.startSize){
+                  TrackStore.placeScience(t.id,{size:d.resize.size});
+                }else{
+                  layoutNode(el,m);
+                  selectScience(t.id);
                 }
+                return;
               }
-
-              el.addEventListener("pointerdown", (e) => {
-                if (mapMode !== "edit" || e.button !== 0) return;
-                const corner = e.target && e.target.dataset ? e.target.dataset.corner : undefined;
-                startObjectDrag(e, track, el, corner);
-              });
-
-              el.addEventListener("click", (e) => {
-                e.stopPropagation();
-                if (mapMode === "edit") {
-                  if (selectedTrackId !== track.id) {
-                    selectedTrackId = track.id;
-                    render();
-                  }
-                } else {
-                  selectTrackForView(track.id, "default");
-                }
-              });
-
-              el.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  if (mapMode === "edit") {
-                    selectedTrackId = track.id;
-                    render();
-                  } else {
-                    selectTrackForView(track.id, "default");
-                  }
-                }
-              });
-
-              frag.appendChild(el);
-            }
-
-            mapObjectsEl.appendChild(frag);
-            syncInspector();
-            renderUnplacedTray(allTracks, unplacedTracks);
-            syncPlayback();
-          }
-
-          function init() {
-            // 凡例とインスペクター選択肢を初期化
-            mapLegendEl.replaceChildren();
-            inspectorCategoryEl.replaceChildren();
-            for (const cat of CONFIG.MAP_CATEGORIES) {
-              const item = document.createElement("span");
-              item.className = "smj-legend-item";
-              const dot = document.createElement("span");
-              dot.className = "smj-cat-dot";
-              dot.style.background = cat.color;
-              item.append(dot, document.createTextNode(cat.label));
-              mapLegendEl.appendChild(item);
-
-              const opt = document.createElement("option");
-              opt.value = cat.id;
-              opt.textContent = cat.label;
-              inspectorCategoryEl.appendChild(opt);
-            }
-
-            // 外部背景画像 map/world.webp の安全な読み込み監視
-            const showBgFallback = () => {
-              mapBgImg.classList.add("is-missing");
-              mapBgFallback.hidden = false;
+              if(!d.ghost)return;
+              d.ghost.remove();
+              const pos=point(e,d);
+              if(e.type==="pointerup"&&[pos.x,pos.y].every(v=>v>=0&&v<=100))TrackStore.placeScience(t.id,pos);
             };
-            const hideBgFallback = () => {
-              mapBgImg.classList.remove("is-missing");
-              mapBgFallback.hidden = true;
-            };
-            mapBgImg.addEventListener("load", () => {
-              if (mapBgImg.naturalWidth > 0) hideBgFallback();
-              else showBgFallback();
-            });
-            mapBgImg.addEventListener("error", showBgFallback);
-            if (mapBgImg.complete) {
-              if (mapBgImg.naturalWidth > 0) hideBgFallback();
-              else showBgFallback();
-            }
-
-            // タブ切替（SCIENCE MAP / JUKEBOX）
-            tabScienceMap.addEventListener("click", () => setActiveView("map"));
-            tabJukebox.addEventListener("click", () => setActiveView("jukebox"));
-
-            // 鑑賞モード / 配置編集切替
-            modeViewBtn.addEventListener("click", () => setMapMode("view"));
-            modeEditBtn.addEventListener("click", () => setMapMode("edit"));
-
-            // 背景クリックで編集時の選択解除
-            mapStageEl.addEventListener("click", (e) => {
-              if (mapMode === "edit" && e.target === mapObjectsEl && selectedTrackId) {
-                selectedTrackId = null;
-                render();
-              }
-            });
-
-            // インスペクターのクイック操作
-            inspectorCategoryEl.addEventListener("change", () => {
-              if (!selectedTrackId) return;
-              TrackStore.updateTrackMapLayout(selectedTrackId, { mapCategory: inspectorCategoryEl.value });
-            });
-            inspectorNewEl.addEventListener("change", () => {
-              if (!selectedTrackId) return;
-              TrackStore.updateTrackMapLayout(selectedTrackId, { isNew: inspectorNewEl.checked });
-            });
-            inspectorEditBtn.addEventListener("click", () => {
-              if (selectedTrackId) ModalUI.openEditModal(selectedTrackId);
-            });
-            inspectorUnplaceBtn.addEventListener("click", () => {
-              if (!selectedTrackId) return;
-              const track = TrackStore.getTrackById(selectedTrackId);
-              if (!track) return;
-              TrackStore.updateTrackMapLayout(track.id, { mapPlaced: false });
-              selectedTrackId = null;
-              ToastUI.show(`「${track.title}」を未配置オブジェクト置き場へ戻しました。`, "info", 2800);
-            });
-
-            setActiveView("map");
           }
-
-          return {
-            init,
-            render,
-            syncPlayback
+          sm("smCount").textContent=layer.childElementCount+" / "+tracks.length+" 曲配置";
+          if (PUBLIC_MODE) {
+            const hasShelf = shelf.childElementCount > 0;
+            shelf.hidden = !hasShelf;
+            sm("smShelfTitle").hidden = !hasShelf;
+            sm("smHint").textContent = tracks.length ? "光輪を押して再生・一時停止できます。" : "";
+          } else {
+          if(!shelf.childElementCount)shelf.textContent=tracks.length?"すべて配置済みです。":"「＋ 楽曲追加」または JUKEBOX の JSON 読込から始めましょう。";
+          sm("smHint").textContent=!tracks.length?"音楽で巡る科学技術博覧会へようこそ。楽曲を登録して、未来の地図を描きましょう。":editing?"曲を選んで地図をタップ、またはドラッグで配置・移動。選んだオブジェクトの四隅をドラッグして大きさを調整できます。":"光輪や置き場の曲を押して再生・一時停止。配置編集で地図に追加できます。";
+          selectScience(TrackStore.getTrackById(selected)?selected:tracks[0]?.id||"");
+          }
+          syncScience();
+        }
+        function point(e,d={dx:0,dy:0}){
+          const r=sm("smLayer").getBoundingClientRect();
+          return {x:100*(e.clientX+d.dx-r.left)/r.width,y:100*(e.clientY+d.dy-r.top)/r.height};
+        }
+        function initScience(){
+          for(const [name,color] of rings){
+            const key=sm("smKey").appendChild(document.createElement("span"));
+            key.style.color=color; key.textContent="◎ "+name;
+          }
+          const customKey=sm("smKey").appendChild(document.createElement("span"));
+          customKey.style.color=customRingColor; customKey.textContent="◎ 自由カテゴリー";
+          sm("smWorld").onerror=()=>{sm("smStage").classList.add("fallback");sm("smMissing").hidden=false};
+          sm("smWorld").src="map/world.webp";
+          new ResizeObserver(()=>{
+            for(const el of sm("smLayer").children)if(el!==drag?.ghost&&el!==drag?.resize?.el)layoutNode(el,scienceData(TrackStore.getTrackById(el.dataset.song)?.science));
+          }).observe(sm("smLayer"));
+          sm("smMap").onclick=sm("smBox").onclick=e=>{
+            const map=e.currentTarget===sm("smMap");
+            sm("smMap").setAttribute("aria-pressed",String(map));
+            sm("smBox").setAttribute("aria-pressed",String(!map));
+            sm("smPanel").hidden=!map; sm("smList").hidden=map;
+            if(map)renderScience();
           };
-        })();
+          if (!PUBLIC_MODE) {
+          sm("smMode").onclick=()=>{
+            editing=!editing;
+            sm("smPanel").classList.toggle("editing",editing);
+            sm("smTools").hidden=!editing;
+            sm("smMode").setAttribute("aria-pressed",String(editing));
+            sm("smMode").textContent=editing?"編集完了":"配置編集";
+            renderScience();
+          };
+          sm("smLayer").onclick=e=>{if(editing&&e.target===sm("smLayer")&&selected)TrackStore.placeScience(selected,point(e))};
+          sm("smPick").onchange=e=>selectScience(e.target.value);
+          sm("smAdd").onclick=()=>sm("addTrackBtn").click();
+          sm("smEdit").onclick=()=>ModalUI.openEditModal(selected);
+          sm("smBack").onclick=()=>TrackStore.placeScience(selected,{x:null,y:null});
+          }
+          TrackStore.subscribe(type=>{if(type!=="settings"){drag=null;renderScience()}});
+          renderScience();
+        }
 
-        function init() {
-          ModalUI.initEvents();
+        async function init() {
+          ModalUI.initEvents(); initScience();
           bindView();
           bindEvents();
-          ScienceMapUI.init();
 
           TrackStore.subscribe((changeType) => {
+            if(changeType==="science")return;
             if (changeType === "settings") {
               syncPlaybackVisuals();
-            } else if (changeType === "trackMapUpdated") {
-              ScienceMapUI.render();
             } else {
               renderTrackList();
-              ScienceMapUI.render();
               syncTimeUI();
             }
           });
@@ -6643,18 +5332,35 @@
             }
           });
 
-          const saved = StorageService.loadFromLocalStorage();
-          if (saved) {
-            TrackStore.hydrate(saved);
-          } else {
+          if (PUBLIC_MODE) {
+            const status=sm("publicLoadStatus");
+            status.hidden=false;
+            status.textContent="楽曲データを読み込んでいます…";
             renderTrackList();
-            ScienceMapUI.render();
-            syncTimeUI();
+            try {
+              const payload=await StorageService.loadPublicPayload();
+              TrackStore.hydrate(payload);
+              status.hidden=payload.tracks.length>0;
+              status.textContent=payload.tracks.length>0?"":"公開楽曲はまだありません。";
+              activeCategoryId=PlayerEngine.restoreResume();
+            } catch (err) {
+              status.hidden=false;
+              status.textContent=location.protocol==="file:"
+                ? "公開版はローカルサーバーまたはWebサイトから開いてください。smj.json を自動読込します。"
+                : "楽曲データ（smj.json）を読み込めませんでした。ファイルの配置を確認し、ページを再読み込みしてください。";
+              console.warn("SMJ: public data load failed",err);
+            }
+          } else {
+            const saved = StorageService.loadFromLocalStorage();
+            if (saved) {
+              TrackStore.hydrate(saved);
+            } else {
+              renderTrackList();
+              syncTimeUI();
+            }
+            activeCategoryId = PlayerEngine.restoreResume();
           }
-
-          activeCategoryId = PlayerEngine.restoreResume();
           renderTrackList();
-          ScienceMapUI.render();
           syncTimeUI();
           updatePlayerHeightVar();
         }
@@ -6671,7 +5377,7 @@
       });
     })();
   </script>
-  <div id="usage-modal" class="plip-modal" hidden aria-hidden="true">
+  <div id="usage-modal" class="plip-modal" hidden="" aria-hidden="true">
     <section class="plip-modal-box" role="dialog" aria-modal="true" aria-labelledby="usage-title">
       <div class="plip-modal-header">
         <h2 id="usage-title" class="plip-modal-title">使い方</h2>
@@ -6689,7 +5395,7 @@
   <!-- ========================================================
        PLIP共通モーダル：作品の軌跡
        ======================================================== -->
-  <div id="trajectory-modal" class="plip-modal" hidden aria-hidden="true">
+  <div id="trajectory-modal" class="plip-modal" hidden="" aria-hidden="true">
     <section class="plip-modal-box" role="dialog" aria-modal="true" aria-labelledby="trajectory-title">
       <div class="plip-modal-header">
         <h2 id="trajectory-title" class="plip-modal-title">作品の軌跡</h2>
@@ -6698,7 +5404,8 @@
       <div id="trajectory-copy" class="trajectory-history-content">
         <!-- LINK HPはHTMLを直接取得するため、軌跡は静的HTMLに記録する。新しい履歴を上に追加。 -->
         <div id="plip-history-modal">
-          <article><h3>Version 1.00　2026.12.17</h3><ul><li>NEON JUKEBOX v1.24 PLIP を母型として SCIENCE MAP JUKEBOX（SMJ）を新規作成。</li><li>世界背景画像（map/world.webp）上に各楽曲の技術オブジェクト（object/）またはデフォルトピンを配置し、クリックで再生できる SCIENCE MAP を初期表示として追加。</li><li>光輪によるMAP分類の色分け、手動NEW!表示、再生中オブジェクトの強調表示、配置編集（ドラッグ移動・四隅サイズ調整）、地図下の未配置オブジェクト置き場を実装。</li><li>既存JUKEBOXデータとの互換性を維持しつつ、smj.json と playlist.json の同時保存に対応。</li></ul></article>
+          <article><h3>SMJ 1.8　2026.12.19</h3><ul><li>SCIENCE MAPのサイズ変更を四隅ハンドルのドラッグ方式に改良。</li><li>楽曲編集の項目表示を整理し、技術画像のドラッグ＆ドロップ登録とサムネール表示に対応。</li><li>技術解説・用語説明を整理し、鑑賞画面の太字表示に対応。未登録の追加項目は鑑賞・楽曲情報画面で非表示。歌詞の日英自動装飾とジャケット背景、技術解説・用語説明の表示を改良。MAPとJUKEBOXのカテゴリーを統合し、複数所属の分割光輪に対応。編集版から公開版HTMLを出力し、外部JSONの自動読込に対応。</li></ul></article>
+          <article><h3>SMJ 1.0　2026.12.18</h3><ul><li>SCIENCE MAPからの再生、技術画像・光輪・NEW! の設定、配置の保存に対応。</li></ul></article>
           <article><h3>Version 1.24　2026.12.12</h3><ul><li>スマホ幅で上部の編集・補助ボタンを非表示にし、音楽鑑賞に集中できる表示へ調整。</li><li>PC・スマホ共通で下部カバーアートから鑑賞モードを開く方式に統一し、独立した鑑賞ボタンを廃止。</li></ul></article>
           <article><h3>Version 1.23　2026.12.11</h3><ul><li>PLIP共通外装とJUKEBOX操作UIを統合し、既存の音楽プレイヤー機能を継承。</li><li>作品内のシンボル再生を本体プレイヤーに統合し、全曲ランダム再生・再生表示・操作を連動。シンボルからの再生時は自動鑑賞を開かない。</li><li>JUKEBOX型PLIP標準母型として正式完成。</li></ul></article>
           </div>
@@ -6710,7 +5417,12 @@
     (() => {
       "use strict";
 
+      // 解析直後のHTMLを、共通部がURLや表示を書き換える前に取得。
+      document.dispatchEvent(new Event("smj-capture-source"));
       const config = window.PLIP_CONFIG;
+      if (document.documentElement.dataset.smjMode === "public") {
+        config.usageText = "SCIENCE MAPの光輪やJUKEBOXの楽曲一覧から曲を再生できます。カテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと、歌詞・技術解説・用語説明などを鑑賞できます。シンボルボタンで全曲ランダム再生を開始・停止できます。月のボタンでスリープタイマーを設定できます。";
+      }
 
       // PLIP共通言語規格：別HTML方式では公開済みの言語版へ移動する。
       // 一体型作品では、この指定を作品固有の言語切替処理に利用する。
@@ -6917,6 +5629,4 @@
 
       // 作品固有JavaScript：ここまで
     })();
-  </script>
-</body>
-</html>
+  </script></body></html>
