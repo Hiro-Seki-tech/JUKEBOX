@@ -1,0 +1,399 @@
+{
+  "app": "JUKEBOX",
+  "schemaVersion": 2,
+  "exportedAt": "2026-12-20T14:00:50.315Z",
+  "settings": {
+    "volume": 0.48,
+    "muted": false,
+    "shuffle": false,
+    "shuffleCategory": false,
+    "repeat": "off",
+    "categories": [
+      {
+        "id": "default",
+        "name": "All"
+      },
+      {
+        "id": "smj-standard-1",
+        "name": "エネルギー"
+      },
+      {
+        "id": "smj-standard-2",
+        "name": "物質"
+      },
+      {
+        "id": "smj-standard-3",
+        "name": "情報"
+      },
+      {
+        "id": "smj-standard-4",
+        "name": "宇宙"
+      },
+      {
+        "id": "smj-standard-5",
+        "name": "その他"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "763d7f01-ab00-44ce-907e-a3afc1ac2105",
+      "title": "SUSANS v.3 フランス語",
+      "audioPath": "music/スサンス v3 フランス語版　●●.mp3",
+      "coverPath": "cover/ビルガン正面まとも.mp4",
+      "description": "",
+      "lyrics": "Le rugissement d'un dieu fait trembler la terre de SUSANS\nLe pouvoir du temps éveille les héros du passé\n\n神に操られた 英雄たちの涙……\n暗闇の果て 血脈（けつみゃく）の歯車が狂い出す\n\nLa sagesse glacée est dévorée par la folie\nL'espoir d'autrefois se change en crocs de désespoir\n\nだが！\nGravé au fond de nos âmes\nUn serment du destin qui ne mourra jamais !\n\nさぁ！\nBrise\nLes chaînes du temps figé !\n\nいざ！\nその使命に\n覚醒せよ！\n\nいまこそ\n解き放て！\n\n神をも斬り裂く\n聖なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplez l'Épée Divine —\nVoici l'Épée Divine ——\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss！\n\nVers les cieux d'une aube nouvelle\nEnsemble avec les héros d'une ère nouvelle\n\nScelle-le……\nSur cette terre bien-aimée de Susans……\n\nJe suis née pour porter un dieu...\nDans l'obscurité de mon âme,\nrésonne encore la voix maudite...\n\nLa foi sombre dans la folie,\nles fanatiques se rassemblent—\nEL-JEE-ZAS！！\n\nあぁ～！\nUn dieu vit dans ce corps...\nだが！\nDans mon cœur,\nje l'emprisonnerai !\nいま！\nDeux âmes...\ntremblent en moi !\n\nいまこそ解き放て！\n神をも貫く\n聖なる剣（つるぎ）！\n\nBrise la lame démoniaque—\nDYU-ROY-ZARK！！\n（DYU-ROY-ZARK！！)\n\nこれぞ神剣（しんけん）――\nL'épée divine !\nVoici l'épée divine—\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss\nJe changerai mon destin...\nAux côtés de mes chers compagnons...\nÉveille-toi...\nà ton destin...\n\n受け継がれし 希望（きぼう）の剣（つるぎ）～\nその宿命（しゅくめい）により 過去と未来が繋がれる\n\nÀ travers mille ans,\nLe pouls de notre sang bat à l'unisson\n\nLe monde figé recommence à bouger～！\n\nLève-toi !\nÉveille\nLe serment éternel au fond de ton âme\n\nMaintenant ! Brise-les !\nLes chaînes du temps glacé !\n\nいざ！！\nその力に覚醒せよ～！！\n\nいまこそ解き放て！\n神より受け継ぐ 聖（せい）なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplez l'Épée Divine —\nVoici l'Épée Divine ——\nSAL-VAH-DOOーー！！ （SAL-VAH-DOOーー！！）\n\nその手で解き放て！\n神をも打ち消す 聖（せい）なる剣（つるぎ）！\n\n祓（はら）え 神剣（しんけん）――\nC'est l'épée divine —\nVoici l'épée divine —\nSAL-VAH-DOOーーー！！！（SAL-VAH-DOOーー！！）\n\n封印せよ！ 時の神\nSu-seh-oh-nss！！\nEnferme-le !\nSu-seh-oh-nss, Dieu du Temps\n\nPar la force des liens du passé et de l'avenir !\n\n永遠（とわ）に輝く\n愛（いと）しきスサンスの大地へ……",
+      "lyricsSync": {
+        "version": 1,
+        "source": "Le rugissement d'un dieu fait trembler la terre de SUSANS\nLe pouvoir du temps éveille les héros du passé\n\n神に操られた 英雄たちの涙……\n暗闇の果て 血脈（けつみゃく）の歯車が狂い出す\n\nLa sagesse glacée est dévorée par la folie\nL'espoir d'autrefois se change en crocs de désespoir\n\nだが！\nGravé au fond de nos âmes\nUn serment du destin qui ne mourra jamais !\n\nさぁ！\nBrise\nLes chaînes du temps figé !\n\nいざ！\nその使命に\n覚醒せよ！\n\nいまこそ\n解き放て！\n\n神をも斬り裂く\n聖なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplez l'Épée Divine —\nVoici l'Épée Divine ——\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss！\n\nVers les cieux d'une aube nouvelle\nEnsemble avec les héros d'une ère nouvelle\n\nScelle-le……\nSur cette terre bien-aimée de Susans……\n\nJe suis née pour porter un dieu...\nDans l'obscurité de mon âme,\nrésonne encore la voix maudite...\n\nLa foi sombre dans la folie,\nles fanatiques se rassemblent—\nEL-JEE-ZAS！！\n\nあぁ～！\nUn dieu vit dans ce corps...\nだが！\nDans mon cœur,\nje l'emprisonnerai !\nいま！\nDeux âmes...\ntremblent en moi !\n\nいまこそ解き放て！\n神をも貫く\n聖なる剣（つるぎ）！\n\nBrise la lame démoniaque—\nDYU-ROY-ZARK！！\n（DYU-ROY-ZARK！！)\n\nこれぞ神剣（しんけん）――\nL'épée divine !\nVoici l'épée divine—\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss\nJe changerai mon destin...\nAux côtés de mes chers compagnons...\nÉveille-toi...\nà ton destin...\n\n受け継がれし 希望（きぼう）の剣（つるぎ）～\nその宿命（しゅくめい）により 過去と未来が繋がれる\n\nÀ travers mille ans,\nLe pouls de notre sang bat à l'unisson\n\nLe monde figé recommence à bouger～！\n\nLève-toi !\nÉveille\nLe serment éternel au fond de ton âme\n\nMaintenant ! Brise-les !\nLes chaînes du temps glacé !\n\nいざ！！\nその力に覚醒せよ～！！\n\nいまこそ解き放て！\n神より受け継ぐ 聖（せい）なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplez l'Épée Divine —\nVoici l'Épée Divine ——\nSAL-VAH-DOOーー！！ （SAL-VAH-DOOーー！！）\n\nその手で解き放て！\n神をも打ち消す 聖（せい）なる剣（つるぎ）！\n\n祓（はら）え 神剣（しんけん）――\nC'est l'épée divine —\nVoici l'épée divine —\nSAL-VAH-DOOーーー！！！（SAL-VAH-DOOーー！！）\n\n封印せよ！ 時の神\nSu-seh-oh-nss！！\nEnferme-le !\nSu-seh-oh-nss, Dieu du Temps\n\nPar la force des liens du passé et de l'avenir !\n\n永遠（とわ）に輝く\n愛（いと）しきスサンスの大地へ……",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 104,
+            "startTime": 0
+          },
+          {
+            "startOffset": 106,
+            "endOffset": 145,
+            "startTime": 23
+          },
+          {
+            "startOffset": 147,
+            "endOffset": 242,
+            "startTime": 35
+          },
+          {
+            "startOffset": 244,
+            "endOffset": 317,
+            "startTime": 47
+          },
+          {
+            "startOffset": 319,
+            "endOffset": 356,
+            "startTime": 53
+          },
+          {
+            "startOffset": 358,
+            "endOffset": 373,
+            "startTime": 59
+          },
+          {
+            "startOffset": 375,
+            "endOffset": 385,
+            "startTime": 65
+          },
+          {
+            "startOffset": 387,
+            "endOffset": 405,
+            "startTime": 69
+          },
+          {
+            "startOffset": 407,
+            "endOffset": 504,
+            "startTime": 78
+          },
+          {
+            "startOffset": 506,
+            "endOffset": 530,
+            "startTime": 90
+          },
+          {
+            "startOffset": 532,
+            "endOffset": 609,
+            "startTime": 97
+          },
+          {
+            "startOffset": 611,
+            "endOffset": 661,
+            "startTime": 102
+          },
+          {
+            "startOffset": 663,
+            "endOffset": 760,
+            "startTime": 118
+          },
+          {
+            "startOffset": 762,
+            "endOffset": 834,
+            "startTime": 128
+          },
+          {
+            "startOffset": 836,
+            "endOffset": 945,
+            "startTime": 136
+          },
+          {
+            "startOffset": 947,
+            "endOffset": 973,
+            "startTime": 155
+          },
+          {
+            "startOffset": 975,
+            "endOffset": 1032,
+            "startTime": 167
+          },
+          {
+            "startOffset": 1034,
+            "endOffset": 1118,
+            "startTime": 171
+          },
+          {
+            "startOffset": 1120,
+            "endOffset": 1238,
+            "startTime": 183
+          },
+          {
+            "startOffset": 1240,
+            "endOffset": 1288,
+            "startTime": 195
+          },
+          {
+            "startOffset": 1290,
+            "endOffset": 1349,
+            "startTime": 206
+          },
+          {
+            "startOffset": 1351,
+            "endOffset": 1386,
+            "startTime": 211
+          },
+          {
+            "startOffset": 1388,
+            "endOffset": 1444,
+            "startTime": 215
+          },
+          {
+            "startOffset": 1446,
+            "endOffset": 1499,
+            "startTime": 222
+          },
+          {
+            "startOffset": 1501,
+            "endOffset": 1517,
+            "startTime": 225
+          },
+          {
+            "startOffset": 1519,
+            "endOffset": 1551,
+            "startTime": 233
+          },
+          {
+            "startOffset": 1553,
+            "endOffset": 1650,
+            "startTime": 246
+          },
+          {
+            "startOffset": 1652,
+            "endOffset": 1684,
+            "startTime": 252
+          },
+          {
+            "startOffset": 1686,
+            "endOffset": 1782,
+            "startTime": 262
+          },
+          {
+            "startOffset": 1784,
+            "endOffset": 1851,
+            "startTime": 273
+          },
+          {
+            "startOffset": 1853,
+            "endOffset": 1901,
+            "startTime": 282
+          },
+          {
+            "startOffset": 1903,
+            "endOffset": 1930,
+            "startTime": 286
+          }
+        ]
+      },
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": []
+    },
+    {
+      "id": "a125d85a-2a74-4ef1-aec9-3fd484eeb585",
+      "title": "SUSANS  wv.0 多言語",
+      "audioPath": "music/SUSANS  wv0 CA 原曲 新・多言語.mp3",
+      "coverPath": "cover/アルヴァードとケル・カイオス.mp4",
+      "description": "",
+      "lyrics": "A god's roar shakes the land of SUSANS\nThe power of time awakens heroes of the past\n\n神に操られた 英雄たちの涙……\n暗闇の果て 血脈の歯車が狂い出す\n\nBīnglěng de zhìhuì, bèi fēngkuáng tūnshì\nXīrì de xīwàng, huàzuò juéwàng de liáoyá\n\nだが！\nEngraved upon our souls\nAn oath of destiny that will never die!\n\nさぁ！\nJīsuì\nDòngjié shíjiān de suǒliàn!\n\nいざ！\nその使命に\n覚醒せよ！\n\nいまこそ\n解き放て！\n神をも斬り裂く\n聖なる剣（つるぎ）！\n\nこれぞ神剣――\nBehold the Divine Sword —\nZhè jiù shì shénjiàn——\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss！\n\nToward the skies of a new dawn\nTogether with the heroes of a new age\n\nFēngyìn ba……\nZài zhè piàn shēn'ài de Sūshānsī dàdì……\n\nNací para llevar a un dios...\nEn la oscuridad de mi alma,\naún resuena la voz maldita...\n\nDer Glaube versinkt im Wahnsinn,\ndie Fanatiker versammeln sich—\nEL-JEE-ZAS！！\n\nあぁ～！\nUn dieu vit dans ce corps...\n\nだが！\nDans mon cœur,\nje l'emprisonnerai !\n\nいま！\nDeux âmes...\ntremblent en moi !\n\nいまこそ解き放て！\n神をも貫く\n聖なる剣（つるぎ）！\n\nBrise la lame démoniaque—\nDYU-ROY-ZARK！！\n（DYU-ROY-ZARK！！)\n\nこれぞ神剣（しんけん）――\n¡La espada divina!\nVoici l'épée divine—\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss\nJe changerai mon destin...\nJunto a mis queridos compañeros...\nErwache...\nzu deinem Schicksal...\n\n受け継がれし 希望（きぼう）の剣（つるぎ）～\nPar ce destin, le passé et l'avenir ne font plus qu'un\n\nAcross a thousand years,\nThe pulse of our blood beats as one\n¡El mundo congelado vuelve a moverse\n\nさあ!\nAwaken\nThe eternal vow within your soul\n\nいま！\nJīsuì!\nDòngjié shíjiān de suǒliàn\n\nいざ！！\nその力に覚醒せよ～！！\n\nいまこそ解き放て！\n神より受け継ぐ 聖（せい）なる剣（つるぎ）！\n\nこれぞ神剣――\nBehold the Divine Sword —\nZhè jiù shì shénjiàn——\nSAL-VAH-DOOーー！！ （SAL-VAH-DOOーー！！）\n\nその手で解き放て！\n神をも打ち消す 聖（せい）なる剣（つるぎ）！\n\n祓（はら）え 神剣（しんけん）――\nDies ist das göttliche Schwert —\nEcco la spada divina —\nSAL-VAH-DOOーーー！！！（SAL-VAH-DOOーー！！）\n\n封印せよ！ 時の神\nSu-seh-oh-nss！！\n\nSeal him away!\nSu-seh-oh-nss, God of Time\n\nYǐ guòqù yǔ wèilái de jībàn zhī lì!\n\n永遠（とわ）に輝く\n愛（いと）しきスサンスの大地へ……",
+      "lyricsSync": {
+        "version": 1,
+        "source": "A god's roar shakes the land of SUSANS\nThe power of time awakens heroes of the past\n\n神に操られた 英雄たちの涙……\n暗闇の果て 血脈の歯車が狂い出す\n\nBīnglěng de zhìhuì, bèi fēngkuáng tūnshì\nXīrì de xīwàng, huàzuò juéwàng de liáoyá\n\nだが！\nEngraved upon our souls\nAn oath of destiny that will never die!\n\nさぁ！\nJīsuì\nDòngjié shíjiān de suǒliàn!\n\nいざ！\nその使命に\n覚醒せよ！\n\nいまこそ\n解き放て！\n神をも斬り裂く\n聖なる剣（つるぎ）！\n\nこれぞ神剣――\nBehold the Divine Sword —\nZhè jiù shì shénjiàn——\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss！\n\nToward the skies of a new dawn\nTogether with the heroes of a new age\n\nFēngyìn ba……\nZài zhè piàn shēn'ài de Sūshānsī dàdì……\n\nNací para llevar a un dios...\nEn la oscuridad de mi alma,\naún resuena la voz maldita...\n\nDer Glaube versinkt im Wahnsinn,\ndie Fanatiker versammeln sich—\nEL-JEE-ZAS！！\n\nあぁ～！\nUn dieu vit dans ce corps...\n\nだが！\nDans mon cœur,\nje l'emprisonnerai !\n\nいま！\nDeux âmes...\ntremblent en moi !\n\nいまこそ解き放て！\n神をも貫く\n聖なる剣（つるぎ）！\n\nBrise la lame démoniaque—\nDYU-ROY-ZARK！！\n（DYU-ROY-ZARK！！)\n\nこれぞ神剣（しんけん）――\n¡La espada divina!\nVoici l'épée divine—\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss\nJe changerai mon destin...\nJunto a mis queridos compañeros...\nErwache...\nzu deinem Schicksal...\n\n受け継がれし 希望（きぼう）の剣（つるぎ）～\nPar ce destin, le passé et l'avenir ne font plus qu'un\n\nAcross a thousand years,\nThe pulse of our blood beats as one\n¡El mundo congelado vuelve a moverse\n\nさあ!\nAwaken\nThe eternal vow within your soul\n\nいま！\nJīsuì!\nDòngjié shíjiān de suǒliàn\n\nいざ！！\nその力に覚醒せよ～！！\n\nいまこそ解き放て！\n神より受け継ぐ 聖（せい）なる剣（つるぎ）！\n\nこれぞ神剣――\nBehold the Divine Sword —\nZhè jiù shì shénjiàn——\nSAL-VAH-DOOーー！！ （SAL-VAH-DOOーー！！）\n\nその手で解き放て！\n神をも打ち消す 聖（せい）なる剣（つるぎ）！\n\n祓（はら）え 神剣（しんけん）――\nDies ist das göttliche Schwert —\nEcco la spada divina —\nSAL-VAH-DOOーーー！！！（SAL-VAH-DOOーー！！）\n\n封印せよ！ 時の神\nSu-seh-oh-nss！！\n\nSeal him away!\nSu-seh-oh-nss, God of Time\n\nYǐ guòqù yǔ wèilái de jībàn zhī lì!\n\n永遠（とわ）に輝く\n愛（いと）しきスサンスの大地へ……",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 83,
+            "startTime": 0
+          },
+          {
+            "startOffset": 85,
+            "endOffset": 117,
+            "startTime": 28
+          },
+          {
+            "startOffset": 119,
+            "endOffset": 200,
+            "startTime": 40
+          },
+          {
+            "startOffset": 202,
+            "endOffset": 269,
+            "startTime": 51
+          },
+          {
+            "startOffset": 271,
+            "endOffset": 308,
+            "startTime": 57
+          },
+          {
+            "startOffset": 310,
+            "endOffset": 325,
+            "startTime": 63
+          },
+          {
+            "startOffset": 327,
+            "endOffset": 356,
+            "startTime": 68
+          },
+          {
+            "startOffset": 358,
+            "endOffset": 448,
+            "startTime": 80
+          },
+          {
+            "startOffset": 450,
+            "endOffset": 474,
+            "startTime": 120
+          },
+          {
+            "startOffset": 476,
+            "endOffset": 544,
+            "startTime": 132
+          },
+          {
+            "startOffset": 546,
+            "endOffset": 598,
+            "startTime": 142
+          },
+          {
+            "startOffset": 600,
+            "endOffset": 687,
+            "startTime": 166
+          },
+          {
+            "startOffset": 689,
+            "endOffset": 765,
+            "startTime": 181
+          },
+          {
+            "startOffset": 767,
+            "endOffset": 800,
+            "startTime": 189
+          },
+          {
+            "startOffset": 802,
+            "endOffset": 841,
+            "startTime": 194
+          },
+          {
+            "startOffset": 843,
+            "endOffset": 878,
+            "startTime": 197
+          },
+          {
+            "startOffset": 880,
+            "endOffset": 906,
+            "startTime": 205
+          },
+          {
+            "startOffset": 908,
+            "endOffset": 965,
+            "startTime": 217
+          },
+          {
+            "startOffset": 967,
+            "endOffset": 1054,
+            "startTime": 220
+          },
+          {
+            "startOffset": 1056,
+            "endOffset": 1175,
+            "startTime": 236
+          },
+          {
+            "startOffset": 1177,
+            "endOffset": 1254,
+            "startTime": 271
+          },
+          {
+            "startOffset": 1256,
+            "endOffset": 1353,
+            "startTime": 283
+          },
+          {
+            "startOffset": 1355,
+            "endOffset": 1398,
+            "startTime": 294
+          },
+          {
+            "startOffset": 1400,
+            "endOffset": 1437,
+            "startTime": 305
+          },
+          {
+            "startOffset": 1439,
+            "endOffset": 1455,
+            "startTime": 311
+          },
+          {
+            "startOffset": 1457,
+            "endOffset": 1489,
+            "startTime": 319
+          },
+          {
+            "startOffset": 1491,
+            "endOffset": 1581,
+            "startTime": 330
+          },
+          {
+            "startOffset": 1583,
+            "endOffset": 1615,
+            "startTime": 342
+          },
+          {
+            "startOffset": 1617,
+            "endOffset": 1725,
+            "startTime": 354
+          },
+          {
+            "startOffset": 1727,
+            "endOffset": 1752,
+            "startTime": 379
+          },
+          {
+            "startOffset": 1754,
+            "endOffset": 1795,
+            "startTime": 385
+          },
+          {
+            "startOffset": 1797,
+            "endOffset": 1832,
+            "startTime": 390
+          },
+          {
+            "startOffset": 1834,
+            "endOffset": 1861,
+            "startTime": 397
+          }
+        ]
+      },
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": []
+    }
+  ]
+}
