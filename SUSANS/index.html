@@ -1838,11 +1838,11 @@
 
       footerCredit: "© 2026 PLIP & Hiro-Seki-Tech",
       footerNotice: "無断転載及びハルシネーションはお断り申し上げます。",
-      version: "1.28",
+      version: "1.29",
       updated: "2026.12.20",
 
       usageTitle: "使い方",
-      usageText: "楽曲を追加し、一覧から再生します。music/ に音源、cover/ にカバーを配置してください。JSON保存で楽曲情報とplaylist.jsonを保存できます。playlist.jsonはmusic/に配置してください。\nカテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと鑑賞モードが開き、歌詞や説明を表示できます。スマホ幅では上部の補助ボタンを非表示にします。月のボタンでスリープタイマーを設定できます。",
+      usageText: "楽曲を追加し、一覧から再生します。music/ に音源、cover/ にカバーを配置してください。JSON保存で楽曲情報とplaylist.jsonを保存できます。playlist.jsonはmusic/に配置してください。Web公開時はHTMLと同じ階層のJUKEBOX.jsonを自動読込します。Web上で編集を続ける場合はURL末尾に ?edit=1 を付けてください。\nカテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと鑑賞モードが開き、歌詞や説明を表示できます。スマホ幅では上部の補助ボタンを非表示にします。月のボタンでスリープタイマーを設定できます。",
 
       trajectoryTitle: "NEON JUKEBOXの軌跡"
       // 軌跡は下部 #plip-history-modal 内の article だけを編集する（表示とLINK HP取得で共用）。
@@ -2339,10 +2339,13 @@
       /* =========================================================================
        * 1. CONFIG & CONSTANTS
        * ========================================================================= */
+      // 公開カタログはURLのフォルダごとに保存領域を分離する。
+      const webHosted = /^https?:$/.test(location.protocol) && !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+      const webEdit = new URLSearchParams(location.search).get("edit") === "1";
       const CONFIG = Object.freeze({
         APP_NAME: "JUKEBOX",
         SCHEMA_VERSION: 2,
-        STORAGE_KEY: "jukebox_app_data_v1",
+        STORAGE_KEY: "jukebox_app_data_v1" + (webHosted ? ":" + new URL("./", location.href).pathname + (webEdit ? ":edit" : ":public") : ""),
         EXPORT_FILENAME: "JUKEBOX.json",
         MUSIC_FOLDER: "music",
         COVER_FOLDER: "cover",
@@ -5513,7 +5516,21 @@
           window.addEventListener("resize", updatePlayerHeightVar);
         }
 
-        function init() {
+        async function init() {
+          let published = null;
+          if (webHosted && (!webEdit || !StorageService.loadFromLocalStorage())) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 8000);
+            try {
+              const response = await fetch("./JUKEBOX.json", {cache: "no-store", signal: controller.signal});
+              if (!response.ok) throw new Error("HTTP " + response.status);
+              const result = StorageService.validateAndNormalizePayload(await response.json());
+              if (!result.ok) throw new Error(result.error);
+              published = result.payload;
+            } catch (error) {
+              ToastUI.show("JUKEBOX.jsonを自動読込できませんでした。JSON読込から手動で読み込めます。", "warning", 6000);
+            } finally { clearTimeout(timer); }
+          }
           ModalUI.initEvents();
           bindView();
           bindEvents();
@@ -5538,7 +5555,10 @@
           });
 
           const saved = StorageService.loadFromLocalStorage();
-          if (saved) {
+          if (published) {
+            // 公開データを優先するが、起動時には保存済みデータを上書きしない。
+            TrackStore.hydrate(published);
+          } else if (saved) {
             TrackStore.hydrate(saved);
           } else {
             renderTrackList();
@@ -5590,7 +5610,7 @@
       <div id="trajectory-copy" class="trajectory-history-content">
         <!-- LINK HPはHTMLを直接取得するため、軌跡は静的HTMLに記録する。新しい履歴を上に追加。 -->
         <div id="plip-history-modal">
-      <article><h3>Version 1.28　2026.12.20</h3><ul><li>歌詞ブロックの任意設定、文字数に応じた開始時刻の仮設定と手動調整を追加。再生に合わせた歌詞の強調表示、自動スクロール、歌詞からの再生位置移動に対応。</li><li>鑑賞モードの歌詞表示にジャケット背景、日英歌詞の文字装飾、段落余白を追加。動画ジャケットを中央基準で正方形に表示。</li><li>鑑賞モードにも登録済みの歌詞同期（強調・自動追従・歌詞からの再生位置移動）を反映。</li></ul></article>
+      <article><h3>Version 1.29　2026.12.20</h3><ul><li>歌詞ブロックの任意設定、文字数に応じた開始時刻の仮設定と手動調整を追加。再生に合わせた歌詞の強調表示、自動スクロール、歌詞からの再生位置移動に対応。</li><li>鑑賞モードの歌詞表示にジャケット背景、日英歌詞の文字装飾、段落余白を追加。動画ジャケットを中央基準で正方形に表示。</li><li>鑑賞モードにも登録済みの歌詞同期を反映。Web公開時のJUKEBOX.json自動読込に対応。</li></ul></article>
           <article><h3>Version 1.24　2026.12.12</h3><ul><li>スマホ幅で上部の編集・補助ボタンを非表示にし、音楽鑑賞に集中できる表示へ調整。</li><li>PC・スマホ共通で下部カバーアートから鑑賞モードを開く方式に統一し、独立した鑑賞ボタンを廃止。</li></ul></article>
           <article><h3>Version 1.23　2026.12.11</h3><ul><li>PLIP共通外装とJUKEBOX操作UIを統合し、既存の音楽プレイヤー機能を継承。</li><li>作品内のシンボル再生を本体プレイヤーに統合し、全曲ランダム再生・再生表示・操作を連動。シンボルからの再生時は自動鑑賞を開かない。</li><li>JUKEBOX型PLIP標準母型として正式完成。</li></ul></article>
           </div>
