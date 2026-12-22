@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ja" data-smj-mode="public"><head>
+<html lang="ja">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SCIENCE MAP JUKEBOX</title>
@@ -1211,6 +1212,36 @@
       display: block;
     }
 
+    #syncOpen { margin-top:8px; }
+    #syncModal .modal-dialog { max-width:800px; max-height:calc(100dvh - 36px); }
+    #syncTitle { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    #syncModal .modal-body { overscroll-behavior:contain; }
+    .sync-player, .sync-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 0; }
+    .sync-player { padding:10px 20px; border-bottom:1px solid var(--border-subtle); font-variant-numeric:tabular-nums; }
+    #syncSeek { flex:1 1 170px; accent-color:#ff7138; }
+    #syncText { user-select:text; -webkit-user-select:text; font-size:16px; line-height:1.55; }
+    #syncNotice { color:#ffac82; font-size:.87rem; }
+    #syncClear { margin-right:auto; }
+    .sync-row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; border-top:1px solid var(--border-subtle); padding:14px 0; }
+    .sync-row span { flex:1 1 260px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; min-width:0; }
+    .sync-row b { color:#ff8953; }
+    .sync-row input { width:6.5em; font-size:16px; font-variant-numeric:tabular-nums; }
+    .sync-row input[aria-invalid="true"] { border-color:#ff725e; }
+    @media(max-width:560px), (max-height:520px) {
+      #syncModal .modal-body, #syncModal .modal-header, #syncModal .modal-footer, .sync-player { padding:8px 10px; gap:5px; }
+      #syncModal .btn { padding:8px; font-size:.8rem; min-width:0; }
+      .sync-row span { flex-basis:86%; }
+      .sync-row input { margin-left:auto; }
+      #syncTitle { font-size:1rem; }
+    }
+    .timed-line.singing { color:#ff985f; background:rgba(255,113,56,.15); border-radius:3px; }
+    #syncFollowLabel { float:right; margin:8px 0 8px 12px; font-size:.82rem; accent-color:#ff7138; }
+    #lyricsContent.timed-content { clear:both; max-height:48vh; max-height:48dvh; overflow-y:auto; overscroll-behavior:contain; overflow-anchor:none; }
+    .timed-line { cursor:pointer; user-select:text; -webkit-user-select:text; }
+    @media(max-width:560px) {
+      #syncFollowLabel { float:none; display:block; margin:0 0 8px; }
+    }
+    #syncFollowLabel[hidden] { display:none !important; }
     /* Lyrics Modal */
     .lyrics-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
     .lyrics-tabs button { flex: 1 1 auto; overflow-wrap: anywhere; white-space: normal; }
@@ -1447,6 +1478,11 @@
     @media(max-width:700px) {
       #viewText[data-view-mode="lyrics"] { padding:22px 14px; }
     }
+    #viewFollowLabel { display:block; text-align:right; margin:0 4px 8px; font-size:.82rem; accent-color:var(--accent); }
+    #viewFollowLabel[hidden] { display:none !important; }
+    #viewText .view-timed-piece { cursor:pointer; border-radius:3px; }
+    #viewText .view-timed-piece.is-singing { color:#ffb17f; background:rgba(255,113,56,.17); text-shadow:0 0 8px rgba(255,107,53,.24); }
+    #viewText[data-view-mode="lyrics"] { overscroll-behavior:contain; overflow-anchor:none; }
     #viewTabs button[hidden] { display: none !important; }
     #viewTabs button[aria-pressed=true] { background:var(--accent); color:#111; }
     #viewSeek { width:100%; } #viewTitle { text-align:center; overflow-wrap:anywhere; margin:12px 0; }
@@ -1876,11 +1912,11 @@
 
       footerCredit: "© 2026 PLIP & Hiro-Seki-Tech",
       footerNotice: "無断転載及びハルシネーションはお断り申し上げます。",
-      version: "SMJ 1.8",
-      updated: "2026.12.19",
+      version: "SMJ 1.9",
+      updated: "2026.12.21",
 
       usageTitle: "使い方",
-      usageText: "SCIENCE MAPでは光輪を押して再生します。背景は map/world.webp、技術画像は object/ に置いてください。配置編集で曲を選び、地図を押すかドラッグして配置します。地図上で選んだオブジェクトの四隅をドラッグすると、拡大・縮小できます。曲の編集で技術画像（選択・ドラッグ＆ドロップ）・共通カテゴリー（複数選択）・NEW! を変更できます。光輪は所属カテゴリーの色に分割され、JUKEBOXの一覧にも反映します。標準5分類に加え、カテゴリー管理で自由カテゴリー（共通の中立色）を追加できます。配置はブラウザに自動保存されます。バックアップには smj.json を保存してください。\n楽曲を追加し、一覧から再生します。music/ に音源、cover/ にカバーを配置してください。JSON保存で楽曲情報とplaylist.jsonを保存できます。公開版出力で index.html・smj.json・playlist.json を保存します。公開版は smj.json を自動読込します。playlist.jsonはmusic/に配置してください。\nカテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと鑑賞モードが開き、歌詞・技術解説・用語説明・追加項目を表示できます。編集欄の **太字** は鑑賞時に太字として表示します。スマホ幅では上部の補助ボタンを非表示にします。月のボタンでスリープタイマーを設定できます。",
+      usageText: "SCIENCE MAPでは光輪を押して再生します。背景は map/world.webp、技術画像は object/ に置いてください。配置編集で曲を選び、地図を押すかドラッグして配置します。地図上で選んだオブジェクトの四隅をドラッグすると、拡大・縮小できます。曲の編集で技術画像（選択・ドラッグ＆ドロップ）・共通カテゴリー（複数選択）・NEW! を変更できます。光輪は所属カテゴリーの色に分割され、JUKEBOXの一覧にも反映します。標準5分類に加え、カテゴリー管理で自由カテゴリー（共通の中立色）を追加できます。配置はブラウザに自動保存されます。バックアップには smj.json を保存してください。\n楽曲を追加し、一覧から再生します。music/ に音源、cover/ にカバーを配置してください。JSON保存で楽曲情報とplaylist.jsonを保存できます。公開版出力で index.html・smj.json・playlist.json を保存します。公開版は smj.json を自動読込します。playlist.jsonはmusic/に配置してください。\nカテゴリー・検索・お気に入りで楽曲を探せます。下部プレイヤーのカバーアートを押すと鑑賞モードが開き、歌詞・技術解説・用語説明・追加項目を表示できます。編集欄の **太字** は鑑賞時に太字として表示します。スマホ幅では上部の補助ボタンを非表示にします。月のボタンでスリープタイマーを設定できます。\n歌詞同期設定で空行による分割・任意範囲の登録と開始時刻の調整ができます。確定後、楽曲情報を保存してください。鑑賞中は歌詞を強調表示し、クリック・タップで該当時刻へ移動できます。自動スクロールは切替可能です。SMJ専用の保存領域に変更したため、旧版のデータは正しい smj.json を読み込んで復元してください。",
 
       trajectoryTitle: "SCIENCE MAP JUKEBOXの軌跡"
       // 軌跡は下部 #plip-history-modal 内の article だけを編集する（表示とLINK HP取得で共用）。
@@ -1894,7 +1930,12 @@
         既存のリンク参照式ボタンHTMLを、そのまま iframe で参照する。
         iframe 内部のCSS/JSは変更しない。
         -->
-        <iframe id="plip-symbol-frame" class="plip-symbol-frame" title="PLIPシンボルボタン" sandbox="allow-scripts allow-same-origin"></iframe>
+        <iframe
+          id="plip-symbol-frame"
+          class="plip-symbol-frame"
+          title="PLIPシンボルボタン"
+          sandbox="allow-scripts allow-same-origin"
+        ></iframe>
 
         <!--
         LINK HPでは出さず、PLIP作品本体だけで表示する吹き出し。
@@ -1903,7 +1944,9 @@
         <div class="plip-template-bubble" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 35">
             <g class="plip-template-bubble-float" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
-              <path d="M 6 8 H 42 L 48 3 L 54 8 H 90 A 4 4 0 0 1 94 12 V 29 A 4 4 0 0 1 90 33 H 6 A 4 4 0 0 1 2 29 V 12 A 4 4 0 0 1 6 8 Z" fill="#151d30" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.85" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.4))"></path>
+              <path d="M 6 8 H 42 L 48 3 L 54 8 H 90 A 4 4 0 0 1 94 12 V 29 A 4 4 0 0 1 90 33 H 6 A 4 4 0 0 1 2 29 V 12 A 4 4 0 0 1 6 8 Z"
+                    fill="#151d30" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.85"
+                    filter="drop-shadow(0 3px 6px rgba(0,0,0,0.4))"></path>
               <g transform="translate(6, 11) scale(0.85)">
                 <g stroke="#fbbf24" stroke-linecap="round" stroke-width="1.2" opacity="0.55">
                   <line x1="8" y1="1" x2="8" y2="3"></line>
@@ -1914,15 +1957,24 @@
                   <line x1="15" y1="8" x2="13" y2="8"></line>
                   <line x1="13" y1="3" x2="11.5" y2="4.5"></line>
                 </g>
-                <path class="plip-template-bulb" d="M8,2 C4.7,2 2,4.7 2,8 C2,10.1 3.1,11.2 4,12.1 C4.6,12.7 4.7,13.2 4.7,13.8 L11.3,13.8 C11.3,13.2 11.4,12.7 12,12.1 C12.9,11.2 14,10.1 14,8 C14,4.7 11.3,2 8,2 Z" fill="#94a3b8"></path>
-                <path d="M5.5,9.5 L7,6.5 L9,6.5 L10.5,9.5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" style="filter:drop-shadow(0 0 1px #fff)"></path>
-                <path d="M4.7,13.8 H11.3 V15.5 C11.3,16 10.9,16.5 10.3,16.5 H5.7 C5.1,16.5 4.7,16 4.7,15.5 Z" fill="#94a3b8" stroke="#334155" stroke-width="0.5"></path>
-                <path d="M5.5,16.5 H10.5 V17.5 C10.5,18 10,18.5 9.5,18.5 H6.5 C6,18.5 5.5,18 5.5,17.5 Z" fill="#475569"></path>
+                <path class="plip-template-bulb"
+                      d="M8,2 C4.7,2 2,4.7 2,8 C2,10.1 3.1,11.2 4,12.1 C4.6,12.7 4.7,13.2 4.7,13.8 L11.3,13.8 C11.3,13.2 11.4,12.7 12,12.1 C12.9,11.2 14,10.1 14,8 C14,4.7 11.3,2 8,2 Z"
+                      fill="#94a3b8"></path>
+                <path d="M5.5,9.5 L7,6.5 L9,6.5 L10.5,9.5"
+                      fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+                      opacity="0.95" style="filter:drop-shadow(0 0 1px #fff)"></path>
+                <path d="M4.7,13.8 H11.3 V15.5 C11.3,16 10.9,16.5 10.3,16.5 H5.7 C5.1,16.5 4.7,16 4.7,15.5 Z"
+                      fill="#94a3b8" stroke="#334155" stroke-width="0.5"></path>
+                <path d="M5.5,16.5 H10.5 V17.5 C10.5,18 10,18.5 9.5,18.5 H6.5 C6,18.5 5.5,18 5.5,17.5 Z"
+                      fill="#475569"></path>
                 <line x1="5" y1="14.8" x2="11" y2="14.8" stroke="#334155" stroke-width="0.8"></line>
                 <line x1="5.3" y1="15.8" x2="10.7" y2="15.8" stroke="#334155" stroke-width="0.8"></line>
                 <polygon class="plip-template-bolt" points="16,0.5 8,8.5 12,8.5 10,15.5 18,6.5 14,6.5" fill="#fde047"></polygon>
               </g>
-              <text x="58" y="24" fill="#fbbf24" font-family="Arial,'Yu Gothic UI',Meiryo,sans-serif" font-size="11" font-weight="900" letter-spacing="0.03em" text-anchor="middle">PLIP !!</text>
+              <text x="58" y="24" fill="#fbbf24"
+                    font-family="Arial,'Yu Gothic UI',Meiryo,sans-serif"
+                    font-size="11" font-weight="900" letter-spacing="0.03em"
+                    text-anchor="middle">PLIP !!</text>
             </g>
           </svg>
         </div>
@@ -1934,7 +1986,32 @@
           <span id="trackCountBadge" class="track-count-badge">0曲</span>
         </div>
         <p id="plip-subtitle" class="plip-subtitle">PLIP作品 共通母型</p>
-      
+      <div class="header-actions">
+          <button id="addTrackBtn" type="button" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            楽曲を追加
+          </button>
+          <button id="exportJsonBtn" type="button" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            JSON保存
+          </button>
+          <button id="publicExportBtn" type="button" class="btn btn-secondary">公開版出力</button>
+          <button id="importJsonBtn" type="button" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            JSON読込
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1949,39 +2026,84 @@
     </div>
   </header>
   <!-- Hidden File Inputs -->
-  
-  
+  <input id="audioFileInput" type="file" accept=".mp3,.mp4,audio/mpeg,audio/mp4,video/mp4" multiple hidden>
+  <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
 
 
   <!-- Main Content -->
   <main class="app-main">
-    <p id="publicLoadStatus" class="form-hint" role="status" hidden=""></p>
+    <p id="publicLoadStatus" class="form-hint" role="status" hidden></p>
     <nav id="smTabs" class="smLine" aria-label="表示切替">
         <button id="smMap" aria-pressed="true">SCIENCE MAP</button><button id="smBox" aria-pressed="false">JUKEBOX</button>
       </nav>
       <section id="smPanel">
-        <div class="smLine"><span id="smCount"></span></div>
-        
+        <div class="smLine"><button id="smMode" aria-pressed="false">配置編集</button><button id="smAdd">＋ 楽曲追加</button><span id="smCount"></span></div>
+        <div id="smTools" class="smLine" hidden>
+          <select id="smPick" aria-label="配置する楽曲"></select>
+          <output id="smSize" aria-label="地図幅に対するサイズ"></output>
+          <button id="smEdit">曲の編集</button><button id="smBack">置き場へ戻す</button>
+        </div>
         <p id="smHint" aria-live="polite"></p>
         <div id="smStage"><img id="smWorld" alt=""><div id="smLayer"></div></div>
-        <p id="smMissing" hidden="">背景は仮表示です。HTMLと同じ階層に map/world.webp を配置して再読み込みしてください。</p>
+        <p id="smMissing" hidden>背景は仮表示です。HTMLと同じ階層に map/world.webp を配置して再読み込みしてください。</p>
         <div id="smKey" class="smLine"></div>
-        <h3 id="smShelfTitle">地図に未配置の楽曲</h3><div id="smShelf"></div>
+        <h3 id="smShelfTitle">未配置オブジェクト置き場</h3><div id="smShelf"></div>
       </section>
-      <div id="smList" hidden="">
+      <div id="smList" hidden>
     <!-- Compact Drop Zone (shown when tracks exist) -->
-    
+    <section id="compactDropZone" class="drop-zone drop-zone--compact" hidden aria-label="楽曲追加ドロップエリア">
+      <div class="drop-zone-compact-info">
+        <div class="drop-zone-icon-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div class="drop-zone-compact-text">
+          <strong>MP3 / MP4 をドラッグ＆ドロップして追加</strong>（<code>music/ファイル名</code> として登録されます）
+        </div>
+      </div>
+      <button id="compactSelectAudioBtn" type="button" class="btn btn-secondary">ファイルを選択</button>
+    </section>
 
     <!-- Empty State Drop Zone (shown when no tracks) -->
-    
+    <section id="emptyStateZone" class="drop-zone drop-zone--empty" aria-label="初期楽曲登録エリア">
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+      <h2 class="empty-title">まだ楽曲が登録されていません</h2>
+      <p class="empty-desc">
+        <code>music</code> フォルダに配置した MP3 / MP4 ファイルをドラッグ＆ドロップ、またはボタンから選択して登録してください。
+        保存済みの <code>smj.json</code> を読み込むこともできます。
+      </p>
+      <div class="empty-actions">
+        <button id="emptySelectAudioBtn" type="button" class="btn btn-primary">楽曲ファイルを選択</button>
+        <button id="emptyImportJsonBtn" type="button" class="btn btn-secondary">JSONファイルを読み込む</button>
+      </div>
+      <div class="folder-hint">
+        基本フォルダ構成：HTMLと同じ階層に <code>music/</code>（MP3・MP4）と <code>cover/</code>（JPG・PNG・WebP・MP4）を配置してご利用ください。
+      </div>
+    </section>
 
-    
+    <details style="margin: 12px 0;">
+      <summary style="cursor:pointer; padding:10px 0;">カテゴリー管理</summary>
+      <form id="categoryForm" style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+        <input id="categoryName" class="form-input" style="flex:1; min-width:140px;" maxlength="80" placeholder="新しいカテゴリー名" aria-label="新しいカテゴリー名" required>
+        <button class="btn btn-primary" type="submit">追加</button>
+      </form>
+      <div id="categoryList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+    </details>
     <div role="search" style="display:flex;gap:8px;align-items:center;margin:8px 0;">
       <input id="trackSearch" type="search" class="form-input" style="flex:1;min-width:0;" placeholder="曲名・歌詞・技術解説・用語などを検索" aria-label="楽曲検索">
-      <button id="clearTrackSearch" type="button" class="btn btn-secondary" aria-label="検索を解除" disabled="">×</button>
+      <button id="clearTrackSearch" type="button" class="btn btn-secondary" aria-label="検索を解除" disabled>×</button>
     </div>
     <div id="categoryTabs" role="group" aria-label="カテゴリー切り替え" style="display:flex; gap:8px; overflow-x:auto; padding:4px 0 12px;"></div>
-    <p id="categoryEmpty" hidden="" style="padding:16px 0; color:var(--text-muted);">このカテゴリーには楽曲がありません。</p>
+    <p id="categoryEmpty" hidden style="padding:16px 0; color:var(--text-muted);">このカテゴリーには楽曲がありません。</p>
     <!-- Track List -->
     <ul id="trackList" class="track-list" aria-label="楽曲一覧"></ul>
   </div></main>
@@ -2003,12 +2125,12 @@
     <div class="player-inner">
       <!-- Now Playing Info -->
       <div class="player-now">
-        <button id="playerCover" type="button" class="player-cover" title="鑑賞モードを開く" aria-label="鑑賞モードを開く" disabled=""></button>
+        <button id="playerCover" type="button" class="player-cover" title="鑑賞モードを開く" aria-label="鑑賞モードを開く" disabled></button>
         <div class="player-track-meta">
           <div id="playerTitle" class="player-track-title">楽曲が選択されていません</div>
           <div id="playerSub" class="player-track-sub">一覧から楽曲を選んで再生</div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input id="viewAuto" type="checkbox" checked=""> 自動鑑賞</label>
+            <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input id="viewAuto" type="checkbox" checked> 自動鑑賞</label>
             <button id="sleepOpen" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button>
           </div>
           <div class="mode-status-strip">
@@ -2034,22 +2156,22 @@
 
           <button id="prevBtn" type="button" class="ctrl-btn" title="前の曲" aria-label="前の曲">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
             </svg>
           </button>
 
           <button id="playPauseBtn" type="button" class="ctrl-btn ctrl-btn--play" title="再生 / 一時停止" aria-label="再生">
             <svg id="playerPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z"></path>
+              <path d="M8 5v14l11-7z"/>
             </svg>
-            <svg id="playerPauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden="">
-              <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+            <svg id="playerPauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
             </svg>
           </button>
 
           <button id="nextBtn" type="button" class="ctrl-btn" title="次の曲" aria-label="次の曲">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
             </svg>
           </button>
 
@@ -2066,7 +2188,7 @@
 
         <div class="player-seek-row">
           <span id="currentTimeLabel" class="time-label">0:00</span>
-          <input id="seekBar" class="range-slider" type="range" min="0" max="0" step="0.1" value="0" aria-label="再生位置" disabled="">
+          <input id="seekBar" class="range-slider" type="range" min="0" max="0" step="0.1" value="0" aria-label="再生位置" disabled>
           <span id="durationLabel" class="time-label">0:00</span>
         </div>
       </div>
@@ -2079,7 +2201,7 @@
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <svg id="volMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden="">
+          <svg id="volMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="23" y1="9" x2="17" y2="15"></line>
             <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -2093,11 +2215,152 @@
   </section>
 
   <!-- Global Drag Overlay -->
-  
+  <div id="globalDragOverlay" class="global-drag-overlay" aria-hidden="true">
+    <div class="global-drag-box">
+      <h2>ここにドロップして楽曲を追加</h2>
+      <p>MP3 / MP4 ファイルを <code>music/ファイル名</code> として登録します</p>
+    </div>
+  </div>
 
   <!-- Edit Track Modal -->
-  
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="editModalTitle" class="modal-title">楽曲情報の編集</h2>
+        <button type="button" class="modal-close" data-close-modal="editModal" aria-label="閉じる">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
 
+      <form id="editTrackForm" class="modal-body" novalidate>
+        <div id="editFormError" class="form-error-msg" role="alert"></div>
+
+        <div class="form-group">
+          <label for="editTitleInput" class="form-label">・曲名</label>
+          <input id="editTitleInput" class="form-input" type="text" maxlength="200" placeholder="曲名を入力" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editAudioPathInput" class="form-label">・楽曲ファイル（MP3 / MP4）</label>
+          <div id="editAudioDropBox" class="file-field-box">
+            <div class="file-field-row">
+              <input id="editAudioPathInput" class="form-input" type="text" placeholder="music/song01.mp3" required>
+              <button id="editSelectAudioBtn" type="button" class="btn btn-secondary">ファイル選択</button>
+            </div>
+            <input id="editAudioFileInput" type="file" accept=".mp3,.mp4,audio/mpeg,audio/mp4,video/mp4" hidden>
+            <span class="form-hint">music フォルダ内のファイルを選択・ドロップ、または相対パスを入力してください（music/ は自動補完・重複防止）。</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editCoverPathInput" class="form-label">・ジャケットファイル（JPG / PNG / WebP / MP4）</label>
+          <div id="editCoverDropBox" class="file-field-box">
+            <div class="cover-editor-grid">
+              <div id="editCoverPreview" class="cover-preview-box"></div>
+              <div>
+                <div class="file-field-row">
+                  <input id="editCoverPathInput" class="form-input" type="text" placeholder="cover/cover01.jpg">
+                </div>
+                <div class="file-field-row">
+                  <button id="editSelectCoverBtn" type="button" class="btn btn-secondary">ジャケット選択</button>
+                  <button id="editRemoveCoverBtn" type="button" class="btn btn-danger">ジャケット削除</button>
+                </div>
+                <input id="editCoverFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,image/jpeg,image/png,image/webp,video/mp4" hidden>
+                <span class="form-hint">cover フォルダ内の画像・MP4を選択またはドロップできます。動画ジャケットは再生中に無音ループします。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="smPath">・SCIENCE MAP ｜ 技術画像（任意）とカテゴリー</label>
+          <div id="editObjectDropBox" class="file-field-box">
+            <div class="cover-editor-grid">
+              <div id="editObjectPreview" class="cover-preview-box"></div>
+              <div>
+                <div class="file-field-row">
+                  <input class="form-input" id="smPath" type="text" placeholder="object/robot.webp" aria-label="技術画像の相対パス">
+                  <button id="editSelectObjectBtn" type="button" class="btn btn-secondary">画像選択</button>
+                </div>
+                <input type="file" id="smFile" accept=".webp,.png,.jpg,.jpeg,.gif,.avif" aria-label="技術画像を選択" hidden>
+                <span class="form-hint">object/ フォルダ内の画像を選択・ドロップ、または相対パスを入力してください。空欄でピンに戻ります。</span>
+              </div>
+            </div>
+          </div>
+          <fieldset id="editCategoryGroup" class="form-group" style="border:0; padding:0; min-width:0; margin:14px 0 8px;" hidden>
+            <legend class="form-label">カテゴリー（複数選択／光輪の色）</legend>
+            <div id="editCategories" style="display:flex; flex-wrap:wrap; gap:12px;"></div>
+            <span class="form-hint">SCIENCE MAP・JUKEBOX共通。複数選択すると光輪が色分けされます。</span>
+          </fieldset>
+          <div class="smLine">
+            <label><input type="checkbox" id="smNew"> NEW! を表示</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editLyricsInput" class="form-label">・歌詞</label>
+          <textarea id="editLyricsInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="歌詞を入力（改行はそのまま保持されます）"></textarea>
+          <button type="button" class="btn btn-secondary" id="syncOpen">歌詞同期設定</button>
+        </div>
+        <div class="form-group">
+          <label for="editDescInput" class="form-label">・技術解説（Technical Overview）</label>
+          <textarea id="editDescInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="英語・日本語の技術解説を入力"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="editVocabularyInput" class="form-label">・用語説明（Vocabulary）</label>
+          <textarea id="editVocabularyInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="英単語・専門用語と日本語の説明を入力"></textarea>
+          <span class="form-hint">**単語** のように入力すると、鑑賞画面で太字になります。</span>
+        </div>
+        <div class="form-group">
+          <label for="editOtherTitleInput" class="form-label">・追加項目の名称（任意・変更可能）</label>
+          <input id="editOtherTitleInput" class="form-input" type="text" placeholder="その他">
+        </div>
+        <div class="form-group">
+          <label for="editOtherInput" class="form-label">・追加項目の本文</label>
+          <textarea id="editOtherInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="自由に文章を入力"></textarea>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="editModal">キャンセル</button>
+        <button id="saveEditBtn" type="submit" form="editTrackForm" class="btn btn-primary">変更を保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="syncTitle"></h2>
+        <button type="button" class="modal-close" data-close-modal="syncModal" aria-label="閉じる">×</button>
+      </div>
+      <div class="sync-player">
+        <button id="syncPlay" class="btn btn-primary">▶ 再生</button>
+        <output id="syncClock"></output>
+        <input id="syncSeek" type="range" min="0" step="0.1" value="0" aria-label="再生位置">
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="syncText">歌詞を選択して、ひとつのブロックにまとめられます。</label>
+        <textarea id="syncText" class="form-textarea" readonly rows="5" placeholder="楽曲編集で歌詞を入力してください。"></textarea>
+        <div class="sync-tools">
+          <button id="syncRegister" class="btn btn-primary">選択範囲をブロック登録</button>
+          <button id="syncSplit" class="btn btn-secondary">自動分割</button>
+          <button id="syncAssign" class="btn btn-secondary">時刻の自動割り振り</button>
+        </div>
+        <p class="form-label">文字数に応じた仮時刻です。分:秒で調整し、未登録にする場合は空欄にしてください。</p>
+        <div id="syncNotice" role="status"></div>
+        <div id="syncRows"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="syncClear">同期解除</button>
+        <button class="btn btn-secondary" data-close-modal="syncModal">キャンセル</button>
+        <button class="btn btn-primary" id="syncApply">確定</button>
+      </div>
+    </div>
+  </div>
   <!-- Lyrics View Modal -->
   <div id="viewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
     <div class="view-panel">
@@ -2106,14 +2369,14 @@
       <input id="viewSeek" type="range" min="0" max="0" step="0.1" aria-label="再生位置"><div id="viewTime" style="text-align:center"></div>
       <div class="view-controls"><button id="viewShuffle" class="action-btn"></button><button id="viewPrev" class="action-btn" aria-label="前の曲">⏮</button><button id="viewPlay" class="btn btn-primary"></button><button id="viewNext" class="action-btn" aria-label="次の曲">⏭</button><button id="viewRepeat" class="action-btn"></button></div>
       <div class="view-controls"><button id="viewMute" class="action-btn"></button><input id="viewVolume" type="range" min="0" max="1" step="0.01" aria-label="音量"><button id="viewFav" class="action-btn"></button><button id="sleepView" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button></div></div>
-      <div><div id="viewTabs" class="view-controls"><button class="action-btn" data-view-tab="lyrics">歌詞</button><button class="action-btn" data-view-tab="description">技術解説</button><button class="action-btn" data-view-tab="vocabulary">用語説明</button><button class="action-btn" data-view-tab="other">その他</button></div><div id="viewTextFrame"><div id="viewText"></div></div></div></div>
+      <div><div id="viewTabs" class="view-controls"><button class="action-btn" data-view-tab="lyrics">歌詞</button><button class="action-btn" data-view-tab="description">技術解説</button><button class="action-btn" data-view-tab="vocabulary">用語説明</button><button class="action-btn" data-view-tab="other">その他</button></div><label id="viewFollowLabel" hidden><input id="viewFollow" type="checkbox" checked> 自動スクロール</label><div id="viewTextFrame"><div id="viewText"></div></div></div></div>
     </div>
   </div>
   <dialog id="sleepDialog" aria-labelledby="sleepTitle" style="background:#191e28;color:#fff;border:1px solid #555;border-radius:12px;padding:20px;width:min(340px,90vw);max-height:85vh;overflow:auto">
     <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="sleepTitle">☾ スリープタイマー</h2><button id="sleepClose" class="action-btn" aria-label="閉じる">×</button></div>
     <p>指定した時間が経過すると再生を停止します。</p>
     <label for="sleepChoice">停止するタイミング</label>
-    <select id="sleepChoice" class="form-input" style="width:100%;margin:8px 0"><option value="15">15分後</option><option value="30" selected="">30分後</option><option value="60">60分後</option><option value="90">90分後</option><option value="120">120分後</option><option value="end">現在の曲が終わったら</option></select>
+    <select id="sleepChoice" class="form-input" style="width:100%;margin:8px 0"><option value="15">15分後</option><option value="30" selected>30分後</option><option value="60">60分後</option><option value="90">90分後</option><option value="120">120分後</option><option value="end">現在の曲が終わったら</option></select>
     <p id="sleepStatus" role="status"></p><button id="sleepStart" class="btn btn-primary">タイマーを開始</button> <button id="sleepCancel" class="btn btn-secondary">タイマーを解除</button>
   </dialog>
   <div id="lyricsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lyricsModalTitle">
@@ -2135,15 +2398,16 @@
           <button type="button" class="btn btn-secondary" data-info-tab="vocabulary" aria-pressed="false">用語説明</button>
           <button type="button" class="btn btn-secondary" data-info-tab="other" aria-pressed="false">その他</button>
         </div>
-        <div id="lyricsTrackMeta" class="lyrics-meta" hidden=""></div>
+        <div id="lyricsTrackMeta" class="lyrics-meta" hidden></div>
+        <label id="syncFollowLabel" hidden><input type="checkbox" id="syncFollow" checked> 自動スクロール</label>
         <div id="lyricsContent" class="lyrics-content"></div>
-        <div id="lyricsVocabularyContent" class="lyrics-meta" hidden=""></div>
-        <div id="lyricsOtherContent" class="lyrics-meta" hidden=""></div>
-        <div id="lyricsEmptyState" class="lyrics-empty" hidden="">この楽曲には歌詞が登録されていません。</div>
+        <div id="lyricsVocabularyContent" class="lyrics-meta" hidden></div>
+        <div id="lyricsOtherContent" class="lyrics-meta" hidden></div>
+        <div id="lyricsEmptyState" class="lyrics-empty" hidden>この楽曲には歌詞が登録されていません。</div>
       </div>
 
       <div class="modal-footer">
-        
+        <button id="lyricsEditShortcutBtn" type="button" class="btn btn-secondary">この楽曲を編集</button>
         <button type="button" class="btn btn-primary" data-close-modal="lyricsModal">閉じる</button>
       </div>
     </div>
@@ -2161,7 +2425,29 @@
   </div>
 
   <!-- Confirm Modal (Delete Track / Overwrite JSON) -->
-  
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle" class="modal-title">確認</h2>
+        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="閉じる">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-message"></p>
+        <div id="confirmModalHighlight" class="confirm-highlight" hidden></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">キャンセル</button>
+        <button id="confirmOkBtn" type="button" class="btn btn-danger">実行する</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
@@ -2256,7 +2542,7 @@
         SCHEMA_VERSION: 2,
         STORAGE_KEY: PUBLIC_MODE
           ? "smj_public_v1:" + location.pathname.replace(/index\.html$/i,"")
-          : "jukebox_app_data_v1",
+          : "smj_app_data_v1",
         EXPORT_FILENAME: "smj.json",
         MUSIC_FOLDER: "music",
         COVER_FOLDER: "cover",
@@ -2561,6 +2847,7 @@
               coverPath,
               description,
               lyrics,
+              lyricsSync: LyricsTiming.validate(item.lyricsSync, lyrics),
               science: scienceWithCategories(item.science,categoryIds,settings.categories),
               ...normalizeLearningFields(item),
               categoryIds
@@ -2590,6 +2877,7 @@
               coverPath: t.coverPath,
               description: t.description,
               lyrics: t.lyrics,
+              lyricsSync: t.lyricsSync || undefined,
               science: scienceWithCategories(t.science,t.categoryIds,settings.categories),
               vocabulary: t.vocabulary || "",
               otherTitle: t.otherTitle || "その他",
@@ -2653,7 +2941,7 @@
           // 編集専用DOMを出力から物理的に除去。共通コードは公開モードでは編集経路を起動しない。
           const categoryManagement = root.querySelector("#categoryForm")?.closest("details");
           categoryManagement?.remove();
-          root.querySelectorAll(".header-actions,#audioFileInput,#jsonFileInput,#smMode,#smAdd,#smTools,#compactDropZone,#emptyStateZone,#globalDragOverlay,#editModal,#confirmModal,#lyricsEditShortcutBtn").forEach(el => el.remove());
+          root.querySelectorAll(".header-actions,#audioFileInput,#jsonFileInput,#smMode,#smAdd,#smTools,#compactDropZone,#emptyStateZone,#globalDragOverlay,#editModal,#syncModal,#confirmModal,#lyricsEditShortcutBtn").forEach(el => el.remove());
           root.querySelector("#smShelfTitle").textContent = "地図に未配置の楽曲";
           const blob = new Blob(["<!DOCTYPE html>\n" + root.outerHTML], {type:"text/html;charset=utf-8"});
           const url = URL.createObjectURL(blob);
@@ -2697,6 +2985,108 @@
       /* =========================================================================
        * 5. TRACK STORE (Data Management Layer)
        * ========================================================================= */
+      // Offsets use textarea UTF-16 indices and LF. Keep the original line endings in lyrics.
+      const LyricsTiming = {
+        text: source => source.replace(/\r\n?/g, "\n"),
+        validate(data, source) {
+          if (data?.version !== 1 || data.source !== source || !Array.isArray(data.blocks)) return null;
+          const text = this.text(source), blocks = [];
+          const boundary = i => Number.isInteger(i) && i >= 0 && i <= text.length &&
+            !(/[\uD800-\uDBFF]/.test(text[i-1]) && /[\uDC00-\uDFFF]/.test(text[i]));
+          let end = 0;
+          for (const b of data.blocks) {
+            if (!b || !boundary(b.startOffset) || !boundary(b.endOffset) ||
+                b.startOffset < end || b.endOffset <= b.startOffset ||
+                !text.slice(b.startOffset, b.endOffset).trim() ||
+                !(b.startTime === null || Number.isSafeInteger(b.startTime) && b.startTime >= 0)) return null;
+            end = b.endOffset;
+            const block = { startOffset:b.startOffset, endOffset:end, startTime:b.startTime };
+            if (b.pending === true && b.startTime === null) block.pending = true;
+            blocks.push(block);
+          }
+          return blocks.length ? { version:1, source, blocks } : null;
+        },
+        block(startOffset, endOffset) {
+          return { startOffset, endOffset, startTime:null, pending:true };
+        },
+        split(source) {
+          const blocks = [];
+          let current;
+          for (const line of this.text(source).matchAll(/^.*$/gm)) {
+            if (!line[0].trim()) { current = null; continue; }
+            const end = line.index + line[0].length;
+            if (current) current.endOffset = end;
+            else blocks.push(current = this.block(line.index, end));
+          }
+          return {version:1, source, blocks};
+        },
+        replace(data, start, end) {
+          const text = this.text(data.source), blocks = [];
+          const fragment = (a,b) => {
+            if (text.slice(a,b).trim()) blocks.push({startOffset:a, endOffset:b, startTime:null});
+          };
+          for (const b of data.blocks) {
+            if (b.endOffset <= start || b.startOffset >= end) blocks.push(b);
+            else {
+              if (b.startOffset < start) fragment(b.startOffset, start);
+              if (end < b.endOffset) fragment(end, b.endOffset);
+            }
+          }
+          blocks.push(this.block(start,end));
+          data.blocks = blocks.sort((a,b) => a.startOffset - b.startOffset);
+        },
+        assign(data, duration) {
+          if (!Number.isFinite(duration) || duration <= 0 || !data?.blocks.some(b => b.pending)) return false;
+          const text = this.text(data.source);
+          const count = s => Array.from(s.replace(/\s/gu,"")).length;
+          const total = count(text);
+          if (!total) return false;
+          let offset = 0, chars = 0;
+          for (const b of data.blocks) {
+            if (!b.pending || b.startTime !== null) continue;
+            chars += count(text.slice(offset,b.startOffset));
+            offset = b.startOffset;
+            b.startTime = Math.min(Math.floor(duration), Math.round(duration * chars / total));
+            delete b.pending;
+          }
+          return true;
+        }
+      };
+        function renderTimedLyricText(target, text, groups, base = 0, pieceClass = "view-timed-piece") {
+          const fragment = document.createDocumentFragment();
+          const value = String(text ?? "");
+          // Keep original character offsets even when ** markers are hidden.
+          function appendText(parent, str, offset) {
+            let cursor = 0;
+            for (const group of groups) {
+              const a = Math.max(0, group.start - offset);
+              const b = Math.min(str.length, group.end - offset);
+              if (b <= a) continue;
+              if (a > cursor) parent.append(document.createTextNode(str.slice(cursor, a)));
+              const part = document.createElement("span");
+              part.className = pieceClass;
+              part.dataset.viewBlock = String(group.index);
+              part.textContent = str.slice(a, b);
+              parent.append(part);
+              group.parts.push(part);
+              cursor = b;
+            }
+            if (cursor < str.length) parent.append(document.createTextNode(str.slice(cursor)));
+          }
+          const pattern = /\*\*([^*\r\n]+)\*\*/g;
+          let last = 0;
+          for (const match of value.matchAll(pattern)) {
+            appendText(fragment, value.slice(last, match.index), base + last);
+            const strong = document.createElement("strong");
+            appendText(strong, match[1], base + match.index + 2);
+            fragment.append(strong);
+            last = match.index + match[0].length;
+          }
+          appendText(fragment, value.slice(last), base + last);
+          target.replaceChildren(fragment);
+        }
+
+
       const TrackStore = (() => {
         let tracks = [];
         let settings = { ...CONFIG.DEFAULT_SETTINGS };
@@ -2798,6 +3188,7 @@
               coverPath: "",
               description: "",
               lyrics: "",
+              lyricsSync: null,
               vocabulary: "",
               otherTitle: "その他",
               other: "",
@@ -2836,6 +3227,7 @@
             coverPath: updates.coverPath,
             description: updates.description,
             lyrics: updates.lyrics,
+            lyricsSync: LyricsTiming.validate("lyricsSync" in updates ? updates.lyricsSync : prev.lyricsSync, updates.lyrics),
             vocabulary: updates.vocabulary ?? prev.vocabulary ?? "",
             otherTitle: updates.otherTitle ?? prev.otherTitle ?? "その他",
             other: updates.other ?? prev.other ?? "",
@@ -2986,6 +3378,7 @@
           if (playbackSettings().shuffle) rebuildShuffleQueue(currentTrackId);
         }
         let isPlaying = false;
+        let playbackStopped = false;
         let errorTrackIds = new Set();
 
         // シャッフル再生キュー（全曲一巡方式で重複再生を防止）
@@ -3134,6 +3527,7 @@
           currentTrackId = null;
           playbackCategoryId = "default";
           isPlaying = false;
+          playbackStopped = true;
           shuffleQueue = [];
           shuffleCursor = -1;
           emit("stateChange");
@@ -3347,6 +3741,7 @@
               } else {
                 isPlaying = false;
                 audio.pause();
+                playbackStopped = true;
                 audio.currentTime = 0;
                 emit("stateChange");
                 emit("timeUpdate");
@@ -3365,6 +3760,7 @@
           } else {
             isPlaying = false;
             audio.pause();
+            playbackStopped = true;
             audio.currentTime = 0;
             emit("stateChange");
             emit("timeUpdate");
@@ -3413,6 +3809,7 @@
         function seekTo(seconds) {
           if (!currentTrackId || !Number.isFinite(audio.duration)) return;
           pendingResume = null;
+          playbackStopped = false;
           audio.currentTime = Utils.clamp(seconds, 0, audio.duration);
           saveResume(true);
           emit("timeUpdate");
@@ -3465,6 +3862,7 @@
             currentTrackId,
             currentTrack,
             isPlaying,
+            playbackStopped: playbackStopped || audio.ended || !!audio.error,
             currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
             duration: Number.isFinite(audio.duration) ? audio.duration : 0,
             errorTrackIds: new Set(errorTrackIds),
@@ -3492,10 +3890,20 @@
 
         // Audio Native Events
         audio.addEventListener("timeupdate", () => { tickSleep(); emit("timeUpdate"); });
-        audio.addEventListener("loadedmetadata", () => { applyPendingResume(); emit("timeUpdate"); });
-        audio.addEventListener("durationchange", () => emit("timeUpdate"));
+        audio.addEventListener("loadedmetadata", () => { applyPendingResume(); refreshDuration(); });
+        audio.addEventListener("durationchange", refreshDuration);
+        function refreshDuration() {
+          const track = TrackStore.getTrackById(currentTrackId);
+          if (track && LyricsTiming.assign(track.lyricsSync, audio.duration)) {
+            StorageService.saveToLocalStorage(TrackStore.getTracks(), TrackStore.getSettings());
+            emit("timingReady");
+          }
+          emit("timeUpdate");
+        }
         audio.addEventListener("play", () => {
+          playbackStopped = false;
           isPlaying = true;
+
           emit("stateChange");
         });
         audio.addEventListener("pause", () => {
@@ -3670,6 +4078,8 @@
 
         function closeCurrentModal() {
           if (!openModalId) return;
+          if (openModalId === "syncModal") { returnToEdit(); return; }
+          if (openModalId === "lyricsModal") renderTiming(null);
           const modalEl = document.getElementById(openModalId);
           if (modalEl) {
             modalEl.classList.remove("is-open");
@@ -3772,6 +4182,213 @@
           img.src = Utils.encodeMediaSrc(path);
         }
 
+        const byId = id => document.getElementById(id);
+        const syncModal = byId("syncModal"), syncText = byId("syncText"), syncRows = byId("syncRows");
+        const resetMessage = "歌詞本文が変更されています。以前の同期設定を解除して再設定しますか？";
+        let originalLyrics, editSync, draft, probe, duration, position, seekOnLoad;
+        const currentLyrics = () => editLyricsInput.value === LyricsTiming.text(originalLyrics)
+          ? originalLyrics : editLyricsInput.value;
+        const stamp = s => s === null ? "" : String(Math.floor(s/60)).padStart(2,"0") + ":" + String(Math.floor(s%60)).padStart(2,"0");
+        const hasTime = b => b.startTime !== null;
+        function returnToEdit() {
+          if (probe) {
+            probe.onloadedmetadata = probe.ondurationchange = probe.onerror = null;
+            probe.removeAttribute("src");
+            probe.load();
+            probe = null;
+          }
+          draft = null;
+          syncModal.classList.remove("is-open");
+          openModalId = editModal.id;
+          editModal.classList.add("is-open");
+          byId("syncOpen").focus({preventScroll:true});
+        }
+        function refreshEditor() {
+          if (!draft) return;
+          const state = PlayerEngine.getState(), own = state.currentTrackId === editingTrackId;
+          const previousDuration = duration;
+          const length = own && state.duration || probe?.duration;
+          if (Number.isFinite(length) && length > 0) duration = length;
+          if (own && state.duration) {
+            if (seekOnLoad !== null) {
+              const target = seekOnLoad;
+              seekOnLoad = null;
+              PlayerEngine.seekTo(target);
+              return;
+            }
+            position = state.currentTime;
+          }
+          if (duration && !previousDuration) draft.blocks.forEach((b,i) => {
+            if (!b.replaceWhenReady) return;
+            delete b.replaceWhenReady;
+            b.startTime = null;
+            b.pending = true;
+            syncRows.children[i].querySelector("input").value = "";
+          });
+          if (LyricsTiming.assign(draft,duration)) {
+            draft.blocks.forEach((b,i) => {
+              const input = syncRows.children[i]?.querySelector("input");
+              if (input && !input.value && hasTime(b)) input.value = stamp(b.startTime);
+            });
+          }
+          if (duration !== previousDuration) checkTimes();
+          byId("syncClock").textContent = stamp(position) + " / " + (duration ? stamp(duration) : "--:--");
+          byId("syncSeek").disabled = !duration;
+          byId("syncSeek").max = duration;
+          byId("syncSeek").value = position;
+          byId("syncPlay").textContent = own && state.isPlaying ? "Ⅱ 一時停止" : "▶ 再生";
+        }
+        function checkTimes() {
+          let previous = -1, invalid = false, reversed = false, duplicate = false;
+          const seen = new Set();
+          draft.blocks.forEach((b,i) => {
+            const t = b.startTime;
+            const bad = hasTime(b) && (!Number.isSafeInteger(t) || t < 0 || duration > 0 && t > duration);
+            syncRows.children[i].querySelector("input").setAttribute("aria-invalid",String(bad));
+            if (bad) invalid = true;
+            else if (hasTime(b)) {
+              if (seen.has(t)) duplicate = true;
+              if (t < previous) reversed = true;
+              previous = t;
+              seen.add(t);
+            }
+          });
+          const warning = (reversed ? "開始時刻が逆転しています。" : "") + (duplicate ? "同じ開始時刻があります。" : "");
+          byId("syncNotice").textContent = invalid ? "開始時刻を曲の長さ以内の分:秒（例 01:25）で入力してください。" :
+            warning + (draft.blocks.some(b=>b.pending || b.replaceWhenReady) ? "曲の長さを取得するまで仮設定を保留中です。" : "");
+          return {invalid,warning};
+        }
+        function renderBlocks() {
+          LyricsTiming.assign(draft,duration);
+          syncRows.replaceChildren();
+          draft.blocks.forEach((b,i) => {
+            const row = document.createElement("div"), num = document.createElement("b");
+            const excerpt = document.createElement("span"), input = document.createElement("input");
+            const capture = document.createElement("button");
+            row.className = "sync-row";
+            num.textContent = String(i+1).padStart(2,"0");
+            excerpt.textContent = syncText.value.slice(b.startOffset,b.endOffset);
+            input.className = "form-input";
+            input.placeholder = "未登録";
+            input.setAttribute("aria-label","ブロック " + (i+1) + " の開始時刻");
+            input.value = stamp(b.startTime);
+            input.oninput = () => {
+              delete b.pending;
+              delete b.replaceWhenReady;
+              const v = input.value.trim(), match = /^(\d+):([0-5]\d)$/.exec(v);
+              b.startTime = !v ? null : match ? Number(match[1])*60 + Number(match[2]) : NaN;
+              checkTimes();
+            };
+            capture.className = "btn btn-secondary";
+            capture.textContent = "現在時刻";
+            capture.onclick = () => {
+              refreshEditor();
+              if (!duration) {
+                alert("対象曲の再生位置を取得できません。対象曲を再生してください。"); return;
+              }
+              input.value = stamp(position);
+              input.oninput();
+            };
+            row.append(num,excerpt,input,capture);
+            syncRows.append(row);
+          });
+          byId("syncAssign").disabled = !draft.blocks.length;
+          checkTimes();
+        }
+        if (!PUBLIC_MODE) {
+        byId("syncOpen").onclick = () => {
+          const track = TrackStore.getTrackById(editingTrackId);
+          const path = Utils.normalizeRelativePath(editAudioPathInput.value.trim(),CONFIG.MUSIC_FOLDER);
+          if (path !== track.audioPath) { alert("音源を変更した場合は、先に楽曲情報を保存してください。"); return; }
+          const source = currentLyrics();
+          if (editSync && editSync.source !== source && !confirm(resetMessage)) return;
+          draft = editSync?.source === source ? LyricsTiming.validate(editSync,source) : LyricsTiming.split(source);
+          duration = position = 0;
+          seekOnLoad = null;
+          syncText.value = LyricsTiming.text(source);
+          syncText.setSelectionRange(0,0);
+          syncText.scrollTop = 0;
+          byId("syncTitle").textContent = "歌詞同期設定 ｜ " + (editTitleInput.value.trim() || track.title);
+          editCoverPreview.querySelector("video")?.pause();
+          editModal.classList.remove("is-open");
+          openModalId = syncModal.id;
+          syncModal.classList.add("is-open");
+          syncModal.querySelector(".modal-body").scrollTop = 0;
+          byId("syncPlay").focus();
+          renderBlocks();
+          refreshEditor();
+          if (!duration) {
+            probe = new Audio();
+            probe.preload = "metadata";
+            probe.onloadedmetadata = probe.ondurationchange = refreshEditor;
+            probe.src = Utils.encodeMediaSrc(track.audioPath);
+          }
+        };
+        byId("syncPlay").onclick = () => {
+          const state = PlayerEngine.getState();
+          if (state.currentTrackId === editingTrackId && state.isPlaying) PlayerEngine.pause();
+          else {
+            seekOnLoad = state.currentTrackId !== editingTrackId && position ? position : null;
+            PlayerEngine.playTrackById(editingTrackId);
+          }
+        };
+        byId("syncSeek").oninput = e => {
+          position = Number(e.target.value);
+          const state = PlayerEngine.getState();
+          if (state.currentTrackId === editingTrackId && state.duration) PlayerEngine.seekTo(position);
+          else refreshEditor();
+        };
+        PlayerEngine.subscribe(() => { if (draft) refreshEditor(); });
+        byId("syncRegister").onmousedown = e => e.preventDefault();
+        byId("syncRegister").onclick = () => {
+          const start = syncText.selectionStart, end = syncText.selectionEnd;
+          if (!syncText.value.slice(start,end).trim()) { alert("歌詞の範囲を選択してください。"); return; }
+          if (checkTimes().invalid) { alert("開始時刻の入力を修正してください。"); return; }
+          if (draft.blocks.some(b=>b.startOffset===start && b.endOffset===end)) return;
+          if (draft.blocks.some(b=>hasTime(b) && b.startOffset<end && b.endOffset>start) &&
+              !confirm("重なるブロックの登録時刻が失われます。選択部分を仮設定し、残りの断片を未登録にしますか？")) return;
+          LyricsTiming.replace(draft,start,end);
+          renderBlocks();
+        };
+        byId("syncSplit").onclick = () => {
+          const split = LyricsTiming.split(draft.source);
+          const old = new Map(draft.blocks.map(b => [b.startOffset,b]));
+          split.blocks = split.blocks.map(b => {
+            const prev = old.get(b.startOffset);
+            if (prev?.endOffset !== b.endOffset) return b;
+            old.delete(b.startOffset);
+            return prev;
+          });
+          if (old.size && !confirm("空行で再分割しますか？ 範囲が変わるブロックの時刻は失われます。")) return;
+          draft = split;
+          renderBlocks();
+        };
+        byId("syncAssign").onclick = () => {
+          if (!confirm(duration ? "手動設定を含むすべての開始時刻を上書きしますか？" :
+              "曲の長さを取得後、すべての時刻を上書きしますか？ 取得前に手動調整した時刻は保護します。")) return;
+          for (const b of draft.blocks) {
+            if (duration || b.startTime === null) { b.startTime = null; b.pending = true; }
+            else b.replaceWhenReady = true;
+          }
+          renderBlocks();
+        };
+        byId("syncClear").onclick = () => {
+          if (!confirm("すべての同期設定を解除しますか？ 歌詞本文は残ります。")) return;
+          draft.blocks = [];
+          renderBlocks();
+        };
+        byId("syncApply").onclick = () => {
+          if (draft.blocks.some(b=>b.replaceWhenReady)) {
+            if (!confirm("曲の長さが未取得です。登録済み時刻の上書きを取り消し、未登録分だけ割り振りを保留しますか？")) return;
+            draft.blocks.forEach(b=>delete b.replaceWhenReady);
+          }
+          const {invalid,warning} = checkTimes();
+          if (invalid) { syncRows.querySelector('[aria-invalid="true"]').focus(); return; }
+          if (warning && !confirm(warning + " このまま確定しますか？")) return;
+          editSync = draft.blocks.length ? draft : null;
+          returnToEdit();
+        };
+        }
         function openEditModal(trackId) {
           if (PUBLIC_MODE) return;
           const track = TrackStore.getTrackById(trackId);
@@ -3803,6 +4420,8 @@
           editCoverPathInput.value = track.coverPath;
           editDescInput.value = track.description;
           editLyricsInput.value = track.lyrics;
+          originalLyrics = track.lyrics;
+          editSync = track.lyricsSync;
           editVocabularyInput.value = track.vocabulary || "";
           editOtherTitleInput.value = track.otherTitle || "その他";
           editOtherInput.value = track.other || "";
@@ -3811,6 +4430,84 @@
           openModal(editModal);
         }
 
+        const follow = byId("syncFollow");
+        let gesture = null, interacting = false, manualUntil = 0;
+        function followLine() {
+          if (!highlighted || !follow.checked || interacting || performance.now() < manualUntil ||
+              !window.getSelection().isCollapsed || lyricsContent.hidden) return;
+          const box = lyricsContent.getBoundingClientRect();
+          const target = highlighted.parts[0]?.getBoundingClientRect();
+          if (!target) return;
+          const inset = Math.max(0, Math.min(box.height * .33, (box.height - target.height)/2));
+          lyricsContent.scrollTop += target.top - box.top - inset;
+        }
+        follow.onchange = () => { manualUntil = 0; followLine(); };
+        lyricsContent.addEventListener("wheel", () => { manualUntil = performance.now()+1200; }, {passive:true});
+        lyricsContent.addEventListener("pointerdown", e => {
+          interacting = true;
+          gesture = {x:e.clientX, y:e.clientY, top:lyricsContent.scrollTop, el:e.target.closest(".timed-line"),
+            at:performance.now(), moved:!window.getSelection().isCollapsed};
+        });
+        lyricsContent.addEventListener("pointermove", e => {
+          if (gesture && Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>8) gesture.moved = true;
+        });
+        window.addEventListener("pointerup", () => { interacting = false; });
+        lyricsContent.addEventListener("pointercancel", () => {
+          gesture = null;
+          interacting = false;
+          manualUntil = performance.now()+1200;
+        });
+        lyricsContent.addEventListener("click", e => {
+          const g = gesture;
+          gesture = null;
+          if (e.detail && (!g || g.moved || g.el !== e.target.closest(".timed-line") || Math.abs(g.top-lyricsContent.scrollTop)>2 ||
+              performance.now()-g.at>600)) return;
+          if (!window.getSelection().isCollapsed) return;
+          const line = timedLines.find(item=>item.parts.includes(e.target.closest(".timed-line")));
+          const st = PlayerEngine.getState();
+          if (line && st.currentTrackId === lyricsTrackId && st.duration >= line.time && st.duration > 0) {
+            manualUntil = 0;
+            PlayerEngine.seekTo(line.time);
+          }
+        });
+        let timedLines = [], highlighted = null;
+        function renderTiming(track) {
+          timedLines = [];
+          highlighted = null;
+          const data = track?.lyricsSync;
+          byId("syncFollowLabel").hidden = !data?.blocks.some(hasTime);
+          lyricsContent.classList.toggle("timed-content", !byId("syncFollowLabel").hidden);
+          lyricsContent.scrollTop = 0;
+          gesture = null;
+          interacting = false;
+          manualUntil = 0;
+          if (!data?.blocks.some(hasTime)) return;
+          const text = LyricsTiming.text(track.lyrics);
+          timedLines = data.blocks.filter(hasTime).map((b,index)=>({index,start:b.startOffset,end:b.endOffset,time:b.startTime,parts:[]}));
+          renderTimedLyricText(lyricsContent,text,timedLines,0,"timed-line");
+          timedLines = timedLines.filter(b=>b.parts.length);
+          updateHighlight();
+        }
+        function updateHighlight() {
+          if (!timedLines.length || openModalId !== "lyricsModal") return;
+          const state = PlayerEngine.getState();
+          let next = null;
+          if (state.currentTrackId === lyricsTrackId && !state.playbackStopped && state.duration > 0) {
+            for (const line of timedLines) {
+              if (line.time <= state.currentTime && (!next || line.time >= next.time)) next = line;
+            }
+          }
+          if (next === highlighted) return;
+          highlighted?.parts.forEach(el=>el.classList.remove("singing"));
+          highlighted = next;
+          next?.parts.forEach(el=>el.classList.add("singing"));
+          followLine();
+        }
+        PlayerEngine.subscribe(event => {
+          if (openModalId !== "lyricsModal" || lyricsContent.hidden) return;
+          if (event === "timingReady") renderTiming(TrackStore.getTrackById(lyricsTrackId));
+          else updateHighlight();
+        });
         function showInfoTab(key) {
           const track = TrackStore.getTrackById(lyricsTrackId);
           if (!track) return;
@@ -3829,6 +4526,7 @@
           const label = key === "lyrics" ? "歌詞" : key === "description" ? "技術解説" : key === "vocabulary" ? "用語説明" : track.otherTitle || "その他";
           lyricsEmptyState.textContent = `${label}は登録されていません。`;
           lyricsModal.querySelector(".modal-body").scrollTop = 0;
+          renderTiming(key === "lyrics" ? track : null);
         }
 
         function openLyricsModal(trackId) {
@@ -3837,8 +4535,8 @@
           lyricsTrackId = track.id;
           lyricsModalTitle.textContent = `楽曲情報：${track.title}`;
           infoTabs.find(btn => btn.dataset.infoTab === "other").textContent = track.otherTitle || "その他";
-          showInfoTab("lyrics");
           openModal(lyricsModal);
+          showInfoTab("lyrics");
           lyricsModal.querySelector(".modal-body").scrollTop = 0;
         }
 
@@ -3932,7 +4630,7 @@
           });
 
           // Backdrop click
-          [editModal, lyricsModal, coverViewModal, confirmModal, document.getElementById("viewModal")].filter(Boolean).forEach((backdrop) => {
+          [syncModal, editModal, lyricsModal, coverViewModal, confirmModal, document.getElementById("viewModal")].filter(Boolean).forEach((backdrop) => {
             backdrop.addEventListener("click", (e) => {
               if (e.target === backdrop) {
                 closeCurrentModal();
@@ -4038,6 +4736,8 @@
             const categoryIds = [...document.querySelectorAll("#editCategories input:checked")].map(el => el.value);
             const path=objectPath(sm("smPath").value);
             if(sm("smPath").value.trim() && !path)return showEditError("object/ 内の画像ファイル名を指定してください（WebP・PNG・JPEG・GIF・AVIF）。");
+            const lyrics = currentLyrics();
+            if (editSync && editSync.source !== lyrics && !confirm(resetMessage)) return;
             TrackStore.updateTrack(editingTrackId, {
               science:{...TrackStore.getTrackById(editingTrackId).science,path,fresh:sm("smNew").checked},
               categoryIds,
@@ -4045,7 +4745,8 @@
               audioPath: normalizedAudio,
               coverPath: normalizedCover,
               description: editDescInput.value,
-              lyrics: editLyricsInput.value,
+              lyrics,
+              lyricsSync: editSync?.source === lyrics ? editSync : null,
               vocabulary: editVocabularyInput.value,
               otherTitle: editOtherTitleInput.value.trim() || "その他",
               other: editOtherInput.value
@@ -4260,11 +4961,15 @@
           const state = PlayerEngine.getState();
           if (started && before !== id && viewEl("viewAuto").checked && state.currentTrackId === id && state.isPlaying) openView();
         }
+        let viewTimedGroups = [], viewHighlighted = null, viewTimingTrackId = null;
+        let viewLyricGesture = null, viewManualUntil = 0, viewLyricInteracting = false;
+
         // 日本語を含む文はまとめて扱い、英語の後に続く日本語訳だけを小さくする。
         function renderViewLyrics(target, text) {
           const hasJapanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
           const fragment = document.createDocumentFragment();
-          for (const line of String(text).split(/\r\n|\r|\n/)) {
+          let lineOffset = 0;
+          for (const line of LyricsTiming.text(String(text)).split("\n")) {
             const row = document.createElement("div");
             if (!line.trim()) {
               row.className = "smj-lyric-gap";
@@ -4281,17 +4986,42 @@
                 const en = document.createElement("span");
                 const ja = document.createElement("span");
                 ja.className = "smj-lyric-ja";
-                renderLearningText(en, mixed[1]);
-                renderLearningText(ja, mixed[2]);
+                renderTimedLyricText(en, mixed[1], viewTimedGroups, lineOffset);
+                renderTimedLyricText(ja, mixed[2], viewTimedGroups, lineOffset + mixed[1].length);
                 row.append(en, ja);
               } else {
                 if (hasJapanese.test(line)) row.classList.add("is-ja");
-                renderLearningText(row, line);
+                renderTimedLyricText(row, line, viewTimedGroups, lineOffset);
               }
             }
             fragment.append(row);
+            lineOffset += line.length + 1;
           }
           target.replaceChildren(fragment);
+        }
+
+        function followViewLyric() {
+          const part = viewHighlighted?.parts[0];
+          if (!part || !viewEl("viewFollow").checked || viewLyricInteracting ||
+              performance.now() < viewManualUntil || !window.getSelection()?.isCollapsed) return;
+          const box = viewEl("viewText");
+          const rect = box.getBoundingClientRect();
+          const line = part.getBoundingClientRect();
+          box.scrollTop += line.top - rect.top - rect.height * .28;
+        }
+        function updateViewHighlight(st) {
+          if (viewTab !== "lyrics" || !viewEl("viewModal").classList.contains("is-open")) return;
+          let next = null;
+          if (st.currentTrackId === viewTimingTrackId && !st.playbackStopped && st.duration > 0) {
+            for (const group of viewTimedGroups) {
+              if (group.time <= st.currentTime && (!next || group.time >= next.time)) next = group;
+            }
+          }
+          if (next === viewHighlighted) return;
+          viewHighlighted?.parts.forEach(part => part.classList.remove("is-singing"));
+          viewHighlighted = next;
+          next?.parts.forEach(part => part.classList.add("is-singing"));
+          followViewLyric();
         }
 
         function renderViewVocabulary(target, text) {
@@ -4338,23 +5068,36 @@
           const hasOther = !!(t.other || "").trim();
           if (viewTab === "other" && !hasOther) viewTab = "lyrics";
           viewEl("viewTabs").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.viewTab===viewTab));if(b.dataset.viewTab==="other"){b.textContent=t.otherTitle||"その他";b.hidden=!hasOther;}});
-          const content=t[viewTab]||"登録されていません。", textKey=JSON.stringify([t.id,viewTab,content]);
+          const content=t[viewTab]||"登録されていません。";
+          const timing = viewTab === "lyrics" ? LyricsTiming.validate(t.lyricsSync, t.lyrics) : null;
+          const textKey=JSON.stringify([t.id,viewTab,content,timing]);
           if(textKey!==viewTextKey){
             const target=viewEl("viewText");
             viewEl("viewTextFrame").dataset.viewMode=viewTab;
             target.dataset.viewMode=viewTab;
+            viewTimedGroups = (timing?.blocks || []).filter(b => b.startTime !== null).map((b,index) => ({
+              index, start:b.startOffset, end:b.endOffset, time:b.startTime, parts:[]
+            }));
+            viewHighlighted = null;
+            viewTimingTrackId = t.id;
+            viewLyricGesture = null;
+            viewLyricInteracting = false;
+            viewManualUntil = 0;
             if(viewTab==="lyrics") renderViewLyrics(target,content);
             else if(viewTab==="vocabulary") renderViewVocabulary(target,content);
             else renderLearningText(target,content);
+            viewEl("viewFollowLabel").hidden = !viewTimedGroups.some(g => g.parts.length);
             target.scrollTop=0;
             viewTextKey=textKey;
           }
+          updateViewHighlight(st);
         }
         function syncViewTime(){
           if(!viewEl("viewModal").classList.contains("is-open"))return;
           const st=PlayerEngine.getState(), el=viewEl("viewSeek");el.disabled=!(st.duration>0);
           if(!viewSeeking){el.max=st.duration||0;el.value=st.currentTime;}
           viewEl("viewTime").textContent=Utils.formatTime(viewSeeking?Number(el.value):st.currentTime)+" / "+Utils.formatTime(st.duration);
+          updateViewHighlight(st);
         }
         function bindView(){
           const sleepDialog=viewEl("sleepDialog");
@@ -4373,6 +5116,35 @@
           viewEl("viewMute").onclick=()=>PlayerEngine.toggleMute();viewEl("viewVolume").oninput=e=>PlayerEngine.setVolume(e.target.value);
           viewEl("viewFav").onclick=()=>{const t=PlayerEngine.getState().currentTrack;if(t){FavoriteStore.toggle(t.id);PlayerEngine.syncFavorites();renderTrackList();syncView();}};
           viewEl("viewTabs").onclick=e=>{const b=e.target.closest("[data-view-tab]");if(b){viewTab=b.dataset.viewTab;syncView();}};
+          const viewLyrics = viewEl("viewText");
+          viewEl("viewFollow").onchange = () => { viewManualUntil = 0; followViewLyric(); };
+          viewLyrics.addEventListener("wheel", () => { viewManualUntil = performance.now() + 1200; }, {passive:true});
+          viewLyrics.addEventListener("pointerdown", e => {
+            viewLyricInteracting = true;
+            viewLyricGesture = {x:e.clientX,y:e.clientY,top:viewLyrics.scrollTop,at:performance.now(),moved:false,
+              block:e.target.closest(".view-timed-piece")?.dataset.viewBlock};
+          });
+          viewLyrics.addEventListener("pointermove", e => {
+            if (viewLyricGesture && Math.hypot(e.clientX-viewLyricGesture.x,e.clientY-viewLyricGesture.y)>8) viewLyricGesture.moved = true;
+          });
+          window.addEventListener("pointerup", () => { viewLyricInteracting = false; });
+          viewLyrics.addEventListener("pointercancel", () => {
+            viewLyricGesture = null; viewLyricInteracting = false; viewManualUntil = performance.now()+1200;
+          });
+          viewLyrics.addEventListener("click", e => {
+            const g = viewLyricGesture;
+            viewLyricGesture = null;
+            const part = e.target.closest(".view-timed-piece");
+            if (!part || viewTab !== "lyrics" || !window.getSelection()?.isCollapsed) return;
+            if (e.detail && (!g || g.moved || g.block !== part.dataset.viewBlock ||
+                Math.abs(g.top-viewLyrics.scrollTop)>2 || performance.now()-g.at>600)) return;
+            const block = viewTimedGroups[Number(part.dataset.viewBlock)];
+            const st = PlayerEngine.getState();
+            if (block && st.currentTrackId === viewTimingTrackId && st.duration > 0 && block.time <= st.duration) {
+              viewManualUntil = 0;
+              PlayerEngine.seekTo(block.time);
+            }
+          });
           const seek=viewEl("viewSeek");seek.onpointerdown=()=>{viewSeeking=true;};seek.oninput=()=>{if(!viewSeeking)PlayerEngine.seekTo(Number(seek.value));syncViewTime();};seek.onchange=()=>{viewSeeking=false;PlayerEngine.seekTo(Number(seek.value));};seek.onpointercancel=()=>{viewSeeking=false;syncViewTime();};window.addEventListener("pointerup",()=>{if(viewSeeking){viewSeeking=false;PlayerEngine.seekTo(Number(seek.value));}});
           const full=viewEl("viewFull");full.hidden=!viewEl("viewModal").requestFullscreen;full.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else viewEl("viewModal").requestFullscreen().catch(()=>ToastUI.show("全画面表示に対応していません。","warning"));};
         }
@@ -5329,6 +6101,8 @@
               syncPlaybackVisuals();
             } else if (eventName === "timeUpdate") {
               syncTimeUI();
+            } else if (eventName === "timingReady") {
+              syncView();
             }
           });
 
@@ -5377,7 +6151,7 @@
       });
     })();
   </script>
-  <div id="usage-modal" class="plip-modal" hidden="" aria-hidden="true">
+  <div id="usage-modal" class="plip-modal" hidden aria-hidden="true">
     <section class="plip-modal-box" role="dialog" aria-modal="true" aria-labelledby="usage-title">
       <div class="plip-modal-header">
         <h2 id="usage-title" class="plip-modal-title">使い方</h2>
@@ -5395,7 +6169,7 @@
   <!-- ========================================================
        PLIP共通モーダル：作品の軌跡
        ======================================================== -->
-  <div id="trajectory-modal" class="plip-modal" hidden="" aria-hidden="true">
+  <div id="trajectory-modal" class="plip-modal" hidden aria-hidden="true">
     <section class="plip-modal-box" role="dialog" aria-modal="true" aria-labelledby="trajectory-title">
       <div class="plip-modal-header">
         <h2 id="trajectory-title" class="plip-modal-title">作品の軌跡</h2>
@@ -5404,6 +6178,7 @@
       <div id="trajectory-copy" class="trajectory-history-content">
         <!-- LINK HPはHTMLを直接取得するため、軌跡は静的HTMLに記録する。新しい履歴を上に追加。 -->
         <div id="plip-history-modal">
+          <article><h3>SMJ 1.9　2026.12.21</h3><ul><li>歌詞同期設定・仮時刻の割り振り・手動調整、鑑賞と楽曲情報での歌詞強調・自動スクロール・シークに対応。</li><li>同期データをJSON保存・公開版に反映。SMJ専用のブラウザ保存領域に分離。</li></ul></article>
           <article><h3>SMJ 1.8　2026.12.19</h3><ul><li>SCIENCE MAPのサイズ変更を四隅ハンドルのドラッグ方式に改良。</li><li>楽曲編集の項目表示を整理し、技術画像のドラッグ＆ドロップ登録とサムネール表示に対応。</li><li>技術解説・用語説明を整理し、鑑賞画面の太字表示に対応。未登録の追加項目は鑑賞・楽曲情報画面で非表示。歌詞の日英自動装飾とジャケット背景、技術解説・用語説明の表示を改良。MAPとJUKEBOXのカテゴリーを統合し、複数所属の分割光輪に対応。編集版から公開版HTMLを出力し、外部JSONの自動読込に対応。</li></ul></article>
           <article><h3>SMJ 1.0　2026.12.18</h3><ul><li>SCIENCE MAPからの再生、技術画像・光輪・NEW! の設定、配置の保存に対応。</li></ul></article>
           <article><h3>Version 1.24　2026.12.12</h3><ul><li>スマホ幅で上部の編集・補助ボタンを非表示にし、音楽鑑賞に集中できる表示へ調整。</li><li>PC・スマホ共通で下部カバーアートから鑑賞モードを開く方式に統一し、独立した鑑賞ボタンを廃止。</li></ul></article>
@@ -5629,4 +6404,6 @@
 
       // 作品固有JavaScript：ここまで
     })();
-  </script></body></html>
+  </script>
+</body>
+</html>
