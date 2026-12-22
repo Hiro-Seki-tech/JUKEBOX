@@ -2,7 +2,7 @@
   "app": "JUKEBOX",
   "schemaVersion": 2,
   "categoryModel": "unified",
-  "exportedAt": "2026-12-19T12:18:18.263Z",
+  "exportedAt": "2026-12-22T15:51:53.989Z",
   "settings": {
     "volume": 0.57,
     "muted": false,
@@ -44,6 +44,72 @@
       "coverPath": "cover/レトロ核融合.jpeg",
       "description": "**【How Do We Build a Tiny Sun on Earth? / 地上に小さな太陽をつくる核融合発電】**\n\n**English:**\n**Nuclear fusion** is the process that powers the Sun, where light atoms like hydrogen smash together and merge to release enormous energy. On Earth, fuel gases (deuterium and tritium, derived from seawater) must be heated to over 100 million degrees Celsius—turning into an electrically charged gas called **plasma**. Since no solid container can withstand such heat, scientists use powerful **superconducting magnets** in a donut-shaped chamber (a **tokamak**) to levitate and **confine** the plasma in mid-air. Unlike conventional nuclear fission, fusion produces no CO₂ during generation and stops naturally if the fuel supply is cut off, making it a promising clean energy source.\n\n**日本語訳:**\n**核融合**とは、太陽の中心で水素などの軽い原子同士がぶつかり合い、合体（融合）することで莫大なエネルギーを生み出す現象です。地上でこれを再現するには、海水から得られる燃料ガス（重水素や三重水素）を摂氏1億度以上に加熱し、電気を帯びた気体である**プラズマ**状態にする必要があります。この超高温に耐えられる固体の容器は存在しないため、科学者たちはドーナツ型の容器（**トカマク**）に強力な**超電導磁石**を配置し、磁場の力でプラズマを空中に浮かせて**閉じ込め**ます。従来の原子力発電（核分裂）とは異なり、発電時に二酸化炭素（CO₂）を出さず、燃料供給を止めれば反応が自然に止まることから、次世代のクリーンエネルギーとして期待されています。",
       "lyrics": "Look up at the stars...\nThe secret of the universe is waking up on Earth.\n\n夜空に輝く 太陽のエネルギー\nHydrogen atoms fusing deep inside the core\n軽い原子同士が ひとつに重なるとき\nReleasing endless power, more than ever before\n二酸化炭素を出さない 究極のクリーン技術\nA brand new era of science is knocking at the door\n\nA tiny sun on Earth! （地上に小さな太陽を）\nShining through the cosmic night! （銀河の夜を照らす光）\nNuclear fusion, burning clean and bright!\n一億度のプラズマを 磁場のリングに閉じ込めて\nCreating limitless energy for the future of mankind!\n\n\"Fusion\" means joining together as one.\n\"Limitless\" means power that will never run out.\n星の輝きを その手に灯して……\n\nClean, safe, and eternal.\nPLIP Science Voices.",
+      "lyricsSync": {
+        "version": 1,
+        "source": "Look up at the stars...\nThe secret of the universe is waking up on Earth.\n\n夜空に輝く 太陽のエネルギー\nHydrogen atoms fusing deep inside the core\n軽い原子同士が ひとつに重なるとき\nReleasing endless power, more than ever before\n二酸化炭素を出さない 究極のクリーン技術\nA brand new era of science is knocking at the door\n\nA tiny sun on Earth! （地上に小さな太陽を）\nShining through the cosmic night! （銀河の夜を照らす光）\nNuclear fusion, burning clean and bright!\n一億度のプラズマを 磁場のリングに閉じ込めて\nCreating limitless energy for the future of mankind!\n\n\"Fusion\" means joining together as one.\n\"Limitless\" means power that will never run out.\n星の輝きを その手に灯して……\n\nClean, safe, and eternal.\nPLIP Science Voices.",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 73,
+            "startTime": 0
+          },
+          {
+            "startOffset": 75,
+            "endOffset": 132,
+            "startTime": 33
+          },
+          {
+            "startOffset": 133,
+            "endOffset": 197,
+            "startTime": 42
+          },
+          {
+            "startOffset": 198,
+            "endOffset": 270,
+            "startTime": 53
+          },
+          {
+            "startOffset": 271,
+            "endOffset": 303,
+            "startTime": 64
+          },
+          {
+            "startOffset": 304,
+            "endOffset": 349,
+            "startTime": 70
+          },
+          {
+            "startOffset": 350,
+            "endOffset": 391,
+            "startTime": 75
+          },
+          {
+            "startOffset": 392,
+            "endOffset": 467,
+            "startTime": 79
+          },
+          {
+            "startOffset": 469,
+            "endOffset": 508,
+            "startTime": 93
+          },
+          {
+            "startOffset": 509,
+            "endOffset": 557,
+            "startTime": 97
+          },
+          {
+            "startOffset": 558,
+            "endOffset": 574,
+            "startTime": 102
+          },
+          {
+            "startOffset": 575,
+            "endOffset": 621,
+            "startTime": 113
+          }
+        ]
+      },
       "science": {
         "path": "object/黄金の太陽を抱くレトロ・トカマク.png",
         "field": "エネルギー",
@@ -66,6 +132,62 @@
       "coverPath": "cover/核融合.jpeg",
       "description": "**【The Ultimate Physics Challenge: 100 Million Degrees in a Magnetic Cage / 究極の物理：1億度を磁気の檻に閉じ込める】**\n\n**English:**\nHistorically, humanity **harnessed** nuclear power by splitting heavy atoms (**nuclear fission**). However, **nuclear fusion** takes the opposite approach by **merging** light atoms, such as deuterium and tritium, under extreme heat and pressure. The greatest challenge is **confinement**; no material on Earth can touch a 100-million-degree plasma without melting. To solve this, scientists use a \"magnetic cage\" created by powerful superconducting magnets. If we can achieve continuous, stable fusion, it will provide a virtually **inexhaustible** supply of electricity with zero carbon emissions and high **energy density**, transforming our global energy infrastructure.\n\n**日本語訳:**\n歴史的に、人類は重い原子を分割する（**核分裂**）ことで原子力を**利用して**きました。しかし、**核融合**はまったく逆のアプローチをとり、超高温・超高圧のもとで重水素や三重水素などの軽い原子を**結合（融合）**させます。最大の課題は**閉じ込め（confinement）**です。地球上のどんな物質も、1億度のプラズマに触れれば溶けてしまいます。これを解決するため、科学者たちは強力な超電導磁石による「磁気の檻」を使用します。もし持続的で安定した核融合を達成できれば、二酸化炭素排出ゼロで高い**エネルギー密度**を持つ、事実上**無尽蔵の**電力が供給されることになり、世界のエネルギー基盤を大きく変革することになるでしょう。",
       "lyrics": "Temperature rising: one hundred million degrees!\nLet's ignite the star on Earth!\n\n化石燃料の時代を超えて 人類が挑む夢\nSplitting atoms was the past, now we bring them together!\n海水にある重水素と リチウムから生まれる力\nFuel from the ocean, clean as the morning light!\n\n超電導の磁場が 熱いプラズマを操る\nMagnetic fields holding a star in the palm of science!\n\nIgnite the starlight! （星の光に火を灯せ）\nPowering a brand new world! （新しい世界を動かす力）\nNuclear fusion, the ultimate clean revolution!\n資源の奪い合いも 温暖化も超えて\nLimitless energy, shining for every generation!\n\nZero carbon emissions! High energy density!\n「核融合」それは、地球に太陽をつくる挑戦！\n\nThe future is bright.\nPLIP Science Voices.",
+      "lyricsSync": {
+        "version": 1,
+        "source": "Temperature rising: one hundred million degrees!\nLet's ignite the star on Earth!\n\n化石燃料の時代を超えて 人類が挑む夢\nSplitting atoms was the past, now we bring them together!\n海水にある重水素と リチウムから生まれる力\nFuel from the ocean, clean as the morning light!\n\n超電導の磁場が 熱いプラズマを操る\nMagnetic fields holding a star in the palm of science!\n\nIgnite the starlight! （星の光に火を灯せ）\nPowering a brand new world! （新しい世界を動かす力）\nNuclear fusion, the ultimate clean revolution!\n資源の奪い合いも 温暖化も超えて\nLimitless energy, shining for every generation!\n\nZero carbon emissions! High energy density!\n「核融合」それは、地球に太陽をつくる挑戦！\n\nThe future is bright.\nPLIP Science Voices.",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 80,
+            "startTime": 0
+          },
+          {
+            "startOffset": 82,
+            "endOffset": 158,
+            "startTime": 37
+          },
+          {
+            "startOffset": 159,
+            "endOffset": 229,
+            "startTime": 53
+          },
+          {
+            "startOffset": 231,
+            "endOffset": 303,
+            "startTime": 69
+          },
+          {
+            "startOffset": 305,
+            "endOffset": 337,
+            "startTime": 86
+          },
+          {
+            "startOffset": 338,
+            "endOffset": 378,
+            "startTime": 91
+          },
+          {
+            "startOffset": 379,
+            "endOffset": 425,
+            "startTime": 97
+          },
+          {
+            "startOffset": 426,
+            "endOffset": 490,
+            "startTime": 102
+          },
+          {
+            "startOffset": 492,
+            "endOffset": 557,
+            "startTime": 113
+          },
+          {
+            "startOffset": 559,
+            "endOffset": 601,
+            "startTime": 124
+          }
+        ]
+      },
       "science": {
         "path": "object/fusion.webp",
         "field": "エネルギー",
@@ -88,6 +210,72 @@
       "coverPath": "cover/生成AI.jpeg",
       "description": "**【Inside the Digital Mind: Transformers, Latent Space, and Reasoning / デジタルの頭脳の内部：トランスフォーマー、潜在空間、そして推論】**\n\n**English:**\n**Generative AI**, especially large language models (LLMs), learns from vast amounts of text, code, and media to create brand-new content from human prompts. It runs on the **Transformer** architecture, which uses an **attention mechanism** to weigh relationships between words across long contexts. During training, AI maps knowledge into a high-dimensional mathematical realm called **latent space**, where related concepts cluster together. Modern frontier models go beyond instant pattern matching by using **chain-of-thought reasoning**—breaking complex problems into logical steps before answering—turning AI into an intellectual collaborator.\n\n**日本語訳:**\n**生成AI**、特に大規模言語モデル（LLM）は、膨大な文章やコード、メディアを学習し、人間の指示（プロンプト）から新しいコンテンツを生み出す技術です。その基盤となる**トランスフォーマー**は、長い文脈の中で単語同士の関係性の重みを計算する**アテンション機構（注意機構）**を備えています。学習の過程で、AIは知識を**潜在空間（レイテント・スペース）**と呼ばれる高次元の数学空間に配置し、関連する概念同士を近くにまとめます。さらに現代の最先端モデルは、単なるパターン照合を超え、**思考の連鎖（Chain-of-Thought）による推論**を用いて複雑な問題を論理的なステップに分解してから答えることで、知的なコラボレーターへと進化しています。[cite: 10]",
       "lyrics": "Billions of parameters waking in the dark...\nTurning pure language into a spark of thought.\n\n言葉の海から 意味を紡ぎ出す\nPredicting the next token, line by line\n膨大な知識の パターンを結びつけて\nGenerating answers in the digital mind\n思考の連鎖が 新しい視点を照らす\nReasoning deeper than ever before!\n\n見えない多次元の空間で\nConcepts collide and turn into brand new ideas!\n\nLatent space symphony! （潜在空間が奏でる交響曲）\nSparking pure creativity! （知性が弾ける創造の瞬間）\nGenerative AI, shaping thoughts into light!\n問いかけひとつで 無限の扉が開く\nExpanding human wisdom, clear and bright!\n\n\"Transformer\" — connecting every word with attention.\n\"Reasoning\" — thinking step by step before speaking.\n人間の想像力と、AIの推論が響き合う……\n\nFrom prompts to possibilities.\nPLIP Science Voices.",
+      "lyricsSync": {
+        "version": 1,
+        "source": "Billions of parameters waking in the dark...\nTurning pure language into a spark of thought.\n\n言葉の海から 意味を紡ぎ出す\nPredicting the next token, line by line\n膨大な知識の パターンを結びつけて\nGenerating answers in the digital mind\n思考の連鎖が 新しい視点を照らす\nReasoning deeper than ever before!\n\n見えない多次元の空間で\nConcepts collide and turn into brand new ideas!\n\nLatent space symphony! （潜在空間が奏でる交響曲）\nSparking pure creativity! （知性が弾ける創造の瞬間）\nGenerative AI, shaping thoughts into light!\n問いかけひとつで 無限の扉が開く\nExpanding human wisdom, clear and bright!\n\n\"Transformer\" — connecting every word with attention.\n\"Reasoning\" — thinking step by step before speaking.\n人間の想像力と、AIの推論が響き合う……\n\nFrom prompts to possibilities.\nPLIP Science Voices.",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 91,
+            "startTime": 0
+          },
+          {
+            "startOffset": 92,
+            "endOffset": 147,
+            "startTime": 32
+          },
+          {
+            "startOffset": 148,
+            "endOffset": 204,
+            "startTime": 40
+          },
+          {
+            "startOffset": 205,
+            "endOffset": 256,
+            "startTime": 48
+          },
+          {
+            "startOffset": 258,
+            "endOffset": 317,
+            "startTime": 62
+          },
+          {
+            "startOffset": 319,
+            "endOffset": 355,
+            "startTime": 77
+          },
+          {
+            "startOffset": 356,
+            "endOffset": 395,
+            "startTime": 79
+          },
+          {
+            "startOffset": 396,
+            "endOffset": 439,
+            "startTime": 81
+          },
+          {
+            "startOffset": 440,
+            "endOffset": 498,
+            "startTime": 85
+          },
+          {
+            "startOffset": 500,
+            "endOffset": 553,
+            "startTime": 108
+          },
+          {
+            "startOffset": 554,
+            "endOffset": 627,
+            "startTime": 112
+          },
+          {
+            "startOffset": 629,
+            "endOffset": 680,
+            "startTime": 122
+          }
+        ]
+      },
       "science": {
         "path": "object/generative_ai.webp",
         "field": "情報",
@@ -110,6 +298,77 @@
       "coverPath": "cover/フィジカルAI.jpeg",
       "description": "**【Beyond the Screen: Autonomous Agents and Physical AI / 画面を超えて：自律型エージェントとフィジカルAI】**\n\n**English:**\nArtificial intelligence is rapidly transitioning from passive tools that merely generate text to **autonomous** agents capable of independent planning, reasoning, and execution. Even more transformative is the emergence of **physical AI**—also known as **embodied AI**—where advanced neural networks are integrated into robots and autonomous vehicles. By processing real-time sensory data, these machines can navigate unpredictable environments and manipulate physical objects with human-like **dexterity**. While this breakthrough promises **unprecedented** productivity, it also introduces urgent challenges in **alignment** and real-time safety control as machines begin acting independently in the physical world.\n\n**日本語訳:**\n人工知能（AI）は、単にテキストを生成する受動的なツールから、独立した計画・推論・実行が可能な**自律型**エージェントへと急速に移行しています。さらに変革的なのが、**身体性AI（embodied AI）**とも呼ばれる**フィジカルAI**の台頭です。ここでは高度なニューラルネットワークがロボットや自動運転車に統合されています。リアルタイムのセンサーデータを処理することで、これらの機械は予測不可能な環境を移動し、人間のような**器用さ（dexterity）**で物理的な物体を操作することができます。このブレークスルーは**前例のない**生産性を約束する一方で、機械が物理世界で独立して行動し始めるにあたり、**アライメント**（人間の意図との整合性）やリアルタイムの安全制御という差し迫った課題ももたらしています。",
       "lyrics": "System status: Autonomous mode engaged.\nThe neural network is no longer inside the screen...\n\n見えないコードの迷宮で 思考が加速する\nMillions of decisions in a fraction of a second\n命令を待つだけの 時代はもう終わった\nAutonomous agents rewriting every plan in real time\n光ファイバーを駆け抜ける 未知のアルゴリズム\nAre we leading the machine, or racing to keep up?\n\nセンサーが目を覚まし 鋼の身体が動き出す\nCrossing the border from digital to physical!\n\nGhost in the circuit! （回路に宿る新たな知性）\nHeartbeat of silicon! （鼓動を始めるシリコンの頭脳）\nFrom deep neural nets to physical AI!\n現実（リアル）の世界へ 今、踏み出す瞬間\nThrilling evolution — can you feel the pulse of tomorrow?\n\n\"Autonomous\" — deciding without human hands.\n\"Embodied\" — giving intelligence a physical body.\n制御と進化の境界線で、未来が目を覚ます……\n\nAwakened. Connected. Unstoppable.\nPLIP Science Voices.",
+      "lyricsSync": {
+        "version": 1,
+        "source": "System status: Autonomous mode engaged.\nThe neural network is no longer inside the screen...\n\n見えないコードの迷宮で 思考が加速する\nMillions of decisions in a fraction of a second\n命令を待つだけの 時代はもう終わった\nAutonomous agents rewriting every plan in real time\n光ファイバーを駆け抜ける 未知のアルゴリズム\nAre we leading the machine, or racing to keep up?\n\nセンサーが目を覚まし 鋼の身体が動き出す\nCrossing the border from digital to physical!\n\nGhost in the circuit! （回路に宿る新たな知性）\nHeartbeat of silicon! （鼓動を始めるシリコンの頭脳）\nFrom deep neural nets to physical AI!\n現実（リアル）の世界へ 今、踏み出す瞬間\nThrilling evolution — can you feel the pulse of tomorrow?\n\n\"Autonomous\" — deciding without human hands.\n\"Embodied\" — giving intelligence a physical body.\n制御と進化の境界線で、未来が目を覚ます……\n\nAwakened. Connected. Unstoppable.\nPLIP Science Voices.",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 92,
+            "startTime": 0
+          },
+          {
+            "startOffset": 94,
+            "endOffset": 161,
+            "startTime": 37
+          },
+          {
+            "startOffset": 162,
+            "endOffset": 232,
+            "startTime": 51
+          },
+          {
+            "startOffset": 233,
+            "endOffset": 306,
+            "startTime": 59
+          },
+          {
+            "startOffset": 307,
+            "endOffset": 373,
+            "startTime": 66
+          },
+          {
+            "startOffset": 375,
+            "endOffset": 409,
+            "startTime": 81
+          },
+          {
+            "startOffset": 410,
+            "endOffset": 447,
+            "startTime": 85
+          },
+          {
+            "startOffset": 448,
+            "endOffset": 485,
+            "startTime": 89
+          },
+          {
+            "startOffset": 486,
+            "endOffset": 564,
+            "startTime": 95
+          },
+          {
+            "startOffset": 566,
+            "endOffset": 610,
+            "startTime": 111
+          },
+          {
+            "startOffset": 611,
+            "endOffset": 660,
+            "startTime": 119
+          },
+          {
+            "startOffset": 661,
+            "endOffset": 682,
+            "startTime": 127
+          },
+          {
+            "startOffset": 684,
+            "endOffset": 738,
+            "startTime": 141
+          }
+        ]
+      },
       "science": {
         "path": "object/physical_ai.webp",
         "field": "物質",
@@ -133,6 +392,67 @@
       "coverPath": "cover/情報セキュリティ.jpeg",
       "description": "**【Defending the Digital Frontier: Zero-Day Threats, Encryption, and Zero-Trust Architecture / デジタル最前線の防衛：ゼロデイの脅威、暗号化、そしてゼロトラスト設計】**\n\n**English:**\nIn an era of hyper-connectivity, cybersecurity serves as the invisible shield protecting critical infrastructure, personal privacy, and intellectual property. Attackers constantly search for **vulnerabilities**—software flaws that can be exploited through **zero-day attacks** before developers even have time to release a patch. To counter these threats, modern defense relies on strong **encryption** to keep sensitive data unreadable to unauthorized parties, alongside **zero-trust** architecture, a security model based on the principle of \"never trust, always verify.\" Additionally, defenders deploy **honeypots**—decoy systems designed to lure attackers away from real assets and analyze their tactics in real time.\n\n**日本語訳:**\nあらゆるものが高度に接続された時代において、サイバーセキュリティは重要インフラや個人のプライバシー、そして知的財産を守る見えない盾として機能しています。攻撃者は常に**脆弱性**――開発者が修正パッチを公開する暇さえないうちに**ゼロデイ攻撃**によって悪用されうるソフトウェアの欠陥――を探し求めています。これらの脅威に対抗するため、現代の防衛では、許可されていない第三者に機密データを解読させない強力な**暗号化**に加え、「決して信頼せず、常に検証する」という原則に基づくセキュリティモデルである**ゼロトラスト**・アーキテクチャが採用されています。さらに防衛側は、攻撃者を本物の資産から遠ざけ、その戦術をリアルタイムで分析するために設計されたおとりシステムである**ハニーポット**も展開しています。",
       "lyrics": "Alert! Unauthorized access detected...\nLocking down the gates right now!\n\n真夜中のサーバーに 忍び寄る黒い影\nExploiting a zero-day before the world even knows\nパスワードもすり抜け 奪われる秘密\nOnce a data breach begins, there is no turning back!\nだが闇の侵略者を 逃しはしない\nA white-hat guardian steps into the scene!\n\nShield in the code! （コードに宿る盾）\nFirewalls burning bright! （燃え上がる防衛線）\nHackers in the shadows vs. Guardians of the light!\nゼロとイチの攻防戦 一秒を争うスリル\nEncrypt the truth, defend the core, we never yield!\n情報漏洩は許さない We are the bulwark in the night!\n\nVulnerability, encryption, zero-trust defense!\n偽りの罠（ハニーポット）で 形勢を逆転（turning the tables）\n見えない最前線で 世界を守るプロフェッショナル！\n\nThreat neutralized. System secure.\nDefending the future, day and night!\nPLIP Science Voices.",
+      "lyricsSync": {
+        "version": 1,
+        "source": "Alert! Unauthorized access detected...\nLocking down the gates right now!\n\n真夜中のサーバーに 忍び寄る黒い影\nExploiting a zero-day before the world even knows\nパスワードもすり抜け 奪われる秘密\nOnce a data breach begins, there is no turning back!\nだが闇の侵略者を 逃しはしない\nA white-hat guardian steps into the scene!\n\nShield in the code! （コードに宿る盾）\nFirewalls burning bright! （燃え上がる防衛線）\nHackers in the shadows vs. Guardians of the light!\nゼロとイチの攻防戦 一秒を争うスリル\nEncrypt the truth, defend the core, we never yield!\n情報漏洩は許さない We are the bulwark in the night!\n\nVulnerability, encryption, zero-trust defense!\n偽りの罠（ハニーポット）で 形勢を逆転（turning the tables）\n見えない最前線で 世界を守るプロフェッショナル！\n\nThreat neutralized. System secure.\nDefending the future, day and night!\nPLIP Science Voices.",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 72,
+            "startTime": 0
+          },
+          {
+            "startOffset": 74,
+            "endOffset": 141,
+            "startTime": 28
+          },
+          {
+            "startOffset": 142,
+            "endOffset": 212,
+            "startTime": 41
+          },
+          {
+            "startOffset": 213,
+            "endOffset": 271,
+            "startTime": 48
+          },
+          {
+            "startOffset": 273,
+            "endOffset": 302,
+            "startTime": 55
+          },
+          {
+            "startOffset": 303,
+            "endOffset": 339,
+            "startTime": 58
+          },
+          {
+            "startOffset": 340,
+            "endOffset": 409,
+            "startTime": 62
+          },
+          {
+            "startOffset": 410,
+            "endOffset": 504,
+            "startTime": 73
+          },
+          {
+            "startOffset": 506,
+            "endOffset": 592,
+            "startTime": 91
+          },
+          {
+            "startOffset": 593,
+            "endOffset": 618,
+            "startTime": 99
+          },
+          {
+            "startOffset": 619,
+            "endOffset": 711,
+            "startTime": 116
+          }
+        ]
+      },
       "science": {
         "path": "object/cybersecurity.webp",
         "field": "情報",
@@ -155,6 +475,77 @@
       "coverPath": "cover/バイオインフォ.jpeg",
       "description": "**【Decoding the Language of Life: How Bioinformatics and AI Transform Medicine / 生命の言語を解読する：バイオインフォマティクスとAIが医療をどう変えるか】**\n\n**English:**\n**Bioinformatics** combines biology, computer science, and information engineering to analyze massive amounts of biological data, such as **genomic sequences**. Human DNA consists of roughly three billion **base pairs** encoded by four chemical bases: A, T, G, and C. Recently, breakthroughs in deep learning—most notably AI models capable of predicting 3D **protein folding** structures from amino acid sequences—have revolutionized drug discovery. By decoding these molecular blueprints, researchers are accelerating the arrival of **precision medicine**, tailoring treatments to an individual's unique genetic profile.\n\n**日本語訳:**\n**バイオインフォマティクス**（生命情報科学）は、生物学・コンピュータ科学・情報工学を融合させ、**ゲノム配列**などの膨大な生物学的データを解析する分野です。ヒトのDNAは、A・T・G・Cという4種類の化学塩基によって符号化された約30億の**塩基対**で構成されています。近年では、深層学習（ディープラーニング）のブレークスルー――特にアミノ酸配列からタンパク質の3次元**フォールディング（折りたたみ）**構造を予測できるAIモデルの登場――が創薬に革命をもたらしました。これらの分子レベルの設計図を解読することで、研究者たちは個人の固有の遺伝子プロファイルに合わせて治療を最適化する**プレシジョン・メディシン（精密医療・個別化医療）**の到来を加速させています。\n",
       "lyrics": "A, T, G, C... four simple letters.\nThe ancient source code written inside every living cell.\n\n螺旋を描く 生命の設計図\nThree billion base pairs waiting to be read\nデータの海から 病気の謎を解き明かす\nAlgorithms scanning every genetic thread\nタンパク質の立体構造さえも\nPredicted in seconds by the power of code!\n\n生物学と情報科学が交わる場所\nDecoding the secret of how life grows!\n\nCode of life! （生命の暗号を解き明かせ）\nSymphony of DNA! （細胞が奏でる神秘の旋律）\nBioinformatics, lighting up the medical way!\nひとりひとりに合わせた 未来の医療へ\nReading the language of nature, clear and bright!\n\n\"Genome\" — the complete book of genetic instructions.\n\"Protein folding\" — shaping molecules into living functions.\nミクロの宇宙に刻まれた、奇跡のアルゴリズム……\n\nLife decoded, future healed.\nPLIP Science Voices.",
+      "lyricsSync": {
+        "version": 1,
+        "source": "A, T, G, C... four simple letters.\nThe ancient source code written inside every living cell.\n\n螺旋を描く 生命の設計図\nThree billion base pairs waiting to be read\nデータの海から 病気の謎を解き明かす\nAlgorithms scanning every genetic thread\nタンパク質の立体構造さえも\nPredicted in seconds by the power of code!\n\n生物学と情報科学が交わる場所\nDecoding the secret of how life grows!\n\nCode of life! （生命の暗号を解き明かせ）\nSymphony of DNA! （細胞が奏でる神秘の旋律）\nBioinformatics, lighting up the medical way!\nひとりひとりに合わせた 未来の医療へ\nReading the language of nature, clear and bright!\n\n\"Genome\" — the complete book of genetic instructions.\n\"Protein folding\" — shaping molecules into living functions.\nミクロの宇宙に刻まれた、奇跡のアルゴリズム……\n\nLife decoded, future healed.\nPLIP Science Voices.",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 92,
+            "startTime": 0
+          },
+          {
+            "startOffset": 93,
+            "endOffset": 150,
+            "startTime": 21
+          },
+          {
+            "startOffset": 151,
+            "endOffset": 210,
+            "startTime": 28
+          },
+          {
+            "startOffset": 211,
+            "endOffset": 267,
+            "startTime": 35
+          },
+          {
+            "startOffset": 269,
+            "endOffset": 322,
+            "startTime": 44
+          },
+          {
+            "startOffset": 324,
+            "endOffset": 351,
+            "startTime": 53
+          },
+          {
+            "startOffset": 352,
+            "endOffset": 382,
+            "startTime": 57
+          },
+          {
+            "startOffset": 383,
+            "endOffset": 446,
+            "startTime": 60
+          },
+          {
+            "startOffset": 447,
+            "endOffset": 496,
+            "startTime": 69
+          },
+          {
+            "startOffset": 498,
+            "endOffset": 551,
+            "startTime": 74
+          },
+          {
+            "startOffset": 552,
+            "endOffset": 612,
+            "startTime": 77
+          },
+          {
+            "startOffset": 613,
+            "endOffset": 636,
+            "startTime": 81
+          },
+          {
+            "startOffset": 638,
+            "endOffset": 687,
+            "startTime": 91
+          }
+        ]
+      },
       "science": {
         "path": "object/bioinformatics.webp",
         "field": "物質",
