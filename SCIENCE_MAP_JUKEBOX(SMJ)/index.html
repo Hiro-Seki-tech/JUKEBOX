@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
+<html lang="ja" data-smj-mode="public"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SCIENCE MAP JUKEBOX</title>
@@ -1930,12 +1929,7 @@
         既存のリンク参照式ボタンHTMLを、そのまま iframe で参照する。
         iframe 内部のCSS/JSは変更しない。
         -->
-        <iframe
-          id="plip-symbol-frame"
-          class="plip-symbol-frame"
-          title="PLIPシンボルボタン"
-          sandbox="allow-scripts allow-same-origin"
-        ></iframe>
+        <iframe id="plip-symbol-frame" class="plip-symbol-frame" title="PLIPシンボルボタン" sandbox="allow-scripts allow-same-origin"></iframe>
 
         <!--
         LINK HPでは出さず、PLIP作品本体だけで表示する吹き出し。
@@ -1944,9 +1938,7 @@
         <div class="plip-template-bubble" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 35">
             <g class="plip-template-bubble-float" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
-              <path d="M 6 8 H 42 L 48 3 L 54 8 H 90 A 4 4 0 0 1 94 12 V 29 A 4 4 0 0 1 90 33 H 6 A 4 4 0 0 1 2 29 V 12 A 4 4 0 0 1 6 8 Z"
-                    fill="#151d30" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.85"
-                    filter="drop-shadow(0 3px 6px rgba(0,0,0,0.4))"></path>
+              <path d="M 6 8 H 42 L 48 3 L 54 8 H 90 A 4 4 0 0 1 94 12 V 29 A 4 4 0 0 1 90 33 H 6 A 4 4 0 0 1 2 29 V 12 A 4 4 0 0 1 6 8 Z" fill="#151d30" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.85" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.4))"></path>
               <g transform="translate(6, 11) scale(0.85)">
                 <g stroke="#fbbf24" stroke-linecap="round" stroke-width="1.2" opacity="0.55">
                   <line x1="8" y1="1" x2="8" y2="3"></line>
@@ -1957,24 +1949,15 @@
                   <line x1="15" y1="8" x2="13" y2="8"></line>
                   <line x1="13" y1="3" x2="11.5" y2="4.5"></line>
                 </g>
-                <path class="plip-template-bulb"
-                      d="M8,2 C4.7,2 2,4.7 2,8 C2,10.1 3.1,11.2 4,12.1 C4.6,12.7 4.7,13.2 4.7,13.8 L11.3,13.8 C11.3,13.2 11.4,12.7 12,12.1 C12.9,11.2 14,10.1 14,8 C14,4.7 11.3,2 8,2 Z"
-                      fill="#94a3b8"></path>
-                <path d="M5.5,9.5 L7,6.5 L9,6.5 L10.5,9.5"
-                      fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
-                      opacity="0.95" style="filter:drop-shadow(0 0 1px #fff)"></path>
-                <path d="M4.7,13.8 H11.3 V15.5 C11.3,16 10.9,16.5 10.3,16.5 H5.7 C5.1,16.5 4.7,16 4.7,15.5 Z"
-                      fill="#94a3b8" stroke="#334155" stroke-width="0.5"></path>
-                <path d="M5.5,16.5 H10.5 V17.5 C10.5,18 10,18.5 9.5,18.5 H6.5 C6,18.5 5.5,18 5.5,17.5 Z"
-                      fill="#475569"></path>
+                <path class="plip-template-bulb" d="M8,2 C4.7,2 2,4.7 2,8 C2,10.1 3.1,11.2 4,12.1 C4.6,12.7 4.7,13.2 4.7,13.8 L11.3,13.8 C11.3,13.2 11.4,12.7 12,12.1 C12.9,11.2 14,10.1 14,8 C14,4.7 11.3,2 8,2 Z" fill="#94a3b8"></path>
+                <path d="M5.5,9.5 L7,6.5 L9,6.5 L10.5,9.5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" style="filter:drop-shadow(0 0 1px #fff)"></path>
+                <path d="M4.7,13.8 H11.3 V15.5 C11.3,16 10.9,16.5 10.3,16.5 H5.7 C5.1,16.5 4.7,16 4.7,15.5 Z" fill="#94a3b8" stroke="#334155" stroke-width="0.5"></path>
+                <path d="M5.5,16.5 H10.5 V17.5 C10.5,18 10,18.5 9.5,18.5 H6.5 C6,18.5 5.5,18 5.5,17.5 Z" fill="#475569"></path>
                 <line x1="5" y1="14.8" x2="11" y2="14.8" stroke="#334155" stroke-width="0.8"></line>
                 <line x1="5.3" y1="15.8" x2="10.7" y2="15.8" stroke="#334155" stroke-width="0.8"></line>
                 <polygon class="plip-template-bolt" points="16,0.5 8,8.5 12,8.5 10,15.5 18,6.5 14,6.5" fill="#fde047"></polygon>
               </g>
-              <text x="58" y="24" fill="#fbbf24"
-                    font-family="Arial,'Yu Gothic UI',Meiryo,sans-serif"
-                    font-size="11" font-weight="900" letter-spacing="0.03em"
-                    text-anchor="middle">PLIP !!</text>
+              <text x="58" y="24" fill="#fbbf24" font-family="Arial,'Yu Gothic UI',Meiryo,sans-serif" font-size="11" font-weight="900" letter-spacing="0.03em" text-anchor="middle">PLIP !!</text>
             </g>
           </svg>
         </div>
@@ -1986,32 +1969,7 @@
           <span id="trackCountBadge" class="track-count-badge">0曲</span>
         </div>
         <p id="plip-subtitle" class="plip-subtitle">PLIP作品 共通母型</p>
-      <div class="header-actions">
-          <button id="addTrackBtn" type="button" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            楽曲を追加
-          </button>
-          <button id="exportJsonBtn" type="button" class="btn btn-secondary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            JSON保存
-          </button>
-          <button id="publicExportBtn" type="button" class="btn btn-secondary">公開版出力</button>
-          <button id="importJsonBtn" type="button" class="btn btn-secondary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
-            JSON読込
-          </button>
-        </div>
+      
       </div>
     </div>
 
@@ -2026,84 +1984,39 @@
     </div>
   </header>
   <!-- Hidden File Inputs -->
-  <input id="audioFileInput" type="file" accept=".mp3,.mp4,audio/mpeg,audio/mp4,video/mp4" multiple hidden>
-  <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
+  
+  
 
 
   <!-- Main Content -->
   <main class="app-main">
-    <p id="publicLoadStatus" class="form-hint" role="status" hidden></p>
+    <p id="publicLoadStatus" class="form-hint" role="status" hidden=""></p>
     <nav id="smTabs" class="smLine" aria-label="表示切替">
         <button id="smMap" aria-pressed="true">SCIENCE MAP</button><button id="smBox" aria-pressed="false">JUKEBOX</button>
       </nav>
       <section id="smPanel">
-        <div class="smLine"><button id="smMode" aria-pressed="false">配置編集</button><button id="smAdd">＋ 楽曲追加</button><span id="smCount"></span></div>
-        <div id="smTools" class="smLine" hidden>
-          <select id="smPick" aria-label="配置する楽曲"></select>
-          <output id="smSize" aria-label="地図幅に対するサイズ"></output>
-          <button id="smEdit">曲の編集</button><button id="smBack">置き場へ戻す</button>
-        </div>
+        <div class="smLine"><span id="smCount"></span></div>
+        
         <p id="smHint" aria-live="polite"></p>
         <div id="smStage"><img id="smWorld" alt=""><div id="smLayer"></div></div>
-        <p id="smMissing" hidden>背景は仮表示です。HTMLと同じ階層に map/world.webp を配置して再読み込みしてください。</p>
+        <p id="smMissing" hidden="">背景は仮表示です。HTMLと同じ階層に map/world.webp を配置して再読み込みしてください。</p>
         <div id="smKey" class="smLine"></div>
-        <h3 id="smShelfTitle">未配置オブジェクト置き場</h3><div id="smShelf"></div>
+        <h3 id="smShelfTitle">地図に未配置の楽曲</h3><div id="smShelf"></div>
       </section>
-      <div id="smList" hidden>
+      <div id="smList" hidden="">
     <!-- Compact Drop Zone (shown when tracks exist) -->
-    <section id="compactDropZone" class="drop-zone drop-zone--compact" hidden aria-label="楽曲追加ドロップエリア">
-      <div class="drop-zone-compact-info">
-        <div class="drop-zone-icon-sm" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-          </svg>
-        </div>
-        <div class="drop-zone-compact-text">
-          <strong>MP3 / MP4 をドラッグ＆ドロップして追加</strong>（<code>music/ファイル名</code> として登録されます）
-        </div>
-      </div>
-      <button id="compactSelectAudioBtn" type="button" class="btn btn-secondary">ファイルを選択</button>
-    </section>
+    
 
     <!-- Empty State Drop Zone (shown when no tracks) -->
-    <section id="emptyStateZone" class="drop-zone drop-zone--empty" aria-label="初期楽曲登録エリア">
-      <div class="empty-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V5l12-2v13"></path>
-          <circle cx="6" cy="18" r="3"></circle>
-          <circle cx="18" cy="16" r="3"></circle>
-        </svg>
-      </div>
-      <h2 class="empty-title">まだ楽曲が登録されていません</h2>
-      <p class="empty-desc">
-        <code>music</code> フォルダに配置した MP3 / MP4 ファイルをドラッグ＆ドロップ、またはボタンから選択して登録してください。
-        保存済みの <code>smj.json</code> を読み込むこともできます。
-      </p>
-      <div class="empty-actions">
-        <button id="emptySelectAudioBtn" type="button" class="btn btn-primary">楽曲ファイルを選択</button>
-        <button id="emptyImportJsonBtn" type="button" class="btn btn-secondary">JSONファイルを読み込む</button>
-      </div>
-      <div class="folder-hint">
-        基本フォルダ構成：HTMLと同じ階層に <code>music/</code>（MP3・MP4）と <code>cover/</code>（JPG・PNG・WebP・MP4）を配置してご利用ください。
-      </div>
-    </section>
+    
 
-    <details style="margin: 12px 0;">
-      <summary style="cursor:pointer; padding:10px 0;">カテゴリー管理</summary>
-      <form id="categoryForm" style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
-        <input id="categoryName" class="form-input" style="flex:1; min-width:140px;" maxlength="80" placeholder="新しいカテゴリー名" aria-label="新しいカテゴリー名" required>
-        <button class="btn btn-primary" type="submit">追加</button>
-      </form>
-      <div id="categoryList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
-    </details>
+    
     <div role="search" style="display:flex;gap:8px;align-items:center;margin:8px 0;">
       <input id="trackSearch" type="search" class="form-input" style="flex:1;min-width:0;" placeholder="曲名・歌詞・技術解説・用語などを検索" aria-label="楽曲検索">
-      <button id="clearTrackSearch" type="button" class="btn btn-secondary" aria-label="検索を解除" disabled>×</button>
+      <button id="clearTrackSearch" type="button" class="btn btn-secondary" aria-label="検索を解除" disabled="">×</button>
     </div>
     <div id="categoryTabs" role="group" aria-label="カテゴリー切り替え" style="display:flex; gap:8px; overflow-x:auto; padding:4px 0 12px;"></div>
-    <p id="categoryEmpty" hidden style="padding:16px 0; color:var(--text-muted);">このカテゴリーには楽曲がありません。</p>
+    <p id="categoryEmpty" hidden="" style="padding:16px 0; color:var(--text-muted);">このカテゴリーには楽曲がありません。</p>
     <!-- Track List -->
     <ul id="trackList" class="track-list" aria-label="楽曲一覧"></ul>
   </div></main>
@@ -2125,12 +2038,12 @@
     <div class="player-inner">
       <!-- Now Playing Info -->
       <div class="player-now">
-        <button id="playerCover" type="button" class="player-cover" title="鑑賞モードを開く" aria-label="鑑賞モードを開く" disabled></button>
+        <button id="playerCover" type="button" class="player-cover" title="鑑賞モードを開く" aria-label="鑑賞モードを開く" disabled=""></button>
         <div class="player-track-meta">
           <div id="playerTitle" class="player-track-title">楽曲が選択されていません</div>
           <div id="playerSub" class="player-track-sub">一覧から楽曲を選んで再生</div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input id="viewAuto" type="checkbox" checked> 自動鑑賞</label>
+            <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input id="viewAuto" type="checkbox" checked=""> 自動鑑賞</label>
             <button id="sleepOpen" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button>
           </div>
           <div class="mode-status-strip">
@@ -2156,22 +2069,22 @@
 
           <button id="prevBtn" type="button" class="ctrl-btn" title="前の曲" aria-label="前の曲">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
             </svg>
           </button>
 
           <button id="playPauseBtn" type="button" class="ctrl-btn ctrl-btn--play" title="再生 / 一時停止" aria-label="再生">
             <svg id="playerPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z"/>
+              <path d="M8 5v14l11-7z"></path>
             </svg>
-            <svg id="playerPauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
-              <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+            <svg id="playerPauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden="">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
             </svg>
           </button>
 
           <button id="nextBtn" type="button" class="ctrl-btn" title="次の曲" aria-label="次の曲">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
             </svg>
           </button>
 
@@ -2188,7 +2101,7 @@
 
         <div class="player-seek-row">
           <span id="currentTimeLabel" class="time-label">0:00</span>
-          <input id="seekBar" class="range-slider" type="range" min="0" max="0" step="0.1" value="0" aria-label="再生位置" disabled>
+          <input id="seekBar" class="range-slider" type="range" min="0" max="0" step="0.1" value="0" aria-label="再生位置" disabled="">
           <span id="durationLabel" class="time-label">0:00</span>
         </div>
       </div>
@@ -2201,7 +2114,7 @@
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <svg id="volMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <svg id="volMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden="">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="23" y1="9" x2="17" y2="15"></line>
             <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -2215,152 +2128,12 @@
   </section>
 
   <!-- Global Drag Overlay -->
-  <div id="globalDragOverlay" class="global-drag-overlay" aria-hidden="true">
-    <div class="global-drag-box">
-      <h2>ここにドロップして楽曲を追加</h2>
-      <p>MP3 / MP4 ファイルを <code>music/ファイル名</code> として登録します</p>
-    </div>
-  </div>
+  
 
   <!-- Edit Track Modal -->
-  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h2 id="editModalTitle" class="modal-title">楽曲情報の編集</h2>
-        <button type="button" class="modal-close" data-close-modal="editModal" aria-label="閉じる">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+  
 
-      <form id="editTrackForm" class="modal-body" novalidate>
-        <div id="editFormError" class="form-error-msg" role="alert"></div>
-
-        <div class="form-group">
-          <label for="editTitleInput" class="form-label">・曲名</label>
-          <input id="editTitleInput" class="form-input" type="text" maxlength="200" placeholder="曲名を入力" required>
-        </div>
-
-        <div class="form-group">
-          <label for="editAudioPathInput" class="form-label">・楽曲ファイル（MP3 / MP4）</label>
-          <div id="editAudioDropBox" class="file-field-box">
-            <div class="file-field-row">
-              <input id="editAudioPathInput" class="form-input" type="text" placeholder="music/song01.mp3" required>
-              <button id="editSelectAudioBtn" type="button" class="btn btn-secondary">ファイル選択</button>
-            </div>
-            <input id="editAudioFileInput" type="file" accept=".mp3,.mp4,audio/mpeg,audio/mp4,video/mp4" hidden>
-            <span class="form-hint">music フォルダ内のファイルを選択・ドロップ、または相対パスを入力してください（music/ は自動補完・重複防止）。</span>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="editCoverPathInput" class="form-label">・ジャケットファイル（JPG / PNG / WebP / MP4）</label>
-          <div id="editCoverDropBox" class="file-field-box">
-            <div class="cover-editor-grid">
-              <div id="editCoverPreview" class="cover-preview-box"></div>
-              <div>
-                <div class="file-field-row">
-                  <input id="editCoverPathInput" class="form-input" type="text" placeholder="cover/cover01.jpg">
-                </div>
-                <div class="file-field-row">
-                  <button id="editSelectCoverBtn" type="button" class="btn btn-secondary">ジャケット選択</button>
-                  <button id="editRemoveCoverBtn" type="button" class="btn btn-danger">ジャケット削除</button>
-                </div>
-                <input id="editCoverFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,image/jpeg,image/png,image/webp,video/mp4" hidden>
-                <span class="form-hint">cover フォルダ内の画像・MP4を選択またはドロップできます。動画ジャケットは再生中に無音ループします。</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="smPath">・SCIENCE MAP ｜ 技術画像（任意）とカテゴリー</label>
-          <div id="editObjectDropBox" class="file-field-box">
-            <div class="cover-editor-grid">
-              <div id="editObjectPreview" class="cover-preview-box"></div>
-              <div>
-                <div class="file-field-row">
-                  <input class="form-input" id="smPath" type="text" placeholder="object/robot.webp" aria-label="技術画像の相対パス">
-                  <button id="editSelectObjectBtn" type="button" class="btn btn-secondary">画像選択</button>
-                </div>
-                <input type="file" id="smFile" accept=".webp,.png,.jpg,.jpeg,.gif,.avif" aria-label="技術画像を選択" hidden>
-                <span class="form-hint">object/ フォルダ内の画像を選択・ドロップ、または相対パスを入力してください。空欄でピンに戻ります。</span>
-              </div>
-            </div>
-          </div>
-          <fieldset id="editCategoryGroup" class="form-group" style="border:0; padding:0; min-width:0; margin:14px 0 8px;" hidden>
-            <legend class="form-label">カテゴリー（複数選択／光輪の色）</legend>
-            <div id="editCategories" style="display:flex; flex-wrap:wrap; gap:12px;"></div>
-            <span class="form-hint">SCIENCE MAP・JUKEBOX共通。複数選択すると光輪が色分けされます。</span>
-          </fieldset>
-          <div class="smLine">
-            <label><input type="checkbox" id="smNew"> NEW! を表示</label>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="editLyricsInput" class="form-label">・歌詞</label>
-          <textarea id="editLyricsInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="歌詞を入力（改行はそのまま保持されます）"></textarea>
-          <button type="button" class="btn btn-secondary" id="syncOpen">歌詞同期設定</button>
-        </div>
-        <div class="form-group">
-          <label for="editDescInput" class="form-label">・技術解説（Technical Overview）</label>
-          <textarea id="editDescInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="英語・日本語の技術解説を入力"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="editVocabularyInput" class="form-label">・用語説明（Vocabulary）</label>
-          <textarea id="editVocabularyInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="英単語・専門用語と日本語の説明を入力"></textarea>
-          <span class="form-hint">**単語** のように入力すると、鑑賞画面で太字になります。</span>
-        </div>
-        <div class="form-group">
-          <label for="editOtherTitleInput" class="form-label">・追加項目の名称（任意・変更可能）</label>
-          <input id="editOtherTitleInput" class="form-input" type="text" placeholder="その他">
-        </div>
-        <div class="form-group">
-          <label for="editOtherInput" class="form-label">・追加項目の本文</label>
-          <textarea id="editOtherInput" class="form-textarea form-textarea--lyrics" rows="7" placeholder="自由に文章を入力"></textarea>
-        </div>
-      </form>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close-modal="editModal">キャンセル</button>
-        <button id="saveEditBtn" type="submit" form="editTrackForm" class="btn btn-primary">変更を保存</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h2 class="modal-title" id="syncTitle"></h2>
-        <button type="button" class="modal-close" data-close-modal="syncModal" aria-label="閉じる">×</button>
-      </div>
-      <div class="sync-player">
-        <button id="syncPlay" class="btn btn-primary">▶ 再生</button>
-        <output id="syncClock"></output>
-        <input id="syncSeek" type="range" min="0" step="0.1" value="0" aria-label="再生位置">
-      </div>
-      <div class="modal-body">
-        <label class="form-label" for="syncText">歌詞を選択して、ひとつのブロックにまとめられます。</label>
-        <textarea id="syncText" class="form-textarea" readonly rows="5" placeholder="楽曲編集で歌詞を入力してください。"></textarea>
-        <div class="sync-tools">
-          <button id="syncRegister" class="btn btn-primary">選択範囲をブロック登録</button>
-          <button id="syncSplit" class="btn btn-secondary">自動分割</button>
-          <button id="syncAssign" class="btn btn-secondary">時刻の自動割り振り</button>
-        </div>
-        <p class="form-label">文字数に応じた仮時刻です。分:秒で調整し、未登録にする場合は空欄にしてください。</p>
-        <div id="syncNotice" role="status"></div>
-        <div id="syncRows"></div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" id="syncClear">同期解除</button>
-        <button class="btn btn-secondary" data-close-modal="syncModal">キャンセル</button>
-        <button class="btn btn-primary" id="syncApply">確定</button>
-      </div>
-    </div>
-  </div>
+  
   <!-- Lyrics View Modal -->
   <div id="viewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
     <div class="view-panel">
@@ -2369,14 +2142,14 @@
       <input id="viewSeek" type="range" min="0" max="0" step="0.1" aria-label="再生位置"><div id="viewTime" style="text-align:center"></div>
       <div class="view-controls"><button id="viewShuffle" class="action-btn"></button><button id="viewPrev" class="action-btn" aria-label="前の曲">⏮</button><button id="viewPlay" class="btn btn-primary"></button><button id="viewNext" class="action-btn" aria-label="次の曲">⏭</button><button id="viewRepeat" class="action-btn"></button></div>
       <div class="view-controls"><button id="viewMute" class="action-btn"></button><input id="viewVolume" type="range" min="0" max="1" step="0.01" aria-label="音量"><button id="viewFav" class="action-btn"></button><button id="sleepView" type="button" class="action-btn" aria-label="スリープタイマー" title="スリープタイマー">☾</button></div></div>
-      <div><div id="viewTabs" class="view-controls"><button class="action-btn" data-view-tab="lyrics">歌詞</button><button class="action-btn" data-view-tab="description">技術解説</button><button class="action-btn" data-view-tab="vocabulary">用語説明</button><button class="action-btn" data-view-tab="other">その他</button></div><label id="viewFollowLabel" hidden><input id="viewFollow" type="checkbox" checked> 自動スクロール</label><div id="viewTextFrame"><div id="viewText"></div></div></div></div>
+      <div><div id="viewTabs" class="view-controls"><button class="action-btn" data-view-tab="lyrics">歌詞</button><button class="action-btn" data-view-tab="description">技術解説</button><button class="action-btn" data-view-tab="vocabulary">用語説明</button><button class="action-btn" data-view-tab="other">その他</button></div><label id="viewFollowLabel" hidden=""><input id="viewFollow" type="checkbox" checked=""> 自動スクロール</label><div id="viewTextFrame"><div id="viewText"></div></div></div></div>
     </div>
   </div>
   <dialog id="sleepDialog" aria-labelledby="sleepTitle" style="background:#191e28;color:#fff;border:1px solid #555;border-radius:12px;padding:20px;width:min(340px,90vw);max-height:85vh;overflow:auto">
     <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="sleepTitle">☾ スリープタイマー</h2><button id="sleepClose" class="action-btn" aria-label="閉じる">×</button></div>
     <p>指定した時間が経過すると再生を停止します。</p>
     <label for="sleepChoice">停止するタイミング</label>
-    <select id="sleepChoice" class="form-input" style="width:100%;margin:8px 0"><option value="15">15分後</option><option value="30" selected>30分後</option><option value="60">60分後</option><option value="90">90分後</option><option value="120">120分後</option><option value="end">現在の曲が終わったら</option></select>
+    <select id="sleepChoice" class="form-input" style="width:100%;margin:8px 0"><option value="15">15分後</option><option value="30" selected="">30分後</option><option value="60">60分後</option><option value="90">90分後</option><option value="120">120分後</option><option value="end">現在の曲が終わったら</option></select>
     <p id="sleepStatus" role="status"></p><button id="sleepStart" class="btn btn-primary">タイマーを開始</button> <button id="sleepCancel" class="btn btn-secondary">タイマーを解除</button>
   </dialog>
   <div id="lyricsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lyricsModalTitle">
@@ -2398,16 +2171,16 @@
           <button type="button" class="btn btn-secondary" data-info-tab="vocabulary" aria-pressed="false">用語説明</button>
           <button type="button" class="btn btn-secondary" data-info-tab="other" aria-pressed="false">その他</button>
         </div>
-        <div id="lyricsTrackMeta" class="lyrics-meta" hidden></div>
-        <label id="syncFollowLabel" hidden><input type="checkbox" id="syncFollow" checked> 自動スクロール</label>
+        <div id="lyricsTrackMeta" class="lyrics-meta" hidden=""></div>
+        <label id="syncFollowLabel" hidden=""><input type="checkbox" id="syncFollow" checked=""> 自動スクロール</label>
         <div id="lyricsContent" class="lyrics-content"></div>
-        <div id="lyricsVocabularyContent" class="lyrics-meta" hidden></div>
-        <div id="lyricsOtherContent" class="lyrics-meta" hidden></div>
-        <div id="lyricsEmptyState" class="lyrics-empty" hidden>この楽曲には歌詞が登録されていません。</div>
+        <div id="lyricsVocabularyContent" class="lyrics-meta" hidden=""></div>
+        <div id="lyricsOtherContent" class="lyrics-meta" hidden=""></div>
+        <div id="lyricsEmptyState" class="lyrics-empty" hidden="">この楽曲には歌詞が登録されていません。</div>
       </div>
 
       <div class="modal-footer">
-        <button id="lyricsEditShortcutBtn" type="button" class="btn btn-secondary">この楽曲を編集</button>
+        
         <button type="button" class="btn btn-primary" data-close-modal="lyricsModal">閉じる</button>
       </div>
     </div>
@@ -2425,29 +2198,7 @@
   </div>
 
   <!-- Confirm Modal (Delete Track / Overwrite JSON) -->
-  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
-    <div class="modal-dialog modal-dialog--sm">
-      <div class="modal-header">
-        <h2 id="confirmModalTitle" class="modal-title">確認</h2>
-        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="閉じる">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <p id="confirmModalMessage" class="confirm-message"></p>
-        <div id="confirmModalHighlight" class="confirm-highlight" hidden></div>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">キャンセル</button>
-        <button id="confirmOkBtn" type="button" class="btn btn-danger">実行する</button>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
@@ -6151,7 +5902,7 @@
       });
     })();
   </script>
-  <div id="usage-modal" class="plip-modal" hidden aria-hidden="true">
+  <div id="usage-modal" class="plip-modal" hidden="" aria-hidden="true">
     <section class="plip-modal-box" role="dialog" aria-modal="true" aria-labelledby="usage-title">
       <div class="plip-modal-header">
         <h2 id="usage-title" class="plip-modal-title">使い方</h2>
@@ -6169,7 +5920,7 @@
   <!-- ========================================================
        PLIP共通モーダル：作品の軌跡
        ======================================================== -->
-  <div id="trajectory-modal" class="plip-modal" hidden aria-hidden="true">
+  <div id="trajectory-modal" class="plip-modal" hidden="" aria-hidden="true">
     <section class="plip-modal-box" role="dialog" aria-modal="true" aria-labelledby="trajectory-title">
       <div class="plip-modal-header">
         <h2 id="trajectory-title" class="plip-modal-title">作品の軌跡</h2>
@@ -6404,6 +6155,4 @@
 
       // 作品固有JavaScript：ここまで
     })();
-  </script>
-</body>
-</html>
+  </script></body></html>
