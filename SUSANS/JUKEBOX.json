@@ -1,7 +1,7 @@
 {
   "app": "JUKEBOX",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-20T14:15:54.284Z",
+  "exportedAt": "2026-12-24T15:44:35.477Z",
   "settings": {
     "volume": 0.48,
     "muted": false,
@@ -388,6 +388,223 @@
             "startOffset": 1834,
             "endOffset": 1861,
             "startTime": 397
+          }
+        ]
+      },
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": []
+    },
+    {
+      "id": "d751fe2f-7733-495a-8bf5-62578307d4b7",
+      "title": "スサンス 　●スペイン語版",
+      "audioPath": "music/スサンス 　●スペイン語版.mp3",
+      "coverPath": "cover/覚醒ケル・カイオス.mp4",
+      "description": "",
+      "lyrics": "El rugido de un dios hace temblar la tierra de SUSANS\nEl poder del tiempo despierta a los héroes del pasado\n\n神に操られた　英雄たちの涙……\n暗闇の果て　血脈（けつみゃく）の歯車が狂い出す\n\nLa fría sabiduría es devorada por la locura\nLa esperanza de antaño se torna en colmillos de desesperación\n\nだが！\nGrabado en lo profundo de nuestras almas\n¡Un juramento del destino que jamás morirá!\n\nさぁ！\n¡Rompe\nlas cadenas del tiempo detenido!\n\nいざ！\nその使命に\n覚醒せよ！\n\nいまこそ\n解き放て！\n\n神をも斬り裂く\n聖なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplad la Espada Divina —\nHe aquí la Espada Divina ——\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神　Su-seh-oh-nss！\n\nHacia los cielos de un nuevo amanecer\nJunto a los héroes de una nueva era\n\nSéllalo……\nEn esta amada tierra de Susans……\n\nNací para albergar a un dios...\nEn la oscuridad de mi alma,\naún resuena la voz maldita...\n\nLa fe se hunde en la locura,\nlos fanáticos se congregan—\n\nEL-JEE-ZAS！！\n\nあぁ～！\nUn dios habita en este cuerpo...\nだが！\nEn mi corazón,\n¡lo aprisionaré!\nいま！\nDos almas...\n¡tiemblan dentro de mí!\n\nいまこそ解き放て！\n神をも貫く\n聖なる剣（つるぎ）！\n\n¡Rompe la espada demoníaca!—\nDYU-ROY-ZARK！！\n（DYU-ROY-ZARK！！)\n\nこれぞ神剣（しんけん）――\n¡La Espada Divina!\nHe aquí la Espada Divina—\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss\n\nCambiaré mi destino...\n\nJunto a mis queridos compañeros...\n\nDespierta...\na tu destino...\n\n受け継がれし　希望（きぼう）の剣（つるぎ）～\n\nその宿命（しゅくめい）により　過去と未来が繋がれる\n\nA través de mil años,\nnuestra sangre late al unísono\n\n¡El mundo inmóvil vuelve a moverse～！\n\n¡Levántate!\nDespierta\nel juramento eterno en lo profundo de tu alma\n\n¡Ahora! ¡Rompe\nlas cadenas del tiempo congelado!\n\nいざ！！\nその力に覚醒せよ～！！\n\nいまこそ解き放て！\n神より受け継ぐ　聖（せい）なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplad la Espada Divina —\nHe aquí la Espada Divina ——\nSAL-VAH-DOOーー！！ （SAL-VAH-DOOーー！！）\n\nその手で解き放て！\n神をも打ち消す　聖（せい）なる剣（つるぎ）！\n\n祓（はら）え 神剣（しんけん）――\nEs la Espada Divina —\nHe aquí la Espada Divina —\nSAL-VAH-DOOーーー！！！（SAL-VAH-DOOーー！！）\n\n封印せよ！ 時の神\n　Su-seh-oh-nss！！\n\n¡Enciérralo!\nSu-seh-oh-nss, Dios del Tiempo\n\n¡Por la fuerza de los lazos del pasado y del futuro!\n\n永遠（とわ）に輝く\n\n愛（いと）しきスサンスの大地へ……",
+      "lyricsSync": {
+        "version": 1,
+        "source": "El rugido de un dios hace temblar la tierra de SUSANS\nEl poder del tiempo despierta a los héroes del pasado\n\n神に操られた　英雄たちの涙……\n暗闇の果て　血脈（けつみゃく）の歯車が狂い出す\n\nLa fría sabiduría es devorada por la locura\nLa esperanza de antaño se torna en colmillos de desesperación\n\nだが！\nGrabado en lo profundo de nuestras almas\n¡Un juramento del destino que jamás morirá!\n\nさぁ！\n¡Rompe\nlas cadenas del tiempo detenido!\n\nいざ！\nその使命に\n覚醒せよ！\n\nいまこそ\n解き放て！\n\n神をも斬り裂く\n聖なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplad la Espada Divina —\nHe aquí la Espada Divina ——\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神　Su-seh-oh-nss！\n\nHacia los cielos de un nuevo amanecer\nJunto a los héroes de una nueva era\n\nSéllalo……\nEn esta amada tierra de Susans……\n\nNací para albergar a un dios...\nEn la oscuridad de mi alma,\naún resuena la voz maldita...\n\nLa fe se hunde en la locura,\nlos fanáticos se congregan—\n\nEL-JEE-ZAS！！\n\nあぁ～！\nUn dios habita en este cuerpo...\nだが！\nEn mi corazón,\n¡lo aprisionaré!\nいま！\nDos almas...\n¡tiemblan dentro de mí!\n\nいまこそ解き放て！\n神をも貫く\n聖なる剣（つるぎ）！\n\n¡Rompe la espada demoníaca!—\nDYU-ROY-ZARK！！\n（DYU-ROY-ZARK！！)\n\nこれぞ神剣（しんけん）――\n¡La Espada Divina!\nHe aquí la Espada Divina—\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss\n\nCambiaré mi destino...\n\nJunto a mis queridos compañeros...\n\nDespierta...\na tu destino...\n\n受け継がれし　希望（きぼう）の剣（つるぎ）～\n\nその宿命（しゅくめい）により　過去と未来が繋がれる\n\nA través de mil años,\nnuestra sangre late al unísono\n\n¡El mundo inmóvil vuelve a moverse～！\n\n¡Levántate!\nDespierta\nel juramento eterno en lo profundo de tu alma\n\n¡Ahora! ¡Rompe\nlas cadenas del tiempo congelado!\n\nいざ！！\nその力に覚醒せよ～！！\n\nいまこそ解き放て！\n神より受け継ぐ　聖（せい）なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplad la Espada Divina —\nHe aquí la Espada Divina ——\nSAL-VAH-DOOーー！！ （SAL-VAH-DOOーー！！）\n\nその手で解き放て！\n神をも打ち消す　聖（せい）なる剣（つるぎ）！\n\n祓（はら）え 神剣（しんけん）――\nEs la Espada Divina —\nHe aquí la Espada Divina —\nSAL-VAH-DOOーーー！！！（SAL-VAH-DOOーー！！）\n\n封印せよ！ 時の神\n　Su-seh-oh-nss！！\n\n¡Enciérralo!\nSu-seh-oh-nss, Dios del Tiempo\n\n¡Por la fuerza de los lazos del pasado y del futuro!\n\n永遠（とわ）に輝く\n\n愛（いと）しきスサンスの大地へ……",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 107,
+            "startTime": 0
+          },
+          {
+            "startOffset": 109,
+            "endOffset": 148,
+            "startTime": 37
+          },
+          {
+            "startOffset": 150,
+            "endOffset": 255,
+            "startTime": 49
+          },
+          {
+            "startOffset": 257,
+            "endOffset": 346,
+            "startTime": 60
+          },
+          {
+            "startOffset": 347,
+            "endOffset": 390,
+            "startTime": 72
+          },
+          {
+            "startOffset": 392,
+            "endOffset": 407,
+            "startTime": 78
+          },
+          {
+            "startOffset": 409,
+            "endOffset": 419,
+            "startTime": 84
+          },
+          {
+            "startOffset": 421,
+            "endOffset": 440,
+            "startTime": 90
+          },
+          {
+            "startOffset": 441,
+            "endOffset": 546,
+            "startTime": 96
+          },
+          {
+            "startOffset": 548,
+            "endOffset": 572,
+            "startTime": 111
+          },
+          {
+            "startOffset": 574,
+            "endOffset": 648,
+            "startTime": 117
+          },
+          {
+            "startOffset": 649,
+            "endOffset": 691,
+            "startTime": 128
+          },
+          {
+            "startOffset": 693,
+            "endOffset": 782,
+            "startTime": 145
+          },
+          {
+            "startOffset": 784,
+            "endOffset": 854,
+            "startTime": 156
+          },
+          {
+            "startOffset": 856,
+            "endOffset": 893,
+            "startTime": 163
+          },
+          {
+            "startOffset": 894,
+            "endOffset": 929,
+            "startTime": 168
+          },
+          {
+            "startOffset": 930,
+            "endOffset": 970,
+            "startTime": 171
+          },
+          {
+            "startOffset": 972,
+            "endOffset": 999,
+            "startTime": 177
+          },
+          {
+            "startOffset": 1000,
+            "endOffset": 1060,
+            "startTime": 188
+          },
+          {
+            "startOffset": 1062,
+            "endOffset": 1154,
+            "startTime": 193
+          },
+          {
+            "startOffset": 1156,
+            "endOffset": 1180,
+            "startTime": 203
+          },
+          {
+            "startOffset": 1181,
+            "endOffset": 1203,
+            "startTime": 211
+          },
+          {
+            "startOffset": 1205,
+            "endOffset": 1239,
+            "startTime": 214
+          },
+          {
+            "startOffset": 1241,
+            "endOffset": 1269,
+            "startTime": 218
+          },
+          {
+            "startOffset": 1271,
+            "endOffset": 1293,
+            "startTime": 224
+          },
+          {
+            "startOffset": 1295,
+            "endOffset": 1320,
+            "startTime": 228
+          },
+          {
+            "startOffset": 1322,
+            "endOffset": 1374,
+            "startTime": 235
+          },
+          {
+            "startOffset": 1376,
+            "endOffset": 1412,
+            "startTime": 240
+          },
+          {
+            "startOffset": 1414,
+            "endOffset": 1482,
+            "startTime": 247
+          },
+          {
+            "startOffset": 1483,
+            "endOffset": 1531,
+            "startTime": 253
+          },
+          {
+            "startOffset": 1533,
+            "endOffset": 1549,
+            "startTime": 259
+          },
+          {
+            "startOffset": 1551,
+            "endOffset": 1584,
+            "startTime": 269
+          },
+          {
+            "startOffset": 1585,
+            "endOffset": 1690,
+            "startTime": 279
+          },
+          {
+            "startOffset": 1692,
+            "endOffset": 1725,
+            "startTime": 292
+          },
+          {
+            "startOffset": 1726,
+            "endOffset": 1827,
+            "startTime": 303
+          },
+          {
+            "startOffset": 1829,
+            "endOffset": 1855,
+            "startTime": 318
+          },
+          {
+            "startOffset": 1857,
+            "endOffset": 1900,
+            "startTime": 323
+          },
+          {
+            "startOffset": 1902,
+            "endOffset": 1954,
+            "startTime": 329
+          },
+          {
+            "startOffset": 1956,
+            "endOffset": 1965,
+            "startTime": 336
+          },
+          {
+            "startOffset": 1967,
+            "endOffset": 1984,
+            "startTime": 339
           }
         ]
       },
