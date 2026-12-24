@@ -2,7 +2,7 @@
   "app": "JUKEBOX",
   "schemaVersion": 2,
   "categoryModel": "unified",
-  "exportedAt": "2026-12-22T15:51:53.989Z",
+  "exportedAt": "2026-12-23T16:30:52.153Z",
   "settings": {
     "volume": 0.57,
     "muted": false,
@@ -559,6 +559,64 @@
       "other": "",
       "categoryIds": [
         "smj-standard-2",
+        "smj-standard-3"
+      ]
+    },
+    {
+      "id": "4ad1a5ef-a1fc-43e2-b8f2-fdac2525f9df",
+      "title": "量子コンピュータ：Quantum Horizon - SCIENCE MAP JUKEBOX Vol.6",
+      "audioPath": "music/量子コンピュータ：Quantum Horizon - SCIENCE MAP JUKEBOX Vol.6.mp3",
+      "coverPath": "cover/量子コンピュータ.jpeg",
+      "description": "**【Harnessing Quantum Mechanics: Superposition, Entanglement, and the Next Computing Revolution / 量子力学の活用：重ね合わせ、量子もつれ、そして次世代の計算革命】**\n\n**English:**\nUnlike classical computers that process information using binary bits—strictly either 0 or 1—quantum computers utilize **qubits** governed by the laws of quantum mechanics. Through a phenomenon called **superposition**, a qubit can exist in a combination of both 0 and 1 simultaneously, allowing quantum systems to explore vast numbers of possibilities at once. Furthermore, **quantum entanglement** links qubits together so that the state of one instantaneously influences another, regardless of distance. Operating near **absolute zero** to maintain delicate quantum states, these machines promise breakthroughs in molecular simulation, **cryptography**, and complex optimization problems beyond the reach of classical supercomputers.\n\n**日本語訳:**\n厳密に「0」か「1」の二進法ビットを使って情報を処理する古典コンピュータとは異なり、量子コンピュータは量子力学の法則に支配された**量子ビット（キュービット）**を利用します。**重ね合わせ（スーパーポジション）**と呼ばれる現象により、量子ビットは0と1の両方の組み合わせの状態で同時に存在することができ、量子システムが膨大な数の可能性を一度に探索することを可能にします。さらに、**量子もつれ（エンタングルメント）**は量子ビット同士を結びつけ、距離に関係なく一方の状態がもう一方に瞬時に影響を与えるようにします。繊細な量子状態を維持するために**絶対零度**近くで動作するこれらのマシンは、従来のスーパーコンピュータでは手が届かない分子シミュレーション、**暗号技術**、複雑な最適化問題におけるブレークスルーが期待されています。",
+      "lyrics": "Zero and one... existing at the very same time.\nMapping the frontier of quantum science!\n\n従来のビットが ひとつずつ選ぶ道を\nQubits dance in superposition, breaking every rule\n0と1が重なり合う 無限の並列計算\nSolving complex puzzles that would take a billion years\n離れた粒子さえも 瞬時に響き合う\nQuantum entanglement across the universe!\n\n古典の限界を飛び越えて\nEvery probability collapses into truth!\n\nQuantum horizon! （量子の地平線へ）\nBeyond time and space! （時空を超える計算の翼）\nSuperposition lighting up the future sky!\n無数の可能性から たったひとつの答えへ\nEntangled together, racing at the speed of light!\n\n\"Qubit\" — holding zero and one together.\n\"Entanglement\" — two particles linked across any distance.\n絶対零度の静寂の中で、新しい知性が目を覚ます……\n\nMapping tomorrow's science, one song at a time.\nSCIENCE MAP JUKEBOX.",
+      "lyricsSync": {
+        "version": 1,
+        "source": "Zero and one... existing at the very same time.\nMapping the frontier of quantum science!\n\n従来のビットが ひとつずつ選ぶ道を\nQubits dance in superposition, breaking every rule\n0と1が重なり合う 無限の並列計算\nSolving complex puzzles that would take a billion years\n離れた粒子さえも 瞬時に響き合う\nQuantum entanglement across the universe!\n\n古典の限界を飛び越えて\nEvery probability collapses into truth!\n\nQuantum horizon! （量子の地平線へ）\nBeyond time and space! （時空を超える計算の翼）\nSuperposition lighting up the future sky!\n無数の可能性から たったひとつの答えへ\nEntangled together, racing at the speed of light!\n\n\"Qubit\" — holding zero and one together.\n\"Entanglement\" — two particles linked across any distance.\n絶対零度の静寂の中で、新しい知性が目を覚ます……\n\nMapping tomorrow's science, one song at a time.\nSCIENCE MAP JUKEBOX.",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 88,
+            "startTime": 0
+          },
+          {
+            "startOffset": 90,
+            "endOffset": 291,
+            "startTime": 27
+          },
+          {
+            "startOffset": 293,
+            "endOffset": 344,
+            "startTime": 60
+          },
+          {
+            "startOffset": 346,
+            "endOffset": 520,
+            "startTime": 69
+          },
+          {
+            "startOffset": 522,
+            "endOffset": 646,
+            "startTime": 93
+          },
+          {
+            "startOffset": 648,
+            "endOffset": 716,
+            "startTime": 112
+          }
+        ]
+      },
+      "science": {
+        "path": "object/黄金の超伝導量子冷凍機.png",
+        "field": "情報",
+        "fresh": true,
+        "x": 39.00835876546386,
+        "y": 71.41798404336666,
+        "size": 7.6
+      },
+      "vocabulary": "* **Qubit (quantum bit)**：量子ビット（量子コンピュータにおける情報の最小単位。「0」と「1」の重ね合わせ状態を持てる）\n* **Superposition**：重ね合わせ（量子力学において、粒子や量子ビットが複数の状態を同時にとることができる性質）\n* **Quantum entanglement**：量子もつれ（複数の粒子が強く相関し、どれほど離れていても片方の観測結果がもう片方の状態を瞬時に決定する現象）\n* **Absolute zero**：絶対零度（約マイナス273.15℃。熱ノイズによる計算エラーを防ぐため、超伝導方式の量子コンピュータは極低温に冷却される）\n* **Cryptography**：暗号技術（量子計算に耐えうる「耐量子計算機暗号（PQC）」の研究も急速に進んでいる）\n号（PQC）」の研究も急速に進んでいます）",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
         "smj-standard-3"
       ]
     }
