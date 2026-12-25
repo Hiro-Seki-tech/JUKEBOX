@@ -2,7 +2,7 @@
   "app": "JUKEBOX",
   "schemaVersion": 2,
   "categoryModel": "unified",
-  "exportedAt": "2026-12-23T16:30:52.153Z",
+  "exportedAt": "2026-12-25T12:40:55.371Z",
   "settings": {
     "volume": 0.57,
     "muted": false,
@@ -113,7 +113,7 @@
       "science": {
         "path": "object/黄金の太陽を抱くレトロ・トカマク.png",
         "field": "エネルギー",
-        "fresh": true,
+        "fresh": false,
         "x": 73.61147829351977,
         "y": 50.19716373518532,
         "size": 6.4
@@ -191,7 +191,7 @@
       "science": {
         "path": "object/fusion.webp",
         "field": "エネルギー",
-        "fresh": true,
+        "fresh": false,
         "x": 63.26107176466679,
         "y": 64.05029150885107,
         "size": 8.1
@@ -279,7 +279,7 @@
       "science": {
         "path": "object/generative_ai.webp",
         "field": "情報",
-        "fresh": true,
+        "fresh": false,
         "x": 39.558859228650576,
         "y": 53.47362709852181,
         "size": 7.6
@@ -372,7 +372,7 @@
       "science": {
         "path": "object/physical_ai.webp",
         "field": "物質",
-        "fresh": true,
+        "fresh": false,
         "x": 48.02235315297007,
         "y": 61.281403017607765,
         "size": 9
@@ -456,7 +456,7 @@
       "science": {
         "path": "object/cybersecurity.webp",
         "field": "情報",
-        "fresh": true,
+        "fresh": false,
         "x": 31.573523572564337,
         "y": 60.27492980451,
         "size": 8
@@ -618,6 +618,99 @@
       "other": "",
       "categoryIds": [
         "smj-standard-3"
+      ]
+    },
+    {
+      "id": "06cdb81d-580c-40b2-8434-ef925402e24a",
+      "title": "宇宙軌道上データセンター：Orbital Sanctuary",
+      "audioPath": "music/宇宙軌道上データセンター：Orbital Sanctuary.mp3",
+      "coverPath": "cover/宇宙軌道上データセンター.jpeg",
+      "description": "**【Data Centers in Orbit: Endless Solar Power and Deep-Space Cooling / 軌道上のデータセンター：無限の太陽光と宇宙空間による冷却】**\n\n**English:**\nAs AI computing demands skyrocket on Earth, **orbital data centers** offer a futuristic solution by placing servers in **low Earth orbit (LEO)**. In sun-synchronous orbits above the atmosphere, satellites receive nearly **24/7 solar energy** without weather or nighttime interruptions. Furthermore, they can utilize the extreme cold of deep space for natural **radiative cooling**, dramatically reducing the massive electricity and water required to cool servers on the ground. High-speed **optical laser links** connect these cosmic servers to Earth and each other, forming a resilient, global cloud network in the sky.\n\n**日本語訳:**\nAIの計算需要が地上で急増する中、**宇宙軌道上データセンター**はサーバーを**地球低軌道（LEO）**に打ち上げるという次世代の解決策です。大気圏外の太陽同期軌道では、天候や夜に妨げられることなくほぼ**24時間365日の太陽光エネルギー**を得ることができます。さらに、宇宙空間の極低温を利用した自然な**放射冷却**が可能なため、地上でサーバーを冷やすのに必要な膨大な電力と水を大幅に削減できます。これらの宇宙サーバーは高速な**光レーザー通信リンク**で地上や衛星同士と結ばれ、空の上に強靭なグローバル・クラウド網を築きます。",
+      "lyrics": "Above the clouds, bathed in endless starlight...\nWelcome to the orbital frontier — floating at the speed of light!\n\n電力の壁を越え 地上を離れたサーバー\nLeaving the crowded Earth far below\n太陽の光を浴び 絶対零度の宇宙へ\nPowered by the sun, chilled by deep space\n低軌道を周回する 銀色のデータセンター\nFloating in LEO, spinning in the cosmic night\n青いレーザーの糸が 世界を結んでゆく\n\n重力から解き放たれた 思考の星\nPhotons bridging the sky to where we are!\n\nOrbital sanctuary! （宇宙の軌道に浮かぶ聖域）\nData shining in the void! （暗闇を貫く光の記憶）\nProcessing the future beyond the atmosphere, shining bright!\n夜のない軌道から 届くレーザーのメロディ\nCosmic servers, keeping our dreams alive!\n無限の宙に 解き放つパルス！\n\n\"Orbital Data Centers\" — 24/7 solar energy, natural deep-space cooling.\nConnected by laser communication terminal links...\n地上の限界を超え、宇宙に築く新たな知のゆりかご。\n\nLaser link stable. Data streaming across the stars.\nMapping the cosmic frontier, one orbit at a time.\nSCIENCE MAP JUKEBOX.",
+      "lyricsSync": {
+        "version": 1,
+        "source": "Above the clouds, bathed in endless starlight...\nWelcome to the orbital frontier — floating at the speed of light!\n\n電力の壁を越え 地上を離れたサーバー\nLeaving the crowded Earth far below\n太陽の光を浴び 絶対零度の宇宙へ\nPowered by the sun, chilled by deep space\n低軌道を周回する 銀色のデータセンター\nFloating in LEO, spinning in the cosmic night\n青いレーザーの糸が 世界を結んでゆく\n\n重力から解き放たれた 思考の星\nPhotons bridging the sky to where we are!\n\nOrbital sanctuary! （宇宙の軌道に浮かぶ聖域）\nData shining in the void! （暗闇を貫く光の記憶）\nProcessing the future beyond the atmosphere, shining bright!\n夜のない軌道から 届くレーザーのメロディ\nCosmic servers, keeping our dreams alive!\n無限の宙に 解き放つパルス！\n\n\"Orbital Data Centers\" — 24/7 solar energy, natural deep-space cooling.\nConnected by laser communication terminal links...\n地上の限界を超え、宇宙に築く新たな知のゆりかご。\n\nLaser link stable. Data streaming across the stars.\nMapping the cosmic frontier, one orbit at a time.\nSCIENCE MAP JUKEBOX.",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 114,
+            "startTime": 0
+          },
+          {
+            "startOffset": 116,
+            "endOffset": 170,
+            "startTime": 45
+          },
+          {
+            "startOffset": 171,
+            "endOffset": 229,
+            "startTime": 57
+          },
+          {
+            "startOffset": 230,
+            "endOffset": 295,
+            "startTime": 66
+          },
+          {
+            "startOffset": 296,
+            "endOffset": 314,
+            "startTime": 76
+          },
+          {
+            "startOffset": 316,
+            "endOffset": 373,
+            "startTime": 86
+          },
+          {
+            "startOffset": 375,
+            "endOffset": 407,
+            "startTime": 100
+          },
+          {
+            "startOffset": 408,
+            "endOffset": 445,
+            "startTime": 106
+          },
+          {
+            "startOffset": 446,
+            "endOffset": 527,
+            "startTime": 108
+          },
+          {
+            "startOffset": 528,
+            "endOffset": 584,
+            "startTime": 119
+          },
+          {
+            "startOffset": 586,
+            "endOffset": 708,
+            "startTime": 137
+          },
+          {
+            "startOffset": 709,
+            "endOffset": 733,
+            "startTime": 177
+          },
+          {
+            "startOffset": 735,
+            "endOffset": 857,
+            "startTime": 177
+          }
+        ]
+      },
+      "science": {
+        "path": "object/未来型軌道データセンター衛星.png",
+        "field": "宇宙",
+        "fresh": true,
+        "x": 77.69916852163641,
+        "y": 13.084120390411641,
+        "size": 9
+      },
+      "vocabulary": "* **Orbital data center**：宇宙軌道上データセンター（宇宙空間の軌道に配置されたサーバー群・データ処理施設）\n* **LEO (Low Earth Orbit)**：地球低軌道（高度約2,000km以下の軌道。通信遅延が少なく衛星網に適している）\n* **24/7**：24時間365日（twenty-four seven。絶え間なく稼働し続けること）\n* **Radiative cooling**：放射冷却（熱を赤外線などの形で宇宙空間へ直接放出して冷やす仕組み）\n* **Optical laser link**：光レーザー通信リンク（レーザー光を使って宇宙空間で大容量データを高速伝送する技術）\n* **Photon**：光子（光の粒。光通信や光コンピューティングで情報を運ぶ単位）",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "smj-standard-4"
       ]
     }
   ]
