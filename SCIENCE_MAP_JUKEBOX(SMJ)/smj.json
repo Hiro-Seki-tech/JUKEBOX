@@ -2,7 +2,7 @@
   "app": "JUKEBOX",
   "schemaVersion": 2,
   "categoryModel": "unified",
-  "exportedAt": "2026-12-25T12:40:55.371Z",
+  "exportedAt": "2026-12-27T00:57:15.898Z",
   "settings": {
     "volume": 0.57,
     "muted": false,
@@ -711,6 +711,139 @@
       "other": "",
       "categoryIds": [
         "smj-standard-4"
+      ]
+    },
+    {
+      "id": "f726c263-9f28-46f8-bd45-5cc199ffb9e7",
+      "title": "半導体；The Magic Switch (Semiconductor)",
+      "audioPath": "music/半導体；The Magic Switch (Semiconductor).mp3",
+      "coverPath": "cover/半導体.jpeg",
+      "description": "**【The Magic Switch: How Semiconductors Turn Sand into Brains / 魔法のスイッチ：半導体が砂を頭脳に変える仕組み】**\n\n**English:**\nA **semiconductor** is a material whose ability to conduct electricity lies between a **conductor** (like copper) and an **insulator** (like glass). Usually made from **silicon**, purified from ordinary sand, it becomes useful when scientists add tiny amounts of other elements. This allows the material to act like an ultra-fast microscopic switch—turning electrical **current** ON (1) and OFF (0) billions of times per second. By combining these simple **binary** signals, semiconductors serve as the \"brains\" and \"memory\" behind smartphones, cars, and AI.\n\n**日本語訳:**\n**半導体**とは、電気を通す「**導体**（銅など）」と、電気を通さない「**絶縁体**（ガラスなど）」のちょうど中間の性質をもつ物質です。主に普通の砂から精製される**シリコン（ケイ素）**が使われ、そこに別の元素をほんのわずか混ぜることで、電気の通りやすさを自在にコントロールできるようになります。これにより、1秒間に何十億回ものスピードで電気の流れ（**電流**）を「ON（1）」と「OFF（0）」に切り替える超高速スイッチとして機能します。このシンプルな0と1（**2進法**）の組み合わせが、スマホや車、AIを支える「頭脳」や「記憶」になっているのです。",
+      "lyrics": "Hey, what’s a semiconductor?\nIt’s the tiny magic switch that runs the world!\n\n銅線は電気をとおす ガラスは電気をとおさない\nその真ん中の性質をもつのが 半導体\nMade from humble silicon, found right in the sand\nPowering the future right inside your hand\n\n電気をとおす ONの状態\n電気をとめる OFFの状態\nSwitch it fast, billions of times a second\nThat’s how every computer gets the message!\n\nSemiconductor, the magic switch!\nNot fully on, not fully off, it chooses when to bridge\nZero and One, それがデジタルの言葉\nLet the signal flow, stop it on command\n小さな石から 生まれる知性\nThe beating heart of modern technology\n\nどうしてそんなことができるの？\nわずかな元素を混ぜるから\nJust a tiny trace to control the flow\nTurning ordinary sand into a brain that knows\n\nスマホも 車も テレビも AIも\nすべては 0と1の 小さなダンス\nSimple rules, endless possibilities!\n\nSemiconductor, the magic switch!\nNot fully on, not fully off, it chooses when to bridge\nZero and One, それがデジタルの言葉\nLet the signal flow, stop it on command\n小さな石から 生まれる知性\nThe beating heart of modern technology\n\nOn... Off...\nZero and One!\nSCIENCE MAP JUKEBOX!",
+      "lyricsSync": {
+        "version": 1,
+        "source": "Hey, what’s a semiconductor?\nIt’s the tiny magic switch that runs the world!\n\n銅線は電気をとおす ガラスは電気をとおさない\nその真ん中の性質をもつのが 半導体\nMade from humble silicon, found right in the sand\nPowering the future right inside your hand\n\n電気をとおす ONの状態\n電気をとめる OFFの状態\nSwitch it fast, billions of times a second\nThat’s how every computer gets the message!\n\nSemiconductor, the magic switch!\nNot fully on, not fully off, it chooses when to bridge\nZero and One, それがデジタルの言葉\nLet the signal flow, stop it on command\n小さな石から 生まれる知性\nThe beating heart of modern technology\n\nどうしてそんなことができるの？\nわずかな元素を混ぜるから\nJust a tiny trace to control the flow\nTurning ordinary sand into a brain that knows\n\nスマホも 車も テレビも AIも\nすべては 0と1の 小さなダンス\nSimple rules, endless possibilities!\n\nSemiconductor, the magic switch!\nNot fully on, not fully off, it chooses when to bridge\nZero and One, それがデジタルの言葉\nLet the signal flow, stop it on command\n小さな石から 生まれる知性\nThe beating heart of modern technology\n\nOn... Off...\nZero and One!\nSCIENCE MAP JUKEBOX!",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 76,
+            "startTime": 0
+          },
+          {
+            "startOffset": 78,
+            "endOffset": 118,
+            "startTime": 8
+          },
+          {
+            "startOffset": 119,
+            "endOffset": 211,
+            "startTime": 19
+          },
+          {
+            "startOffset": 213,
+            "endOffset": 239,
+            "startTime": 28
+          },
+          {
+            "startOffset": 240,
+            "endOffset": 326,
+            "startTime": 32
+          },
+          {
+            "startOffset": 328,
+            "endOffset": 360,
+            "startTime": 40
+          },
+          {
+            "startOffset": 361,
+            "endOffset": 415,
+            "startTime": 43
+          },
+          {
+            "startOffset": 416,
+            "endOffset": 440,
+            "startTime": 47
+          },
+          {
+            "startOffset": 441,
+            "endOffset": 494,
+            "startTime": 51
+          },
+          {
+            "startOffset": 495,
+            "endOffset": 533,
+            "startTime": 60
+          },
+          {
+            "startOffset": 535,
+            "endOffset": 563,
+            "startTime": 64
+          },
+          {
+            "startOffset": 564,
+            "endOffset": 647,
+            "startTime": 71
+          },
+          {
+            "startOffset": 649,
+            "endOffset": 682,
+            "startTime": 80
+          },
+          {
+            "startOffset": 683,
+            "endOffset": 719,
+            "startTime": 84
+          },
+          {
+            "startOffset": 721,
+            "endOffset": 753,
+            "startTime": 88
+          },
+          {
+            "startOffset": 754,
+            "endOffset": 808,
+            "startTime": 91
+          },
+          {
+            "startOffset": 809,
+            "endOffset": 833,
+            "startTime": 95
+          },
+          {
+            "startOffset": 834,
+            "endOffset": 887,
+            "startTime": 99
+          },
+          {
+            "startOffset": 888,
+            "endOffset": 926,
+            "startTime": 107
+          },
+          {
+            "startOffset": 928,
+            "endOffset": 954,
+            "startTime": 112
+          },
+          {
+            "startOffset": 955,
+            "endOffset": 975,
+            "startTime": 115
+          }
+        ]
+      },
+      "science": {
+        "path": "object/虹色シリコンの魔法スイッチ.png",
+        "field": "物質",
+        "fresh": true,
+        "x": 13.793184772052909,
+        "y": 69.99978322793216,
+        "size": 7.6
+      },
+      "vocabulary": "* **Semiconductor**：半導体（電気を通す物質と通さない物質の中間の性質をもつ材料）\n* **Conductor**：導体（銅や鉄のように電気をよく通す物質）\n* **Insulator**：絶縁体（ガラスやゴムのように電気を通さない物質）\n* **Silicon**：シリコン／ケイ素（砂や石に多く含まれ、半導体の主原料となる元素）\n* **Current**：電流（電気の流れ。文脈により「現在の」という意味にもなる）\n* **Binary**：2進法の（「0」と「1」の2つの数字だけですべての情報を表す仕組み）",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "smj-standard-2"
       ]
     }
   ]
