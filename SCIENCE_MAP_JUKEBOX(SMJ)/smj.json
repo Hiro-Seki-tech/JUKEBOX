@@ -2,7 +2,7 @@
   "app": "JUKEBOX",
   "schemaVersion": 2,
   "categoryModel": "unified",
-  "exportedAt": "2026-12-27T00:57:15.898Z",
+  "exportedAt": "2026-12-28T10:34:28.300Z",
   "settings": {
     "volume": 0.57,
     "muted": false,
@@ -715,7 +715,7 @@
     },
     {
       "id": "f726c263-9f28-46f8-bd45-5cc199ffb9e7",
-      "title": "半導体；The Magic Switch (Semiconductor)",
+      "title": "半導体：The Magic Switch (Semiconductor)",
       "audioPath": "music/半導体；The Magic Switch (Semiconductor).mp3",
       "coverPath": "cover/半導体.jpeg",
       "description": "**【The Magic Switch: How Semiconductors Turn Sand into Brains / 魔法のスイッチ：半導体が砂を頭脳に変える仕組み】**\n\n**English:**\nA **semiconductor** is a material whose ability to conduct electricity lies between a **conductor** (like copper) and an **insulator** (like glass). Usually made from **silicon**, purified from ordinary sand, it becomes useful when scientists add tiny amounts of other elements. This allows the material to act like an ultra-fast microscopic switch—turning electrical **current** ON (1) and OFF (0) billions of times per second. By combining these simple **binary** signals, semiconductors serve as the \"brains\" and \"memory\" behind smartphones, cars, and AI.\n\n**日本語訳:**\n**半導体**とは、電気を通す「**導体**（銅など）」と、電気を通さない「**絶縁体**（ガラスなど）」のちょうど中間の性質をもつ物質です。主に普通の砂から精製される**シリコン（ケイ素）**が使われ、そこに別の元素をほんのわずか混ぜることで、電気の通りやすさを自在にコントロールできるようになります。これにより、1秒間に何十億回ものスピードで電気の流れ（**電流**）を「ON（1）」と「OFF（0）」に切り替える超高速スイッチとして機能します。このシンプルな0と1（**2進法**）の組み合わせが、スマホや車、AIを支える「頭脳」や「記憶」になっているのです。",
@@ -844,6 +844,99 @@
       "other": "",
       "categoryIds": [
         "smj-standard-2"
+      ]
+    },
+    {
+      "id": "4fbfc446-ca32-416f-9d15-784584ad53c2",
+      "title": "ペロブスカイト太陽電池：Paint the World with Light",
+      "audioPath": "music/ペロブスカイト太陽電池：Paint the World with Light.mp3",
+      "coverPath": "cover/ペロブスカイト太陽電池.jpeg",
+      "description": "**【Turning Every Surface into a Power Plant: The Perovskite Solar Revolution / あらゆる表面を発電所に：ペロブスカイト太陽電池革命】**\n\n**English:**\n**Perovskite** solar cells, pioneered in Japan, represent a major breakthrough in renewable energy. Unlike conventional rigid silicon panels, perovskite cells use a special crystal structure that can be printed as an ultra-thin, lightweight, and **flexible** film. This allows them to be installed on curved roofs, **building facades**, and even indoor surfaces, as they efficiently convert low-intensity light into electricity. Furthermore, a key raw material for perovskite is **iodine**, a resource in which Japan holds one of the world's largest production shares—making this technology a strategic **game-changer** for clean energy independence.\n\n**日本語訳:**\n日本で先駆的に開発された**ペロブスカイト**太陽電池は、再生可能エネルギーにおける大きなブレークスルーを象徴しています。従来の硬いシリコン製パネルとは異なり、ペロブスカイト太陽電池は超薄型・軽量で柔軟性のある（**フレキシブル**な）フィルムとして印刷できる特殊な結晶構造を利用しています。弱い光でも効率よく電気に変換できるため、湾曲した屋根や**ビルの外壁**、さらには屋内への設置も可能です。さらに、ペロブスカイトの主要原料である**ヨウ素**は、日本が世界最大級の生産シェアを誇る資源であり、この技術はクリーンエネルギーの自立に向けた戦略的な**ゲームチェンジャー**となっています。",
+      "lyrics": "Let's turn every surface into power!\nPaint the world with light!\n\n重くて硬いガラスの板は もう過去のスタイル\nThin, light, and flexible — a brand new solar revolution!\nビルの壁にも カーブした屋根にも\nPrinting crystal layers like a magic film\n日本が誇る資源「ヨウ素」のチカラで\nBreaking free from heavy silicon, rewriting the rules!\n\n曇りの日でも 室内のわずかな光でも\nHarvesting energy from every single ray!\n\nPaint the world with light! （世界を光で塗り替えろ）\nPerovskite shining bright! （ペロブスカイトが解き放つ未来）\nFlexible, powerful, turning cities into stars!\nどこにでも貼れる 次世代の太陽電池\nGenerating power everywhere we go!\n未来のエネルギーが 今、目を覚ます！\n\n\"Flexible\" means bending without breaking!\n\"Efficiency\" rising higher every day!\n窓も壁も すべてが発電所になる\nThe game-changer from Japan is lighting up the Earth!\n\nEvery wall, every window, shining bright.\nSCIENCE MAP JUKEBOX.",
+      "lyricsSync": {
+        "version": 1,
+        "source": "Let's turn every surface into power!\nPaint the world with light!\n\n重くて硬いガラスの板は もう過去のスタイル\nThin, light, and flexible — a brand new solar revolution!\nビルの壁にも カーブした屋根にも\nPrinting crystal layers like a magic film\n日本が誇る資源「ヨウ素」のチカラで\nBreaking free from heavy silicon, rewriting the rules!\n\n曇りの日でも 室内のわずかな光でも\nHarvesting energy from every single ray!\n\nPaint the world with light! （世界を光で塗り替えろ）\nPerovskite shining bright! （ペロブスカイトが解き放つ未来）\nFlexible, powerful, turning cities into stars!\nどこにでも貼れる 次世代の太陽電池\nGenerating power everywhere we go!\n未来のエネルギーが 今、目を覚ます！\n\n\"Flexible\" means bending without breaking!\n\"Efficiency\" rising higher every day!\n窓も壁も すべてが発電所になる\nThe game-changer from Japan is lighting up the Earth!\n\nEvery wall, every window, shining bright.\nSCIENCE MAP JUKEBOX.",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 64,
+            "startTime": 0
+          },
+          {
+            "startOffset": 65,
+            "endOffset": 145,
+            "startTime": 25
+          },
+          {
+            "startOffset": 146,
+            "endOffset": 204,
+            "startTime": 38
+          },
+          {
+            "startOffset": 205,
+            "endOffset": 277,
+            "startTime": 45
+          },
+          {
+            "startOffset": 279,
+            "endOffset": 337,
+            "startTime": 53
+          },
+          {
+            "startOffset": 339,
+            "endOffset": 379,
+            "startTime": 67
+          },
+          {
+            "startOffset": 380,
+            "endOffset": 423,
+            "startTime": 70
+          },
+          {
+            "startOffset": 424,
+            "endOffset": 488,
+            "startTime": 75
+          },
+          {
+            "startOffset": 489,
+            "endOffset": 542,
+            "startTime": 86
+          },
+          {
+            "startOffset": 544,
+            "endOffset": 586,
+            "startTime": 111
+          },
+          {
+            "startOffset": 587,
+            "endOffset": 640,
+            "startTime": 114
+          },
+          {
+            "startOffset": 641,
+            "endOffset": 694,
+            "startTime": 123
+          },
+          {
+            "startOffset": 696,
+            "endOffset": 758,
+            "startTime": 139
+          }
+        ]
+      },
+      "science": {
+        "path": "object/虹彩輝くソーラーフィルムロール.png",
+        "field": "エネルギー",
+        "fresh": true,
+        "x": 80.07038561819942,
+        "y": 35.96279546145815,
+        "size": 7.5
+      },
+      "vocabulary": "* **Perovskite**：ペロブスカイト（特定の結晶構造を持つ鉱物・材料の総称。太陽電池に使うと高い光電変換効率を発揮する）\n* **Flexible**：柔軟な、曲げられる（折り曲げたり曲面に取り付けたりできる性質）\n* **Building facade**：ビルの外壁・正面（都市部の高層ビルの壁面そのものを発電所に変える構想でよく使われる）\n* **Iodine**：ヨウ素（ペロブスカイト太陽電池の主原料となる元素。日本はチリに次ぐ世界第2位の生産国）\n* **Game-changer**：ゲームチェンジャー（これまでの常識や産業構造を根底から覆す画期的な技術・存在）",
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": [
+        "smj-standard-1"
       ]
     }
   ]
