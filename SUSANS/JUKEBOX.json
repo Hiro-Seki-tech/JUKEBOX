@@ -1,7 +1,7 @@
 {
   "app": "JUKEBOX",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-27T15:32:26.336Z",
+  "exportedAt": "2027-01-01T08:50:11.024Z",
   "settings": {
     "volume": 0.48,
     "muted": false,
@@ -501,7 +501,7 @@
       "id": "d751fe2f-7733-495a-8bf5-62578307d4b7",
       "title": "SUSANS v1 スペイン語版（Spanish version）",
       "audioPath": "music/スサンス スペイン語版.mp3",
-      "coverPath": "cover/覚醒ケル・カイオス.mp4",
+      "coverPath": "cover/真セイヴァード.mp4",
       "description": "",
       "lyrics": "El rugido de un dios hace temblar la tierra de SUSANS\nEl poder del tiempo despierta a los héroes del pasado\n\n神に操られた　英雄たちの涙……\n暗闇の果て　血脈（けつみゃく）の歯車が狂い出す\n\nLa fría sabiduría es devorada por la locura\nLa esperanza de antaño se torna en colmillos de desesperación\n\nだが！\nGrabado en lo profundo de nuestras almas\n¡Un juramento del destino que jamás morirá!\n\nさぁ！\n¡Rompe\nlas cadenas del tiempo detenido!\n\nいざ！\nその使命に\n覚醒せよ！\n\nいまこそ\n解き放て！\n\n神をも斬り裂く\n聖なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplad la Espada Divina —\nHe aquí la Espada Divina ——\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神　Su-seh-oh-nss！\n\nHacia los cielos de un nuevo amanecer\nJunto a los héroes de una nueva era\n\nSéllalo……\nEn esta amada tierra de Susans……\n\nNací para albergar a un dios...\nEn la oscuridad de mi alma,\naún resuena la voz maldita...\n\nLa fe se hunde en la locura,\nlos fanáticos se congregan—\n\nEL-JEE-ZAS！！\n\nあぁ～！\nUn dios habita en este cuerpo...\nだが！\nEn mi corazón,\n¡lo aprisionaré!\nいま！\nDos almas...\n¡tiemblan dentro de mí!\n\nいまこそ解き放て！\n神をも貫く\n聖なる剣（つるぎ）！\n\n¡Rompe la espada demoníaca!—\nDYU-ROY-ZARK！！\n（DYU-ROY-ZARK！！)\n\nこれぞ神剣（しんけん）――\n¡La Espada Divina!\nHe aquí la Espada Divina—\nSAL-VAH-DOOーー！！\n（SAL-VAH-DOOーー！！）\n\n封印せよ！\n時の神 Su-seh-oh-nss\n\nCambiaré mi destino...\n\nJunto a mis queridos compañeros...\n\nDespierta...\na tu destino...\n\n受け継がれし　希望（きぼう）の剣（つるぎ）～\n\nその宿命（しゅくめい）により　過去と未来が繋がれる\n\nA través de mil años,\nnuestra sangre late al unísono\n\n¡El mundo inmóvil vuelve a moverse～！\n\n¡Levántate!\nDespierta\nel juramento eterno en lo profundo de tu alma\n\n¡Ahora! ¡Rompe\nlas cadenas del tiempo congelado!\n\nいざ！！\nその力に覚醒せよ～！！\n\nいまこそ解き放て！\n神より受け継ぐ　聖（せい）なる剣（つるぎ）！\n\nこれぞ神剣（しんけん）――\nContemplad la Espada Divina —\nHe aquí la Espada Divina ——\nSAL-VAH-DOOーー！！ （SAL-VAH-DOOーー！！）\n\nその手で解き放て！\n神をも打ち消す　聖（せい）なる剣（つるぎ）！\n\n祓（はら）え 神剣（しんけん）――\nEs la Espada Divina —\nHe aquí la Espada Divina —\nSAL-VAH-DOOーーー！！！（SAL-VAH-DOOーー！！）\n\n封印せよ！ 時の神\n　Su-seh-oh-nss！！\n\n¡Enciérralo!\nSu-seh-oh-nss, Dios del Tiempo\n\n¡Por la fuerza de los lazos del pasado y del futuro!\n\n永遠（とわ）に輝く\n\n愛（いと）しきスサンスの大地へ……",
       "lyricsSync": {
@@ -889,6 +889,143 @@
             "startOffset": 1834,
             "endOffset": 1861,
             "startTime": 397
+          }
+        ]
+      },
+      "otherTitle": "その他",
+      "other": "",
+      "categoryIds": []
+    },
+    {
+      "id": "0d070e82-a8ee-4d28-8102-6989db544b5e",
+      "title": "スサンス v3 フル 中国語版",
+      "audioPath": "music/スサンス v3 フル 中国語版.mp3",
+      "coverPath": "cover/覚醒ケル・カイオス.mp4",
+      "description": "",
+      "lyrics": "神的怒吼，震撼苏珊斯大地！\n时间之力，唤醒昔日的英雄！\n\n被神操纵的英雄，流下泪水……\n黑暗尽头，血脉的齿轮开始疯狂转动！\n\n冰冷的智慧，被疯狂吞噬，\n昔日的希望，化作绝望的獠牙！\n\n但！刻在灵魂深处，是永不消逝的宿命誓言！\n来吧！击碎冻结时间的锁链！\n此刻！觉醒吧，面对你的宿命！\n\n此刻释放吧！\n连神也能斩裂的神圣之剑！\n\n这就是神剑——\nSal-vah-dooーー！！\n(Sal-vah-dooーー！！)\n\n封印吧——时间之神 Su-seh-oh-nss！\n奔向崭新的黎明，\n与新时代的英雄并肩前行！\n\n封印吧……\n在这片深爱的苏珊斯大地……\n\n为了容纳神明，而诞生的躯壳……\n黑暗的胎内，\n诅咒之声不断回响。\n\n信仰之心，被疯狂吞噬，\n狂信者在此集结——\nEl-jee-zas！！\n\n啊！这副身体，是承载神明的容器！\n但是！这颗心，却要将神封印！\n此刻！两个灵魂在我体内动摇！\n\n此刻释放吧！\n连神也能贯穿的神圣之剑！\n\n这就是神剑——Sal-vah-doo！\n来吧！击碎魔剑——\nDyu-roy-zark！！\n(Dyu-roy-zark！！)\n\n封印吧——时间之神 Su-seh-oh-nss！\n命运由我改变，\n与我最珍爱的伙伴并肩前行！\n\n觉醒吧……\n面对自己的宿命……\n\n传承千年的希望之剑，\n因宿命相连，过去与未来合而为一！\n\n跨越千年时光，\n血脉的心跳彼此共鸣，\n冻结的世界，此刻再次转动！\n\n来吧！唤醒刻在灵魂深处的宿命誓言！\n此刻！击碎冻结时间的锁链！\n现在！让沉睡的力量觉醒！\n\n此刻释放吧！\n传承千年的神圣之剑！\n这就是神剑——\nSal-vah-dooーー！！\n\n此刻释放吧！\n足以驱散神之力量的神圣之剑！\n净化吧！神剑——\nSal-vah-dooーー！！！\nSal-vah-dooーー！！！\n\n封印吧——\n时间之神 Su-seh-oh-nss！！\n以连接过去与未来的羁绊之力！\n\n封印吧——\n时间之神 Su-seh-oh-nss！！\n奔向未来，\n永远延续的苏珊斯大地！！\n\n献给永远闪耀的……\n我们深爱的苏珊斯大地……\n\nSu-seh-oh-nss……\n永远……沉睡吧……",
+      "lyricsSync": {
+        "version": 1,
+        "source": "神的怒吼，震撼苏珊斯大地！\n时间之力，唤醒昔日的英雄！\n\n被神操纵的英雄，流下泪水……\n黑暗尽头，血脉的齿轮开始疯狂转动！\n\n冰冷的智慧，被疯狂吞噬，\n昔日的希望，化作绝望的獠牙！\n\n但！刻在灵魂深处，是永不消逝的宿命誓言！\n来吧！击碎冻结时间的锁链！\n此刻！觉醒吧，面对你的宿命！\n\n此刻释放吧！\n连神也能斩裂的神圣之剑！\n\n这就是神剑——\nSal-vah-dooーー！！\n(Sal-vah-dooーー！！)\n\n封印吧——时间之神 Su-seh-oh-nss！\n奔向崭新的黎明，\n与新时代的英雄并肩前行！\n\n封印吧……\n在这片深爱的苏珊斯大地……\n\n为了容纳神明，而诞生的躯壳……\n黑暗的胎内，\n诅咒之声不断回响。\n\n信仰之心，被疯狂吞噬，\n狂信者在此集结——\nEl-jee-zas！！\n\n啊！这副身体，是承载神明的容器！\n但是！这颗心，却要将神封印！\n此刻！两个灵魂在我体内动摇！\n\n此刻释放吧！\n连神也能贯穿的神圣之剑！\n\n这就是神剑——Sal-vah-doo！\n来吧！击碎魔剑——\nDyu-roy-zark！！\n(Dyu-roy-zark！！)\n\n封印吧——时间之神 Su-seh-oh-nss！\n命运由我改变，\n与我最珍爱的伙伴并肩前行！\n\n觉醒吧……\n面对自己的宿命……\n\n传承千年的希望之剑，\n因宿命相连，过去与未来合而为一！\n\n跨越千年时光，\n血脉的心跳彼此共鸣，\n冻结的世界，此刻再次转动！\n\n来吧！唤醒刻在灵魂深处的宿命誓言！\n此刻！击碎冻结时间的锁链！\n现在！让沉睡的力量觉醒！\n\n此刻释放吧！\n传承千年的神圣之剑！\n这就是神剑——\nSal-vah-dooーー！！\n\n此刻释放吧！\n足以驱散神之力量的神圣之剑！\n净化吧！神剑——\nSal-vah-dooーー！！！\nSal-vah-dooーー！！！\n\n封印吧——\n时间之神 Su-seh-oh-nss！！\n以连接过去与未来的羁绊之力！\n\n封印吧——\n时间之神 Su-seh-oh-nss！！\n奔向未来，\n永远延续的苏珊斯大地！！\n\n献给永远闪耀的……\n我们深爱的苏珊斯大地……\n\nSu-seh-oh-nss……\n永远……沉睡吧……",
+        "blocks": [
+          {
+            "startOffset": 0,
+            "endOffset": 27,
+            "startTime": 0
+          },
+          {
+            "startOffset": 29,
+            "endOffset": 61,
+            "startTime": 23
+          },
+          {
+            "startOffset": 63,
+            "endOffset": 90,
+            "startTime": 37
+          },
+          {
+            "startOffset": 92,
+            "endOffset": 141,
+            "startTime": 50
+          },
+          {
+            "startOffset": 143,
+            "endOffset": 162,
+            "startTime": 68
+          },
+          {
+            "startOffset": 164,
+            "endOffset": 205,
+            "startTime": 76
+          },
+          {
+            "startOffset": 207,
+            "endOffset": 253,
+            "startTime": 84
+          },
+          {
+            "startOffset": 255,
+            "endOffset": 274,
+            "startTime": 96
+          },
+          {
+            "startOffset": 276,
+            "endOffset": 308,
+            "startTime": 124
+          },
+          {
+            "startOffset": 310,
+            "endOffset": 344,
+            "startTime": 136
+          },
+          {
+            "startOffset": 346,
+            "endOffset": 392,
+            "startTime": 148
+          },
+          {
+            "startOffset": 394,
+            "endOffset": 413,
+            "startTime": 167
+          },
+          {
+            "startOffset": 415,
+            "endOffset": 476,
+            "startTime": 175
+          },
+          {
+            "startOffset": 478,
+            "endOffset": 524,
+            "startTime": 182
+          },
+          {
+            "startOffset": 526,
+            "endOffset": 541,
+            "startTime": 195
+          },
+          {
+            "startOffset": 543,
+            "endOffset": 570,
+            "startTime": 237
+          },
+          {
+            "startOffset": 572,
+            "endOffset": 604,
+            "startTime": 248
+          },
+          {
+            "startOffset": 606,
+            "endOffset": 650,
+            "startTime": 259
+          },
+          {
+            "startOffset": 652,
+            "endOffset": 693,
+            "startTime": 277
+          },
+          {
+            "startOffset": 695,
+            "endOffset": 759,
+            "startTime": 288
+          },
+          {
+            "startOffset": 761,
+            "endOffset": 802,
+            "startTime": 300
+          },
+          {
+            "startOffset": 804,
+            "endOffset": 849,
+            "startTime": 312
+          },
+          {
+            "startOffset": 851,
+            "endOffset": 873,
+            "startTime": 324
+          },
+          {
+            "startOffset": 875,
+            "endOffset": 900,
+            "startTime": 338
           }
         ]
       },
