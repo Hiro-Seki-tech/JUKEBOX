@@ -1,7 +1,7 @@
 {
   "app": "JUKEBOX",
   "schemaVersion": 2,
-  "exportedAt": "2027-01-01T08:50:11.024Z",
+  "exportedAt": "2027-01-01T09:08:49.470Z",
   "settings": {
     "volume": 0.48,
     "muted": false,
@@ -898,7 +898,7 @@
     },
     {
       "id": "0d070e82-a8ee-4d28-8102-6989db544b5e",
-      "title": "スサンス v3 フル 中国語版",
+      "title": "スサンス v3 フル 中国語版（Chinese version）",
       "audioPath": "music/スサンス v3 フル 中国語版.mp3",
       "coverPath": "cover/覚醒ケル・カイオス.mp4",
       "description": "",
